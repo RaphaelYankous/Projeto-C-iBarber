@@ -2,7 +2,7 @@
 
 `Análise e Desenvolvimento de Sistemas - PUC Minas`
 
-`Desenvolvimento de aplicação web Back-End`
+`Desenvolvimento de uma Aplicação Interativa`
 
 `2º semestre/2025`
 
