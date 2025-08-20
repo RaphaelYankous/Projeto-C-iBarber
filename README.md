@@ -4,7 +4,7 @@
 
 `Desenvolvimento de aplicação web Back-End`
 
-`2º semestre/2025
+`2º semestre/2025`
 
 Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
 
