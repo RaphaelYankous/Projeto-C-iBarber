@@ -1,19 +1,21 @@
 # TÍTULO DO PROJETO
 
-`CURSO`
+`Análise e Desenvolvimento de Sistemas - PUC Minas`
 
-`DISCIPLINA`
+`Desenvolvimento de aplicação web Back-End`
 
-`SEMESTRE`
+`2º semestre/2025
 
 Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
 
 ## Integrantes
 
-* Kelven Rodrigues da Silva
 * André Ferreira Bernardes
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* Julio de Oliveira Nascimento
+* Kelven Rodrigues da Silva
+* Letícia de Lima Batista
+* Mariana Rodrigues de Oliveira Amorim
+* Raphael Yankous Machado Clemente
 
 ## Orientador
 
