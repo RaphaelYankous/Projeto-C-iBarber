@@ -1,6 +1,5 @@
 # Introdução
-
-Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
+O presente projeto tem como objetivo apresentar uma solução tecnológica para os desafios enfrentados por salões de beleza e barbearias na gestão de atendimentos. Atualmente, muitos estabelecimentos ainda utilizam métodos manuais, como ligações telefônicas ou mensagens pelo WhatsApp, o que gera atrasos, conflitos de horários e dificuldades no controle administrativo. Diante desse cenário, torna-se essencial propor um sistema que modernize os processos, proporcione praticidade aos clientes e eficiência aos profissionais e gestores.
 
 ## Problema
 Nesse momento você deve apresentar o problema que a sua aplicação deve  resolver. No entanto, não é a hora de comentar sobre a aplicação.
