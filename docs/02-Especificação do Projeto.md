@@ -1,6 +1,6 @@
 # Especificações do Projeto
 
-Pré-requisitos: <a href="docs/01-Documentação de Contexto.md"> Documentação de Contexto
+Pré-requisitos: <a href="01-Documentação de Contexto.md"> Documentação de Contexto
 
 A especificação do projeto foi realizada com base em técnicas de Design Thinking, elaboração de Personas, Histórias de Usuário e elicitação de Requisitos Funcionais e Não Funcionais. Essas ferramentas permitiram compreender o problema sob a ótica dos usuários, identificar necessidades reais e definir as funcionalidades prioritárias para a aplicação.
 
