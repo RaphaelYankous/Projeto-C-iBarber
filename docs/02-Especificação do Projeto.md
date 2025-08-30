@@ -1,31 +1,16 @@
 # Especificações do Projeto
 
-<span style="color:red">Pré-requisitos: <a href="1-Documentação de Contexto.md"> Documentação de Contexto</a></span>
+<span style="color:red">Pré-requisitos: <a href="Documentação de Contexto.md"> Documentação de Contexto</a></span>
 
-Definição do problema e ideia de solução a partir da perspectiva do usuário. É composta pela definição do  diagrama de personas, histórias de usuários, requisitos funcionais e não funcionais além das restrições do projeto.
-
-Apresente uma visão geral do que será abordado nesta parte do documento, enumerando as técnicas e/ou ferramentas utilizadas para realizar a especificações do projeto
+A especificação do projeto foi realizada com base em técnicas de Design Thinking, elaboração de Personas, Histórias de Usuário e elicitação de Requisitos Funcionais e Não Funcionais. Essas ferramentas permitiram compreender o problema sob a ótica dos usuários, identificar necessidades reais e definir as funcionalidades prioritárias para a aplicação.
 
 ## Personas
 
-Identifique, em torno de, 5 personas. Para cada persona, lembre-se de descrever suas angústicas, frustrações e expectativas de vida relacionadas ao problema. Além disso, defina uma "aparência" para a persona. Para isso, você poderá utilizar sites como [https://this-person-does-not-exist.com/pt#google_vignette](https://this-person-does-not-exist.com/pt) ou https://thispersondoesnotexist.com/ 
-
-Utilize também como referência o exemplo abaixo:
-
-<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/IntApplicationProject-Template/blob/main/docs/img/AnaClara1.png" alt="Persona1"/>
-
-Enumere e detalhe as personas da sua solução. Para tanto, baseie-se tanto nos documentos disponibilizados na disciplina e/ou nos seguintes links:
-
-> **Links Úteis**:
-> 
-> - [Rock Content](https://rockcontent.com/blog/personas/)
-> - [Hotmart](https://blog.hotmart.com/pt-br/como-criar-persona-negocio/)
-> - [O que é persona?](https://resultadosdigitais.com.br/blog/persona-o-que-e/)
-> - [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
-> - [Mapa de Empatia](https://resultadosdigitais.com.br/blog/mapa-da-empatia/)
-> - [Mapa de Stalkeholders](https://www.racecomunicacao.com.br/blog/como-fazer-o-mapeamento-de-stakeholders/)
->
-Lembre-se que você deve ser enumerar e descrever precisamente e personalizada todos os clientes ideais que sua solução almeja.
+<img width="1536" height="1024" alt="João" src="https://github.com/user-attachments/assets/48e0d103-7527-4222-907a-4c177f6ef177" alt="Persona1"/>
+<img width="1536" height="1024" alt="Maria Souza" src="https://github.com/user-attachments/assets/19e6c215-eaf8-415e-bda1-049f147f315d" alt="Persona2"/>
+<img width="1536" height="1024" alt="Perfil de Carlos Mendes, Barbeiro" src="https://github.com/user-attachments/assets/56c2430c-d3bf-432e-8adc-71a3745af607" alt="Persona3"/>
+<img width="1536" height="1024" alt="Perfil de Ana Oliveira" src="https://github.com/user-attachments/assets/79e16f27-668c-4901-a4c7-a2111f756bb5" alt="Persona4"/>
+<img width="1536" height="1024" alt="Pedro Almeida" src="https://github.com/user-attachments/assets/0d2cda75-8e6b-4592-9af9-72bd620283b5" alt="Persona5"/>
 
 ## Histórias de Usuários
 
