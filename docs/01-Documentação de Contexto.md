@@ -19,8 +19,6 @@ Disponibilizar aos barbeiros uma agenda organizada e atualizada em tempo real.
 
 Fornecer ao administrador relatórios gerenciais que apoiem o controle e a tomada de decisões.
 
-Criar uma área de cadastro de novas barbearias (“Trabalhe Conosco”) para facilitar o cadastro de novos usuários.
-
 ## Justificativa
 
 A escolha deste projeto se justifica pela necessidade crescente de digitalização no setor de beleza, que movimenta bilhões de reais anualmente no Brasil. Segundo dados da Associação Brasileira da Indústria de Higiene Pessoal, Perfumaria e Cosméticos (ABIHPEC, 2022), o país está entre os maiores mercados de beleza do mundo, com faturamento superior a R$ 30 bilhões. No entanto, grande parte dos salões de pequeno e médio porte ainda utiliza sistemas informais de agendamento, o que gera perda de clientes e redução da eficiência.
