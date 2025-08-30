@@ -45,7 +45,7 @@
 ## 🧰 Ferramentas Utilizadas
 
 - **GitHub**: versionamento de código e documentação
-- **microsoft teams**: reuniões de alinhamento
+- **microsoft teams & Whatsapp**: reuniões de alinhamento
 - **Markdown**: estruturação da documentação
 
 ---
