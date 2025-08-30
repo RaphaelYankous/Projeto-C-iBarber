@@ -30,11 +30,15 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 ### Requisitos Funcionais
 
+### Requisitos Funcionais
+
 |ID    | Descrição do Requisito  | Prioridade |
 |------|-----------------------------------------|----|
-|RF-001| A aplicação deve permitir que o usuário avalie uma agência de intercâmbio com base na sua experiência| ALTA | 
-|RF-002| A aplicação deve permitir que o usuário inclua comentários ao fazer uma avaliação de uma agência de intercâmbio    | ALTA |
-|RF-003| A aplicação deve permitir que o usuário consulte todas as agências de intercâmbio cadastradas ordenando-as com base em suas notas | ALTA |
+|RF-001| O sistema deve permitir cadastro de clientes, barbeiros e administradores | ALTA | 
+|RF-002| O sistema deve permitir agendamento, reagendamento e cancelamento    | ALTA |
+|RF-003| O sistema deve enviar notificações automáticas (WhatsApp, e-mail, SMS) | ALTA |
+|RF-004| O barbeiro deve poder visualizar apenas sua agenda | MÉDIA | 
+|RF-005| O administrador deve poder gerar relatórios    | ALTA |
 
 ### Requisitos não Funcionais
 
