@@ -39,6 +39,17 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-003| O sistema deve enviar notificações automáticas (WhatsApp, e-mail, SMS) | ALTA |
 |RF-004| O barbeiro deve poder visualizar apenas sua agenda | MÉDIA | 
 |RF-005| O administrador deve poder gerar relatórios    | ALTA |
+|RF-006| O sistema deve permitir cadastro de barbearias | ALTA |
+|RF-007| O sistema deve realizar exclusao e inclusao de novos horarios automaticamente de acordo com a rotatividade de clientes. | ALTA |
+
+### Requisitos não Funcionais
+
+|ID     | Descrição do Requisito  |Prioridade |
+|-------|-------------------------|----|
+|RNF-001| O sistema deve ser responsivo (PC, tablet e celular) | ALTA | 
+|RNF-002| O sistema deve ser seguro (autenticação e criptografia) |  ALTA |
+|RNF-003| O sistema deve suportar múltiplos barbeiros e serviços | MÉDIA | 
+
 
 ### Requisitos não Funcionais
 
