@@ -1,29 +1,28 @@
-message: Please cite this software using these metadata.
-title:
+title: Software Acadêmico PUC Minas
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
+  - family-names: Santos
+    given-names: Andre
+  - family-names: Yankous
+    given-names: Raphael
+  - family-names: de Oliveira
+    given-names: Julio
+  - family-names: Lima
+    given-names: Leticia
+  - family-names: Rodrigues
+    given-names: Kelven
+  - family-names: Rodrigues
+    given-names: Marih
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: Neil
+    given-names: Paiva
   - name-suffix: Professor
     affiliation: PUC Minas
     family-names: 
     given-names: 
 keywords:
-  - 
-  - 
-repository-code: 
+  - PUC Minas
+  - software acadêmico
+repository-code: https://github.com/seu-usuario/seu-repositorio
 version: 1.0.0
-date-released: 2023-10-31
+date-released: 2025-08-30
