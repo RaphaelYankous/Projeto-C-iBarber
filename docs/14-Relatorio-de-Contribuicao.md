@@ -5,11 +5,11 @@
 | Nome Completo       | Função Principal             |
 |---------------------|------------------------------|
 | André Ferreira Bernardes     | Documentação        |
-| Julio de Oliveira Nascimento           |Documentação      |
+| Raphael Yankous Machado Clemente           |Documentação      |
 | Kelven Rodrigues da Silva           | Narração e Video    |
-| Letícia de Lima Batista        | Planejamento e metodologia   |
+| Julio de Oliveira Nascimento       | Planejamento e metodologia   |
 | Mariana Rodrigues de Oliveira Amorim        | Roteiro   |
-| Raphael Yankous Machado Clemente        | Diagrama   |
+| Letícia de Lima Batista         | Diagrama   |
 
 ---
 
@@ -17,12 +17,12 @@
 
 ### André Ferreira Bernardes
 - Redação da documentação de contexto e especificação do projeto
-- Elaboração dos planos de teste de funcionalidades e usabilidade
 - Atualização dos arquivos no GitHub com commits organizados
 
 ### Julio de Oliveira Nascimento
 - Organização das reuniões semanais
 - Suporte na definição de requisitos funcionais
+- Criação das personas 
 
 ### Kelven Rodrigues da Silva
 - Desenvolvimento das funcionalidades principais da aplicação
@@ -31,6 +31,7 @@
 
 ### Letícia de Lima Batista
 - Definição da metodologia de trabalho (Scrum- Registro das decisões e acompanhamento das entregas
+- Definição do problema e solução 
 
 ### Mariana Rodrigues de Oliveira Amorim
 - Roteiro do video
@@ -44,7 +45,7 @@
 
 ## 🧰 Ferramentas Utilizadas
 
-- **GitHub**: versionamento de código e documentação
+- **GitHub**: documentação
 - **microsoft teams & Whatsapp**: reuniões de alinhamento
 - **Markdown**: estruturação da documentação
 
