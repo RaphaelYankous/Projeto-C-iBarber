@@ -6,9 +6,9 @@
 |---------------------|------------------------------|
 | André Ferreira Bernardes     | Documentação        |
 | Julio de Oliveira Nascimento           |Documentação      |
-| Kelven Rodrigues da Silva           | Video    |
+| Kelven Rodrigues da Silva           | Narração e Video    |
 | Letícia de Lima Batista        | Planejamento e metodologia   |
-| Mariana Rodrigues de Oliveira Amorim        | Planejamento e metodologia   |
+| Mariana Rodrigues de Oliveira Amorim        | Roteiro   |
 | Raphael Yankous Machado Clemente        | Diagrama   |
 
 ---
@@ -33,7 +33,7 @@
 - Definição da metodologia de trabalho (Scrum- Registro das decisões e acompanhamento das entregas
 
 ### Mariana Rodrigues de Oliveira Amorim
-- Registro das decisões e acompanhamento das entregas
+- Roteiro do video
 - Suporte na definição de requisitos funcionais
 
 - ### Raphael Yankous Machado Clemente
