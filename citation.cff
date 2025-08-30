@@ -1,6 +1,6 @@
 title: Software Acadêmico PUC Minas
 authors:
-  - family-names: Santos
+  - family-names: Ferreira
     given-names: Andre
   - family-names: Yankous
     given-names: Raphael
@@ -11,7 +11,7 @@ authors:
   - family-names: Rodrigues
     given-names: Kelven
   - family-names: Rodrigues
-    given-names: Marih
+    given-names: Mariana
   - name-suffix: Professor
     affiliation: PUC Minas
     family-names: Neil
@@ -26,3 +26,4 @@ keywords:
 repository-code: https://github.com/seu-usuario/seu-repositorio
 version: 1.0.0
 date-released: 2025-08-30
+
