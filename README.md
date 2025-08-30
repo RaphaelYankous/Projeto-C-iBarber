@@ -1,4 +1,4 @@
-# IBarber
+# iBarber
 
 `Análise e Desenvolvimento de Sistemas - PUC Minas`
 
