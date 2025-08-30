@@ -97,5 +97,6 @@ Enumere as restrições à sua solução. Lembre-se de que as restrições geral
 
 ## Diagrama de Casos de Uso
 
-<img width="681" height="610" alt="Barbearia - Diagrama de Caso de Uso" src="https://github.com/user-attachments/assets/5ae7b525-9e2b-4e42-a402-5083f625470b" />
+<img width="681" height="610" alt="Barbearia - Diagrama de Caso de Uso (1)" src="https://github.com/user-attachments/assets/8609be9a-4f28-47e2-9d14-0f057b1f11de" />
+
 
