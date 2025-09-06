@@ -34,13 +34,16 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 |ID    | Descrição do Requisito  | Prioridade |
 |------|-----------------------------------------|----|
-|RF-001| O sistema deve permitir cadastro de clientes, barbeiros e administradores | ALTA | 
-|RF-002| O sistema deve permitir agendamento, reagendamento e cancelamento    | ALTA |
-|RF-003| O sistema deve enviar notificações automáticas (WhatsApp, e-mail, SMS) | ALTA |
-|RF-004| O barbeiro deve poder visualizar apenas sua agenda | MÉDIA | 
-|RF-005| O administrador deve poder gerar relatórios    | ALTA |
-|RF-006| O sistema deve permitir cadastro de barbearias | ALTA |
-|RF-007| O sistema deve realizar exclusao e inclusao de novos horarios automaticamente de acordo com a rotatividade de clientes. | ALTA |
+|RF-001| O sistema deve permitir cadastro de barbearias, barbeiros e clientes. | ALTA | 
+|RF-002| O sistema deve permitir realizar o login | ALTA |
+|RF-003| O sistema deve permitir a recuperação de senha | MÉDIA |
+|RF-004| O sistema deve permitir o gerenciamento de cada  perfil. | ALTA | 
+|RF-005| O sistema deve permitir o gerenciamento da agenda por parte do cliente | ALTA |
+|RF-006| O sistema deve permitir a barbearia incluir serviços e preços, junto a um quadro de horários | ALTA |
+|RF-007| O sistema deve preencher de forma automatizada o quadro de horários da barbearia de acordo com o agendamento dos clientes. | ALTA |
+|RF-008| O sistema deve enviar notificações automáticas (E-mail) | ALTA |
+|RF-009| O sistema deve enviar notificações automáticas (WhatsApp e SMS) | BAIXA |
+|RF-010| O administrador (Barbearia) deve poder gerar relatórios ( Serviços mais utilizados, horários com mais agendamentos, pesquisas de satisfação)   | ALTA |
 
 ### Requisitos não Funcionais
 
