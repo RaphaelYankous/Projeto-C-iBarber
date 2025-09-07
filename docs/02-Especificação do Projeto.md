@@ -64,6 +64,6 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 ## Diagrama de Casos de Uso
 
-<img width="681" height="610" alt="Barbearia - Diagrama de Caso de Uso (1)" src="https://github.com/user-attachments/assets/8609be9a-4f28-47e2-9d14-0f057b1f11de" />
+<img width="687" height="610" alt="Barbearia - Diagrama de Caso de Uso (2)" src="https://github.com/user-attachments/assets/5bfbcfc9-878a-4f0f-b74e-ad344080e2fc" />
 
 
