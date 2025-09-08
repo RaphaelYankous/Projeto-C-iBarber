@@ -39,4 +39,4 @@ Clientes: pessoas de diferentes faixas etárias que frequentam barbearias e dese
 
 Profissionais (barbeiros/cabeleireiros): trabalhadores que atuam em barbearias e buscam maior organização de suas agendas, evitando atrasos e sobreposição de atendimentos.
 
-Administradores/gestores: responsáveis pelo gerenciamento do salão, que necessitam de relatórios, indicadores e ferramentas de controle para apoiar a gestão do negócio.
+Barbearias (Administradores/gestores): responsáveis pelo gerenciamento do salão, que necessitam de relatórios, indicadores e ferramentas de controle para apoiar a gestão do negócio.
