@@ -4,48 +4,33 @@
 
 Definição de como o software é estruturado em termos dos componentes que fazem parte da solução e do ambiente de hospedagem da aplicação.
 
-## Diagrama de Classes
+## Introdução
 
-O diagrama de classes ilustra graficamente como será a estrutura do software, e como cada uma das classes da sua estrutura estarão interligadas. Essas classes servem de modelo para materializar os objetos que executarão na memória.
+Este documento apresenta os artefatos essenciais que definem a arquitetura de software e a estrutura de dados para o projeto **Ibarber**. A modelagem é um processo sequencial e integrado, composto por três etapas fundamentais:
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Classes”.
+1.  **Diagrama de Classes:** Define a estrutura e o comportamento do software.
+2.  **Modelo ER (Entidade-Relacionamento):** Traduz essa estrutura para um nível conceitual dos dados.
+3.  **Projeto da Base de Dados:** Materializa o modelo conceitual em um formato físico (tabelas, colunas e chaves).
 
-> - [Diagramas de Classes - Documentação da IBM](https://www.ibm.com/docs/pt-br/rational-soft-arch/9.6.1?topic=diagrams-class)
-> - [O que é um diagrama de classe UML? | Lucidchart](https://www.lucidchart.com/pages/pt/o-que-e-diagrama-de-classe-uml)
+A construção coesa desses três elementos é crucial para garantir a consistência, facilitar a implementação e assegurar a qualidade final do sistema.
 
-## Modelo ER (Projeto Conceitual)
+---
 
-O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.
+## 1. Diagrama de Classes
 
-Sugestão de ferramentas para geração deste artefato: LucidChart e Draw.io.
+O Diagrama de Classes é uma representação visual da estrutura do software. Ele descreve as classes que o sistema terá, seus atributos (dados) e métodos (operações), além dos relacionamentos entre elas. Este diagrama serve como um "projeto" para os desenvolvedores construírem o código-fonte da aplicação.
 
-A referência abaixo irá auxiliá-lo na geração do artefato “Modelo ER”.
+![Diagrama de Classes](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/diagrama%20de%20classes.png?raw=true)
 
-> - [Como fazer um diagrama entidade relacionamento | Lucidchart](https://www.lucidchart.com/pages/pt/como-fazer-um-diagrama-entidade-relacionamento)
 
-## Projeto da Base de Dados
+---
 
-O projeto da base de dados corresponde à representação das entidades e relacionamentos identificadas no Modelo ER, no formato de tabelas, com colunas e chaves primárias/estrangeiras necessárias para representar corretamente as restrições de integridade.
- 
-Para mais informações, consulte o microfundamento "Modelagem de Dados".
+## 2. Modelo ER (Projeto Conceitual)
 
-## ATENÇÃO!!!
+O Modelo Entidade-Relacionamento (Modelo ER) funciona como uma ponte entre o Diagrama de Classes e o banco de dados. Ele representa, de forma conceitual, como as principais entidades (objetos, coisas) se relacionam entre si, focando exclusivamente na estrutura dos dados que serão armazenados.
 
-Os três artefatos — **Diagrama de Classes, Modelo ER e Projeto da Base de Dados** — devem ser desenvolvidos de forma sequencial e integrada, garantindo total coerência e compatibilidade entre eles. O diagrama de classes orienta a estrutura e o comportamento do software; o modelo ER traduz essa estrutura para o nível conceitual dos dados; e o projeto da base de dados materializa essas definições no formato físico (tabelas, colunas, chaves e restrições). A construção isolada ou desconexa desses elementos pode gerar inconsistências, dificultar a implementação e comprometer a qualidade do sistema.
+---
 
-## Tecnologias Utilizadas
+## 3. Projeto da Base de Dados
 
-Descreva aqui qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
-
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
-
-## Hospedagem
-
-Explique como a hospedagem e o lançamento da plataforma foi feita.
-
-> **Links Úteis**:
->
-> - [Website com GitHub Pages](https://pages.github.com/)
-> - [Programação colaborativa com Repl.it](https://repl.it/)
-> - [Getting Started with Heroku](https://devcenter.heroku.com/start)
-> - [Publicando Seu Site No Heroku](http://pythonclub.com.br/publicando-seu-hello-world-no-heroku.html)
+O Projeto da Base de Dados é a materialização do Modelo ER em uma estrutura física e lógica. Aqui, as entidades conceituais se transformam em **tabelas**, os atributos em **colunas**, e os relacionamentos são implementados através de **chaves primárias e estrangeiras**. Esta é a representação final que será usada para criar e gerenciar o banco de dados do sistema.
