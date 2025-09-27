@@ -31,189 +31,69 @@ As telas do sistema apresentam uma estrutura comum que é apresentada na figura 
 
 ## Wireframes
 
-Os wireframes são protótipos utilizados no design de interfaces para representar a estrutura de um site e o relacionamento entre suas páginas. Eles funcionam como ilustrações do layout e da disposição dos elementos essenciais da interface.
+Este documento apresenta os wireframes interativos para o fluxo de usuário do aplicativo.
 
-Fluxo Comum / Inicial
-1. Wireframe: Homepage (Página Inicial)
-Objetivo: Apresentar a proposta de valor e ser o ponto de partida para clientes e barbearias.
-Elementos: Layout com um grande campo de busca de endereço como foco principal e chamadas para ação (CTAs) claras para "Login" e "Cadastre-se".
-  
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/af23bcdc-a488-425f-8705-639b1e83ee96" />
+---
 
+#### **01 - Homepage**
 
+**Descrição:** A página inicial serve como o primeiro ponto de contato para o usuário, apresentando a proposta de valor do serviço, destaques e os principais pontos de navegação, como "Login" e "Criar Conta".
 
+**Imagem:**
+![Homepage](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/01%20-%20Home%20Page.png?raw=true)
 
-2. Wireframe: Cadastro (Seleção de Perfil)
-Objetivo: Direcionar o usuário para o formulário de cadastro correto, conforme o fluxograma.
+---
 
-Elementos:
-Título: "Como você deseja se cadastrar?"
-Botão/Opção 1: "Sou Cliente"
-Botão/Opção 2: "Sou Barbeiro / Dono de Barbearia"
+#### **02 - Login**
 
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/f48a8c14-46d5-4839-a9e4-2758f3564744" />
+**Descrição:** Tela onde usuários já cadastrados podem acessar suas contas fornecendo suas credenciais (geralmente e-mail e senha). Inclui um link para "Recuperação de Senha".
 
+**Imagem:**
+![Login](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/02%20-%20Login.png?raw=true)
 
+---
 
+#### **03 - Criação de Conta**
 
-3. Wireframe: Cadastro de Cliente
-   
-Objetivo: Coletar as informações específicas do cliente.
+**Descrição:** Página inicial do fluxo de cadastro, onde o novo usuário seleciona qual tipo de perfil deseja criar: "Cliente" ou "Barbearia".
 
-Elementos:
-Título: "Crie sua Conta de Cliente"
-Formulário com os campos: Nome Completo, Idade, CPF, Endereço (com busca de CEP), Email, Senha.
-Botão: "Cadastrar".
- 
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/33a67da5-920c-4a90-9ef2-51f665e8e250" />
+**Imagem:**
+![Criação de Conta](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/03%20-%20Cria%C3%A7%C3%A3o%20de%20conta.png?raw=true)
 
+---
 
+#### **04 - Criação de Conta Cliente**
 
+**Descrição:** Formulário de cadastro específico para o cliente final, solicitando informações essenciais como nome, e-mail, telefone e senha.
 
-4. Wireframe: Login
-Objetivo: Permitir o acesso e oferecer uma saída caso o usuário esqueça a senha.
+**Imagem:**
+![Criação de Conta Cliente](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/04%20-%20Cria%C3%A7%C3%A3o%20de%20conta%20cliente.png?raw=true)
 
-Elementos:
-Campos: Email, Senha.
-Botão: "Entrar".
-Link: "Esqueceu sua senha?". Este link levaria para uma nova tela simples.
+---
 
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/a45fe570-f11c-4a1d-ae95-aaa61ac7db57" />
+#### **05 - Criação de Conta Barbearia**
 
+**Descrição:** Formulário de cadastro para o estabelecimento, demandando informações detalhadas como nome da barbearia, CNPJ, endereço, horário de funcionamento e dados do responsável.
 
+**Imagem:**
+![Criação de Conta Barbearia](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/05%20-%20Cria%C3%A7%C3%A3o%20de%20conta%20barbearia.png?raw=true)
 
-4.1. Wireframe: Tela de Recuperação de Senha
+---
 
-Objetivo: Permitir a recuperação da senha.
+#### **06 - Recuperação de Senha**
 
-Elementos:
-Título: "Recupere seu Acesso"
-Texto explicativo: "Digite seu email e enviaremos um link para redefinir sua senha."
-Campo: Email
-Botão: "Enviar Link de Recuperação"
+**Descrição:** Fluxo para usuários que esqueceram a senha. O usuário insere seu e-mail para receber um link ou código que permitirá a redefinição de uma nova senha.
 
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/4ad0cd16-90e1-4bdf-95a5-293941be8c32" />
+**Imagem:**
+![Recuperação de Senha](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/06%20-%20Recupera%C3%A7%C3%A3o%20de%20senha.png?raw=true)
 
+---
 
+#### **07 - Autenticação**
 
+**Descrição:** Etapa de segurança adicional, como a autenticação de dois fatores (2FA), onde o usuário precisa inserir um código de verificação enviado por SMS ou e-mail para confirmar sua identidade e acessar a conta.
 
-Fluxo do Cliente (Após Login)
-Aqui começa a jornada de agendamento do cliente.
+**Imagem:**
+![Autenticação](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/07%20-%20Autentica%C3%A7%C3%A3o.png?raw=true)
 
-1.Wireframe: Página de Resultados da Busca (Após Inserir CEP)
-
-Objetivo: Mostrar as barbearias próximas, com a opção de selecionar para ver os serviços e agendar.
-
-Elementos:
-Informações da barbearia (fotos, endereço, mapa).
-Seção "Ordenar por distancia": Ordena as barbearias por proximidade do cep cadastrado.
-Seção "Ordenar por Avaliação": Ordena as barbearias por nivel de avaliação dos clientes.
-Seção "Mais resultados": Carrega resultados de barbearias alem dos disponíveis.
-
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/f1547ec4-1aa3-4a50-a0d5-7082f31e8621" />
-
-
-
-
-2. Wireframe: Agendamento - Passo 1: Seleção de Barbeiro
-
-Objetivo: Após o cliente clicar em "Agendar" em um serviço, ele deve escolher com qual profissional deseja ser atendido.
-
-Elementos:
-Resumo: "Você está agendando: [Nome do Serviço]".
-Título: "Com qual profissional você gostaria de agendar?"
-Lista de barbeiros que realizam aquele serviço, com foto, nome e um botão "Selecionar".
-
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/13260de4-5831-47f5-aa0c-2d4843a4e963" />
-
-
-
-
-3. Wireframe: Agendamento - Passo 2: Seleção de Data e Horário
-
-Objetivo: Mostrar os horários e serviços disponíveis especificamente para o barbeiro selecionado.
-
-Elementos:
-Resumo: "Agendando [Nome do Serviço] com [Nome do Barbeiro]".
-Calendário para selecionar o dia.
-Grid de horários/serviços disponíveis para aquele dia e profissional. Horários ocupados ficam desabilitados.
-
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/0cfdff6a-85ab-4049-9268-e61021e1a17b" />
-
-
-
-
-4. Wireframe: Confirmação do Agendamento
-
-Objetivo: Apresentar um resumo final para o cliente confirmar.
-
-Elementos:
-Título: "Revise e Confirme"
-Resumo completo: Barbearia, Serviço, Barbeiro, Data, Horário e Preço.
-Botão: "Confirmar Agendamento".
-
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/aeff77ec-4ca5-499d-9b0a-e0e0e770238d" />
-
-
-
-
-Fluxo do Dono da Barbearia (Painel de Controle)
-Telas para o gerenciamento do negócio.
-
-1. Wireframe: Dashboard do Dono da Barbearia
-
-Objetivo: Visão geral da agenda e acesso rápido às ferramentas de gerenciamento.
-
-Elementos:
-Visão da agenda do dia/semana.
-Menu de Navegação/Botões para: "Gerenciar Serviços", "Gerenciar Barbeiros", "Configurar Horários", "Relatórios".
-
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/d330f8e3-b896-482b-8474-8089c23bd815" />
-
-
-
-
-2. Wireframe: Perfil da Barbearia (com Barbeiros)
-
-Objetivo: Visão geral da barbearia e acesso rápido às ferramentas de gerenciamento.
-
-Elementos:
-Visão da barbearia 
-Menu de Navegação/Botões para: "Galeria de fotos", "informações da barbearia", "Nossos Barbeiros", "Nossos Serviços".
-
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/02787da1-8c4a-4597-894d-fe1f064fa88a" />
-
-
-
-
-3. Wireframe: Gerenciamento de Barbeiros
-
-Objetivo: Permitir que o dono adicione ou remova profissionais da sua barbearia.
-
-Elementos:
-Botão: "Adicionar Novo Barbeiro" (abre um formulário para cadastrar ou convidar por email).
-Lista dos barbeiros já vinculados, com opções para "Editar" ou "Remover".
-
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/5401278f-0775-4c23-aa49-765fe823128b" />
-
-
-
-
-7. Wireframe: Gerenciamento de Horários (Quadro de Horário por Barbeiro)
-
-Objetivo: Configurar a jornada de trabalho de cada profissional.
-
-Elementos:
-Dropdown/Seletor: "Configurar agenda para: [Nome do Barbeiro]".
-Grid da semana (Segunda a Domingo) onde o dono pode marcar os dias de trabalho e definir os horários de início, fim e pausas para o barbeiro selecionado.
-Botão: "Salvar Agenda do Profissional".
-
-<img width="512" height="512" alt="image" src="https://github.com/user-attachments/assets/3f4cb1d9-0d0b-43ab-98f8-7656863f4863" />
-
-
-
-
-
-
-
-
+---
