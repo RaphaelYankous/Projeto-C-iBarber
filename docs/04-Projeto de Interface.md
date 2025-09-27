@@ -10,8 +10,33 @@
 <img width="385" height="340" alt="Diagrama" src="https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/Diagrama%20de%20Fluxo.png?raw=true" />
 
 ## Userflow
+
+O fluxograma apresentado na figura 1 mostra o fluxo de interação do usuário pelas telas do sistema. Cada uma das telas deste fluxo é detalhada na seção de Protótipo de baixa fidelidade que se segue.
+
 <img width="385" height="340" alt="Diagrama" src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/11.png?raw=true" />
 
+### Protótipo de baixa fidelidade
+
+As telas do sistema apresentam uma estrutura comum que é apresentada na figura 2. Nesta estrutura existem 3 grandes blocos, descritos a seguir. São eles:
+<ul>
+  <li>Cabeçalho - local onde estão dispostos o nome da aplicação web e navegação principal do site (menu da aplicação);</li>
+  <li>Conteúdo - apresenta o conteúdo da tela em questão;</li>
+  <li>Rodapé - apresenta informações sobre os direitos autorais.</li>
+</ul>
+
+<figure> 
+  <img src="https://user-images.githubusercontent.com/100447878/164074128-7b006e50-8621-4964-b0fd-07a90e626673.png"
+    <figcaption>Figura 2 - Estrutura padrão do site
+</figure> 
+
+<hr>
+
+ <h3>
+  <b>Tela - Home page</b>
+ </h3>
+<p>A tela Home page apresenta um menu superior, que permite ter acesso às funcionalidades, Calculadoras, Histórico, Metas, Contato, e opções de Login e Cadastro.</p>
+  
+![perfil](https://github.com/user-attachments/assets/99a7b05a-7107-486a-bc66-61104ec5e3b8)
 
 
 ## Wireframes
