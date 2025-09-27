@@ -37,6 +37,4 @@ O público-alvo da aplicação compreende três perfis principais:
 
 Clientes: pessoas de diferentes faixas etárias que frequentam barbearias e desejam praticidade na marcação de horários. Em sua maioria, já estão habituados ao uso de aplicativos e preferem soluções digitais.
 
-Profissionais (barbeiros/cabeleireiros): trabalhadores que atuam em barbearias e buscam maior organização de suas agendas, evitando atrasos e sobreposição de atendimentos.
-
-Barbearias (Administradores/gestores): responsáveis pelo gerenciamento do salão, que necessitam de relatórios, indicadores e ferramentas de controle para apoiar a gestão do negócio.
+Administradores/gestores: responsáveis pelo gerenciamento do salão, que necessitam de relatórios, indicadores e ferramentas de controle para apoiar a gestão do negócio, auxiliando os profissionais (barbeiros/cabeleireiros) que buscam maior organização de suas agendas, assim evitando atrasos e sobreposição de atendimentos.
