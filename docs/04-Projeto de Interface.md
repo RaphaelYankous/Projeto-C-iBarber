@@ -9,6 +9,11 @@
 
 <img width="385" height="340" alt="Diagrama" src="https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/Diagrama%20de%20Fluxo.png?raw=true" />
 
+## Userflow
+<img width="385" height="340" alt="Diagrama" src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/11.png?raw=true" />
+
+
+
 ## Wireframes
 
 Os wireframes são protótipos utilizados no design de interfaces para representar a estrutura de um site e o relacionamento entre suas páginas. Eles funcionam como ilustrações do layout e da disposição dos elementos essenciais da interface.
