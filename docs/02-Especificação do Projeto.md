@@ -20,9 +20,9 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 |--------------------|------------------------------------|----------------------------------------|
 |João (Cliente)  | Agendar meu corte pelo celular           | Ter praticidade e evitar ligações               |
 |Maria (Cliente)       | Receber lembretes automáticos                 | Não esquecer meus compromissos |
-|Carlos (Barbeiro)  | Ver minha agenda organizada em tempo real           | Evitar conflitos de horário               |
+|Carlos (Admin)  | Ver minha agenda organizada em tempo real           | Evitar conflitos de horário               |
 |Ana (Admin)      | Ter relatórios de agendamentos e faturamento                 | Controlar melhor o negócio |
-|Pedro (Barbeiro) | Gerenciar horários e organizar agenda     | Busca organizar seu trabalho         |
+|Pedro (Admin) | Gerenciar horários e organizar agenda     | Busca organizar seu trabalho         |
 
 ## Requisitos
 
