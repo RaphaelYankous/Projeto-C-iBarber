@@ -1,31 +1,41 @@
-# Plano de Testes de Software
+# 08 – Plano de Testes de Software
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>
+## 1. Objetivo
 
-Apresente os cenários de testes utilizados na realização dos testes da sua aplicação. Escolha cenários de testes que demonstrem os requisitos sendo satisfeitos.
+Garantir que as funcionalidades entregues atuem conforme especificado e que regressões sejam evitadas durante novas implementações.
 
-Não deixe de enumerar os casos de teste de forma sequencial e de garantir que o(s) requisito(s) associado(s) a cada um deles está(ão) correto(s) - de acordo com o que foi definido na seção "2 - Especificação do Projeto". 
+## 2. Tipos de Testes
 
-Por exemplo:
- 
-| **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	| RF-00X - A aplicação deve apresentar, na página principal, a funcionalidade de cadastro de usuários para que esses consigam criar e gerenciar seu perfil. |
-| Objetivo do Teste 	| Verificar se o usuário consegue se cadastrar na aplicação. |
-| Passos 	| - Acessar o navegador <br> - Informar o endereço do site https://adota-pet.herokuapp.com/src/index.html<br> - Clicar em "Criar conta" <br> - Preencher os campos obrigatórios (e-mail, nome, sobrenome, celular, CPF, senha, confirmação de senha) <br> - Aceitar os termos de uso <br> - Clicar em "Registrar" |
-|Critério de Êxito | - O cadastro foi realizado com sucesso. |
-|  	|  	|
-| Caso de Teste 	| CT02 – Efetuar login	|
-|Requisito Associado | RF-00Y	- A aplicação deve possuir opção de fazer login, sendo o login o endereço de e-mail. |
-| Objetivo do Teste 	| Verificar se o usuário consegue realizar login. |
-| Passos 	| - Acessar o navegador <br> - Informar o endereço do site https://adota-pet.herokuapp.com/src/index.html<br> - Clicar no botão "Entrar" <br> - Preencher o campo de e-mail <br> - Preencher o campo da senha <br> - Clicar em "Login" |
-|Critério de Êxito | - O login foi realizado com sucesso. |
+-   **Unitários:** Testes focados na lógica isolada de componentes ou funções (ex: funções de agendamento, validações de formulário).
+-   **Integração:** Testes que verificam a comunicação entre diferentes partes do sistema (ex: endpoints da API, comunicação cliente-servidor).
+-   **End-to-end (E2E):** Testes que simulam o fluxo completo do usuário na aplicação (ex: login → agendamento → confirmação).
+-   **Regressão:** Execução de uma suíte de testes automatizados após alterações críticas no código para garantir que funcionalidades existentes não foram quebradas.
+-   **Performance (Básico):** Análise de endpoints críticos sob carga simulada para identificar gargalos.
 
- 
-> **Links Úteis**:
-> - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
-> - [Práticas e Técnicas de Testes Ágeis](http://assiste.serpro.gov.br/serproagil/Apresenta/slides.pdf)
-> -  [Teste de Software: Conceitos e tipos de testes](https://blog.onedaytesting.com.br/teste-de-software/)
-> - [Criação e Geração de Planos de Teste de Software](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
-> - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
-> - [UX Tools](https://uxdesign.cc/ux-user-research-and-user-testing-tools-2d339d379dc7)
+## 3. Ferramentas Sugeridas
+
+-   **Testes Unitários e de Integração:**
+    -   **Front-end:** Navegador com console aberto.
+
+## 4. Escopo dos Testes (Exemplos de Cenários)
+
+-   **Autenticação:**
+    -   Login com credenciais válidas.
+    -   Login com credenciais inválidas (senha ou e-mail incorretos).
+    -   Processo de recuperação de senha.
+-   **Agendamento:**
+    -   Criar um novo agendamento em um horário disponível.
+    -   Impedir a criação de agendamento em horário já ocupado (duplicidade).
+    -   Realizar o reagendamento de um serviço.
+    -   Cancelar um agendamento.
+-   **Agenda do Barbeiro:**
+    -   Verificar se a agenda reflete os novos agendamentos em tempo real.
+    -   Garantir que horários cancelados voltem a ficar disponíveis.
+-   **Relatórios:**
+    -   Verificar a integridade e a precisão dos dados exportados nos relatórios.
+
+## 5. Critérios de Aprovação
+
+-   100% dos testes unitários das funções críticas devem passar.
+-   Os cenários E2E principais (fluxos do MVP) devem passar em todas as execuções.
+-   Erros críticos (que impedem o uso da funcionalidade) devem ser resolvidos antes do merge para a branch `main`.
