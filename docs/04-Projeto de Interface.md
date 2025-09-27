@@ -29,16 +29,6 @@ As telas do sistema apresentam uma estrutura comum que é apresentada na figura 
     <figcaption>Figura 2 - Estrutura padrão do site
 </figure> 
 
-<hr>
-
- <h3>
-  <b>Tela - Home page</b>
- </h3>
-<p>A tela Home page apresenta um menu superior, que permite ter acesso às funcionalidades, Calculadoras, Histórico, Metas, Contato, e opções de Login e Cadastro.</p>
-  
-![perfil](https://github.com/user-attachments/assets/99a7b05a-7107-486a-bc66-61104ec5e3b8)
-
-
 ## Wireframes
 
 Os wireframes são protótipos utilizados no design de interfaces para representar a estrutura de um site e o relacionamento entre suas páginas. Eles funcionam como ilustrações do layout e da disposição dos elementos essenciais da interface.
