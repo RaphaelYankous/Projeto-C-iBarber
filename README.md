@@ -40,17 +40,20 @@ Além disso, a solução oferecerá painéis específicos para clientes, barbeir
 <li><a href="docs/01-Documentação de Contexto.md"> Documentação de Contexto</a></li>
 <li><a href="docs/02-Especificação do Projeto.md"> Especificação do Projeto</a></li>
 <li><a href="docs/03-Metodologia.md"> Metodologia</a></li>
-<li><a href="docs/04-Projeto de Interface.md"> Projeto de Interface</a></li>
-<li><a href="docs/05-Arquitetura da Solução.md"> Arquitetura da Solução</a></li>
+<li><a href="docs/04-Diagrama de Fluxo.md"> Diagrama de Fluxo</a></li>
+<li><a href="docs/05-Diagrama de Classes.md"> Diagrama de Classes</a></li>
 <li><a href="docs/06-Template Padrão da Aplicação.md"> Template Padrão da Aplicação</a></li>
 <li><a href="docs/07-Programação de Funcionalidades.md"> Programação de Funcionalidades</a></li>
 <li><a href="docs/08-Plano de Testes de Software.md"> Plano de Testes de Software</a></li>
-<li><a href="docs/09-Registro de Testes de Software.md"> Registro de Testes de Software</a></li>
-<li><a href="docs/10-Plano de Testes de Usabilidade.md"> Plano de Testes de Usabilidade</a></li>
-<li><a href="docs/11-Registro de Testes de Usabilidade.md"> Registro de Testes de Usabilidade</a></li>
-<li><a href="docs/12-Apresentação do Projeto.md"> Apresentação do Projeto</a></li>
-<li><a href="docs/13-Referências.md"> Referências</a></li>
-<li><a href="docs/14-Relatorio-de-Contribuicao.md"> Relatorio de Contribuicao</a></li>
+<li><a href="docs/09-Plano de Testes de Usabilidade.md"> Plano de Testes de Usabilidade</a></li>
+<li><a href="docs/10-Projeto da Base de Dados.md"> Projeto da Base de Dados</a></li>
+<li><a href="docs/11-Registro de Testes de Software.md"> Registro de Testes de Software</a></li>
+<li><a href="docs/12-Registro de Testes de Usabilidade.md"> Registro de Testes de Usabilidade</a></li>
+<li><a href="docs/13-Apresentação do Projeto.md"> Apresentação do Projeto</a></li>
+<li><a href="docs/14-Referências.md"> Referências</a></li>
+<li><a href="docs/15-Wireframes Interativos.md"> Wireframes Interativos</a></li>
+<li><a href="docs/16-Projeto do Github com Backlog e Plano de Sprints.md"> Projeto do Github com Backlog e Plano de Sprints</a></li>
+<li><a href="docs/17-Modelo entidade relacionamento.md"> Modelo entidade relacionamento</a></li>
 </ol>
 
 # Código
