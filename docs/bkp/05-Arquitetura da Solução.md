@@ -8,10 +8,9 @@ Definição de como o software é estruturado em termos dos componentes que faze
 
 O diagrama de classes ilustra graficamente como será a estrutura do software, e como cada uma das classes da sua estrutura estarão interligadas. Essas classes servem de modelo para materializar os objetos que executarão na memória.
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Classes”.
+O Diagrama de Classes é uma representação visual da estrutura do software. Ele descreve as classes que o sistema terá, seus atributos (dados) e métodos (operações), além dos relacionamentos entre elas. Este diagrama serve como um "projeto" para os desenvolvedores construírem o código-fonte da aplicação.
 
-> - [Diagramas de Classes - Documentação da IBM](https://www.ibm.com/docs/pt-br/rational-soft-arch/9.6.1?topic=diagrams-class)
-> - [O que é um diagrama de classe UML? | Lucidchart](https://www.lucidchart.com/pages/pt/o-que-e-diagrama-de-classe-uml)
+![Diagrama de Classes](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/diagrama%20de%20classes.png?raw=true)
 
 ## Modelo ER (Projeto Conceitual)
 
