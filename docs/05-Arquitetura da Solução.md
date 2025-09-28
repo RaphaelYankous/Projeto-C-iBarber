@@ -4,17 +4,6 @@
 
 Definição de como o software é estruturado em termos dos componentes que fazem parte da solução e do ambiente de hospedagem da aplicação.
 
-## Introdução
-
-Este documento apresenta os artefatos essenciais que definem a arquitetura de software e a estrutura de dados para o projeto **Ibarber**. A modelagem é um processo sequencial e integrado, composto por três etapas fundamentais:
-
-1.  **Diagrama de Classes:** Define a estrutura e o comportamento do software.
-2.  **Modelo ER (Entidade-Relacionamento):** Traduz essa estrutura para um nível conceitual dos dados.
-3.  **Projeto da Base de Dados:** Materializa o modelo conceitual em um formato físico (tabelas, colunas e chaves).
-
-A construção coesa desses três elementos é crucial para garantir a consistência, facilitar a implementação e assegurar a qualidade final do sistema.
-
----
 
 ## 1. Diagrama de Classes
 
