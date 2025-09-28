@@ -1,71 +1,78 @@
-# Plano de Testes de Usabilidade
+# 10 – Plano de Testes de Usabilidade
 
-Os testes de usabilidade permitem avaliar a qualidade da interface com o usuário da aplicação interativa.
+## Introdução
 
-Um plano de teste de usabilidade deverá conter: 
+O teste de usabilidade é uma etapa fundamental no ciclo de desenvolvimento do sistema **Ibarber**. Ele consiste em uma avaliação prática da interface do usuário, observando pessoas reais enquanto interagem com a aplicação para executar tarefas específicas. O objetivo principal não é encontrar bugs no código, mas sim identificar problemas de design, barreiras de navegação e pontos de fricção que possam frustrar ou confundir o usuário.
 
-## Definição do(s) objetivo(s)
+Este plano descreve a metodologia, os participantes, as tarefas e as métricas que serão utilizadas para conduzir os testes de usabilidade, garantindo que o produto final seja não apenas funcional, mas também intuitivo, eficiente e agradável de usar.
 
-Antes de iniciar os testes, é essencial definir o que se deseja avaliar na usabilidade do sistema. 
-Alguns exemplos de objetivos são:
-- Verificar se os usuários conseguem concluir tarefas essenciais sem dificuldades.
-- Identificar barreiras na navegação e interação com o sistema.
-- Avaliar a eficiência e a satisfação do usuário ao utilizar a interface.
-- Testar a acessibilidade para diferentes perfis de usuários.
+---
 
-## Seleção dos participantes
+## 1. Objetivos do Teste
 
-Para garantir que o teste reflita o uso real do sistema, escolha participantes representativos do público-alvo.
+O objetivo geral é avaliar a qualidade da experiência do usuário (UX) na interface do sistema **Ibarber**. Os objetivos específicos são:
 
-**Critérios para selecionar participantes:**
-- Perfis variados (experientes e iniciantes no sistema).
-- Diferentes níveis de familiaridade com tecnologia.
-- Pessoas com necessidades especiais (se aplicável).
+-   **Verificar a Eficácia:** Determinar se os usuários dos dois perfis (**cliente** e **barbearia**) conseguem completar tarefas essenciais com sucesso e sem assistência.
+-   **Medir a Eficiência:** Avaliar o tempo e o esforço necessários para que os usuários concluam essas tarefas, identificando fluxos que possam ser otimizados.
+-   **Avaliar a Satisfação:** Medir o nível de satisfação subjetiva dos usuários ao interagir com a interface, utilizando métricas padronizadas.
+-   **Identificar Problemas:** Localizar e documentar problemas específicos de usabilidade, como botões confusos, fluxos de navegação ilógicos ou falta de feedback do sistema.
+-   **Coletar Feedback Qualitativo:** Reunir sugestões e comentários diretos dos usuários para guiar futuras melhorias no design.
 
-**Quantidade recomendada:**
-Mínimo: 5 participantes.
-Ideal: Entre 8 e 12 para maior diversidade.
+---
 
-## Definição de cenários de teste
+## 2. Metodologia e Abordagem
 
-Os cenários representam tarefas reais que os usuários executam no sistema. Neste projeto, cada grupo deverá definir, no mínimo, **CINCO cenários para a aplicação** e cada cenário deve incluir:
+### 2.1. Perfil dos Participantes
+Serão recrutados de **5 a 8 usuários** para cada um dos três perfis, totalizando entre 15 e 24 sessões de teste. A seleção buscará participantes com diferentes níveis de familiaridade com tecnologia.
 
-- Objetivo: O que será avaliado.
-- Contexto: A situação que leva o usuário a interagir com o sistema.
-- Tarefa: A ação que o usuário deve realizar.
-- Critério de sucesso: Como determinar se a tarefa foi concluída corretamente.
+-   **Cliente:** Usuários que costumam agendar serviços online (não necessariamente de barbearia). Incluirá tanto jovens acostumados com aplicativos quanto pessoas com menos experiência digital.
+-   **Barbeiro (Profissional):** Profissionais da área que possam ou não usar sistemas de agenda digital atualmente. O foco é avaliar se a transição ou o uso da ferramenta é natural para eles.
+-   **Administrador:** Pessoas com perfil de gerenciamento de pequenos negócios, que seriam responsáveis por cadastrar serviços, profissionais e analisar resultados.
 
-**Exemplo: Cenário 1**
+### 2.2. Procedimento do Teste
+Cada sessão será individual, moderada e terá duração aproximada de 30 minutos, seguindo o roteiro:
 
-**Objetivo:** Avaliar a facilidade e eficiência do usuário em pesquisar, adicionar um produto ao carrinho e finalizar a compra sem dificuldades.
+1.  **Introdução (5 min):** O moderador apresenta o objetivo do teste (avaliar o sistema, não o usuário), explica o protocolo "pense em voz alta" e solicita o consentimento para a gravação da tela e do áudio.
+2.  **Execução das Tarefas (15-20 min):** O participante recebe um cenário e executa as tarefas propostas enquanto verbaliza seus pensamentos. O moderador observa e faz anotações, intervindo o mínimo possível.
+3.  **Questionário Pós-Teste (5 min):** O participante preenche o questionário SUS (System Usability Scale).
+4.  **Debriefing (5 min):** Uma conversa final para coletar impressões gerais, críticas e sugestões.
 
-**Contexto:** O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.
+### 2.3. Cenários e Tarefas
+As tarefas propostas simulam o uso real do sistema:
 
-**Tarefa(s):** 
-- Acessar o site e localizar a barra de pesquisa.
-- Pesquisar por "notebook" e utilizar os filtros para refinar a busca (exemplo: marca, preço, processador).
-- Escolher um dos notebooks listados e acessar a página do produto.
-- Adicionar o produto ao carrinho.
-- Finalizar a compra, preenchendo os dados de pagamento e endereço de entrega.
-- Confirmar a transação e verificar a tela de pedido concluído.
+-   **Cenário do Cliente:** "Imagine que você precisa cortar o cabelo esta semana. Use o sistema para encontrar um horário com seu barbeiro preferido, agendar o serviço de 'Corte Masculino' e, depois, imagine que surgiu um imprevisto e você precisa cancelar este agendamento."
+-   **Cenário do Barbeiro:** "Você acabou de finalizar o atendimento de um cliente. Acesse sua agenda e marque o serviço como 'concluído' para liberar o horário seguinte."
+-   **Cenário do Administrador:** "É o final do mês e você precisa verificar o desempenho da barbearia. Utilize o sistema para gerar um relatório que mostre o faturamento total de agosto de 2025."
 
-**Critério(s) de Sucesso(s):**
-- O usuário consegue encontrar e filtrar os produtos sem dificuldades.
-- O produto é adicionado ao carrinho corretamente.
-- O usuário consegue preencher as informações de pagamento e entrega sem erros.
-- A compra é finalizada com sucesso, e o usuário visualiza a confirmação do pedido.
-- Todo o processo ocorre em menos de 5 minutos, sem necessidade de assistência.
+---
 
-## Métodos de coleta de dados
+## 3. Ferramentas e Instrumentos de Coleta
 
-Os dados coletados devem ajudar a entender a experiência dos usuários e os dados podem ser coletados por observação direta incluindo métricas quantitativas (quantidade de cliques, número de erros, tempo gasto para cada tarefa etc.), métricas qualitativas (dificuldades, comentários etc.) e questionários pós-teste (A interface foi fácil de entender? Você encontrou dificuldades em alguma etapa? O que poderia ser melhorado?)
+Para garantir a consistência e a qualidade dos dados coletados, os seguintes instrumentos serão utilizados:
 
-Para cada voluntário do teste, é fundamental coletar e apresentar todos os dados/métricas previamente definidos, mas não se esqueça: atendendo à LGPD (Lei Geral de Proteção de Dados), nenhum dado sensível, que permita identificar o voluntário, deverá ser apresentado).
+-   **Roteiro de Tarefas:** Um documento padronizado para o moderador, garantindo que todos os participantes recebam as mesmas instruções.
+-   **System Usability Scale (SUS):** Um questionário padrão da indústria com 10 perguntas para gerar uma pontuação quantitativa da percepção de usabilidade.
+-   **Software de Gravação de Tela:** Ferramentas como Loom ou OBS Studio para gravar a tela e o áudio, permitindo uma análise posterior detalhada das sessões.
+-   **Formulário de Anotações do Moderador:** Um template para registrar observações importantes, como tempo de tarefa, erros, hesitações e citações diretas dos participantes.
 
-As referências abaixo irão auxiliá-lo na geração do artefato "Plano de Testes de Usabilidade".
+---
 
-> **Links Úteis**:
-> - [Teste De Usabilidade: O Que É e Como Fazer Passo a Passo (neilpatel.com)](https://neilpatel.com/br/blog/teste-de-usabilidade/)
-> - [Teste de usabilidade: tudo o que você precisa saber! | by Jon Vieira | Aela.io | Medium](https://medium.com/aela/teste-de-usabilidade-o-que-voc%C3%AA-precisa-saber-39a36343d9a6/)
-> - [Planejando testes de usabilidade: o que (e o que não) fazer | iMasters](https://imasters.com.br/design-ux/planejando-testes-de-usabilidade-o-que-e-o-que-nao-fazer/)
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+## 4. Métricas e Critérios de Sucesso
+
+A usabilidade do sistema será considerada aprovada se as seguintes metas forem atingidas:
+
+### 4.1. Métricas Quantitativas
+-   **Taxa de Sucesso na Tarefa:** Pelo menos **80%** dos participantes devem conseguir completar as tarefas propostas sem erros críticos ou ajuda do moderador.
+-   **Pontuação SUS:** A pontuação média do System Usability Scale deve ser igual ou superior a **70**, o que indica uma usabilidade "boa" na escala padrão.
+
+### 4.2. Métricas Qualitativas
+-   **Feedback Subjetivo:** Análise dos comentários e sugestões para identificar padrões e pontos de melhoria recorrentes.
+-   **Lista de Problemas:** Ao final de todos os testes, será compilada uma lista de problemas de usabilidade, priorizada por severidade (crítico, alto, médio, baixo), que servirá como um backlog de melhorias para a equipe de desenvolvimento.
+
+---
+
+## 5. Cronograma Proposto
+
+-   **Semana 1:** Recrutamento dos participantes e finalização dos roteiros de teste.
+-   **Semana 2:** Execução das sessões de teste de usabilidade com todos os perfis.
+-   **Semana 3:** Análise dos dados coletados, tabulação dos resultados e elaboração do relatório final com os achados e recomendações.
