@@ -180,3 +180,5 @@ erDiagram
         DECIMAL receita
         INT id_admin FK
     }
+
+<img width="1035" height="688" alt="image" src="https://github.com/user-attachments/assets/c288bb93-f0c2-4768-ae7e-8892ba352710" />
