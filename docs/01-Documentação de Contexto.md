@@ -34,7 +34,7 @@ Assim, a aplicação se mostra relevante para melhorar a organização dos negó
 
 ## Público-Alvo
 
-O público-alvo da aplicação compreende três perfis principais:
+O público-alvo da aplicação compreende dois perfis principais:
 
 Clientes: pessoas de diferentes faixas etárias que frequentam barbearias e desejam praticidade na marcação de horários. Em sua maioria, já estão habituados ao uso de aplicativos e preferem soluções digitais.
 
