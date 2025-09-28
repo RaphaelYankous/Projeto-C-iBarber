@@ -120,6 +120,10 @@ Os relacionamentos definem como as entidades interagem entre si. A **cardinalida
 
 ---
 
+# Projeto da Base de Dados - Ibarber
+
+Este documento detalha a estrutura, os relacionamentos e os dados iniciais do banco de dados relacional projetado para o sistema **Ibarber**. O modelo foi concebido para suportar todas as funcionalidades principais da aplicação, desde o agendamento de clientes até a geração de relatórios administrativos.
+
 ## 3. Diagrama Entidade-Relacionamento
 
 O diagrama a seguir representa visualmente o modelo conceitual, ilustrando as entidades como caixas e os relacionamentos entre elas como linhas. Os símbolos nas pontas das linhas indicam a cardinalidade da relação.
