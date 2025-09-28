@@ -6,7 +6,7 @@
 
 `2º semestre/2025`
 
-O projeto em desenvolvimento tem como finalidade criar uma aplicação responsiva para salões de beleza e barbearias, permitindo o gerenciamento eficiente de agendamentos, reagendamentos e cancelamentos de serviços. A plataforma possibilitará que clientes realizem marcações de forma prática, recebam notificações automáticas e tenham maior autonomia, reduzindo falhas de comunicação e esquecimentos de compromissos.
+O projeto em desenvolvimento tem como finalidade criar uma aplicação responsiva para barbearias, permitindo o gerenciamento eficiente de agendamentos, reagendamentos e cancelamentos de serviços. A plataforma possibilitará que clientes realizem marcações de forma prática, recebam notificações automáticas e tenham maior autonomia, reduzindo falhas de comunicação e esquecimentos de compromissos.
 
 Além disso, a solução oferecerá painéis específicos para clientes, barbeiros e administradores, trazendo organização às agendas individuais e relatórios de gestão. Com isso, o sistema proporcionará benefícios como praticidade para clientes, eficiência para barbeiros e maior controle administrativo para gestores, contribuindo para a fidelização de clientes e crescimento sustentável do negócio.
 
