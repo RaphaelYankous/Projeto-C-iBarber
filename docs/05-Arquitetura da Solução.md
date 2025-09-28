@@ -124,7 +124,7 @@ Os relacionamentos definem como as entidades interagem entre si. A **cardinalida
 
 O diagrama a seguir representa visualmente o modelo conceitual, ilustrando as entidades como caixas e os relacionamentos entre elas como linhas. Os símbolos nas pontas das linhas indicam a cardinalidade da relação.
 
-<a name="unique-anchor-name">
+
 ```mermaid
 erDiagram
     Cliente ||--o{ Agendamento : "realiza"
@@ -180,9 +180,3 @@ erDiagram
         DECIMAL receita
         INT id_admin FK
     }
-</a>
----
-
-# 4. Projeto da Base de Dados
-
-O Projeto da Base de Dados é a materialização do Modelo ER em uma estrutura física e lógica. Aqui, as entidades conceituais se transformam em **tabelas**, os atributos em **colunas**, e os relacionamentos são implementados através de **chaves primárias e estrangeiras**. Esta é a representação final que será usada para criar e gerenciar o banco de dados do sistema.
