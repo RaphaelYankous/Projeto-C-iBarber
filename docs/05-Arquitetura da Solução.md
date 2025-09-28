@@ -179,8 +179,3 @@ erDiagram
         DECIMAL receita
         INT id_admin FK
     }
-
-
-## 3. Projeto da Base de Dados
-
-O Projeto da Base de Dados é a materialização do Modelo ER em uma estrutura física e lógica. Aqui, as entidades conceituais se transformam em **tabelas**, os atributos em **colunas**, e os relacionamentos são implementados através de **chaves primárias e estrangeiras**. Esta é a representação final que será usada para criar e gerenciar o banco de dados do sistema.
