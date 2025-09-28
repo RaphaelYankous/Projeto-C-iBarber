@@ -124,7 +124,7 @@ Os relacionamentos definem como as entidades interagem entre si. A **cardinalida
 
 O diagrama a seguir representa visualmente o modelo conceitual, ilustrando as entidades como caixas e os relacionamentos entre elas como linhas. Os símbolos nas pontas das linhas indicam a cardinalidade da relação.
 
-    ```mermaid
+```mermaid
     erDiagram
         Cliente ||--o{ Agendamento : "realiza"
         Profissional ||--o{ Agendamento : "atende"
