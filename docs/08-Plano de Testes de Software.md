@@ -16,3 +16,26 @@ Garantir que as funcionalidades entregues atuem conforme especificado e que regr
 
 -   **Testes Unitários e de Integração:**
     -   **Front-end:** Navegador com console aberto.
+
+## 4. Escopo dos Testes (Exemplos de Cenários)
+
+-   **Autenticação:**
+    -   Login com credenciais válidas.
+    -   Login com credenciais inválidas (senha ou e-mail incorretos).
+    -   Processo de recuperação de senha.
+-   **Agendamento:**
+    -   Criar um novo agendamento em um horário disponível.
+    -   Impedir a criação de agendamento em horário já ocupado (duplicidade).
+    -   Realizar o reagendamento de um serviço.
+    -   Cancelar um agendamento.
+-   **Agenda do Barbeiro:**
+    -   Verificar se a agenda reflete os novos agendamentos em tempo real.
+    -   Garantir que horários cancelados voltem a ficar disponíveis.
+-   **Relatórios:**
+    -   Verificar a integridade e a precisão dos dados exportados nos relatórios.
+
+## 5. Critérios de Aprovação
+
+-   100% dos testes unitários das funções críticas devem passar.
+-   Os cenários E2E principais (fluxos do MVP) devem passar em todas as execuções.
+-   Erros críticos (que impedem o uso da funcionalidade) devem ser resolvidos antes do merge para a branch `main`.
