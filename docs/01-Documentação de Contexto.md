@@ -10,11 +10,11 @@ As barbearias enfrentam problemas recorrentes na organização de agendamentos, 
 
 Objetivo Geral:
 
-Desenvolver uma aplicação responsiva que permita  que o cliente busque abarbearias nas proximidades, escolha o serviço e agende um horarário. O gerenciamento das barbearias seja mais eficiente visando a parte de agendamentos, cancelamentos e atendimentos.
+Desenvolver uma aplicação responsiva que permita o gerenciamento eficiente de agendamentos, cancelamentos e atendimentos em barbearias.
 
 Objetivos Específicos:
 
-Oferecer aos clientes uma ferramenta prática para agendar serviços e receber lembretes automáticos.
+Oferecer aos clientes uma ferramenta prática para buscar barbearias, agendar serviços e receber lembretes automáticos.
 
 Disponibilizar aos barbeiros uma agenda organizada e atualizada em tempo real.
 
