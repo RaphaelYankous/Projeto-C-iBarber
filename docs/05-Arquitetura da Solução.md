@@ -124,58 +124,63 @@ Os relacionamentos definem como as entidades interagem entre si. A **cardinalida
 
 O diagrama a seguir representa visualmente o modelo conceitual, ilustrando as entidades como caixas e os relacionamentos entre elas como linhas. Os símbolos nas pontas das linhas indicam a cardinalidade da relação.
 
-```mermaid
-erDiagram
-    Cliente ||--o{ Agendamento : "realiza"
-    Profissional ||--o{ Agendamento : "atende"
-    Servico ||--o{ Agendamento : "compõe"
-    Agendamento ||--o{ Notificacao : "dispara"
-    Administrador ||--o{ Relatorio : "gera"
+    ```mermaid
+    erDiagram
+        Cliente ||--o{ Agendamento : "realiza"
+        Profissional ||--o{ Agendamento : "atende"
+        Servico ||--o{ Agendamento : "compõe"
+        Agendamento ||--o{ Notificacao : "dispara"
+        Administrador ||--o{ Relatorio : "gera"
+    
+        Cliente {
+            INT id_cliente PK
+            VARCHAR nome
+            VARCHAR email
+        }
+    
+        Profissional {
+            INT id_profissional PK
+            VARCHAR nome
+            VARCHAR especialidade
+        }
+    
+        Administrador {
+            INT id_admin PK
+            VARCHAR nome
+            VARCHAR empresa
+            VARCHAR profissional
+        }
+    
+        Servico {
+            INT id_servico PK
+            VARCHAR descricao
+            DECIMAL preco
+        }
+    
+        Agendamento {
+            INT id_agendamento PK
+            DATETIME dataHora
+            VARCHAR status
+            INT id_cliente FK
+            INT id_profissional FK
+            INT id_servico FK
+        }
+    
+        Notificacao {
+            INT id_notificacao PK
+            VARCHAR mensagem
+            DATETIME dataEnvio
+            INT id_agendamento FK
+        }
+    
+        Relatorio {
+            INT id_relatorio PK
+            VARCHAR periodo
+            DECIMAL receita
+            INT id_admin FK
+        }
+    
+---
+## 3. Projeto da Base de Dados
 
-    Cliente {
-        INT id_cliente PK
-        VARCHAR nome
-        VARCHAR email
-    }
-
-    Profissional {
-        INT id_profissional PK
-        VARCHAR nome
-        VARCHAR especialidade
-    }
-
-    Administrador {
-        INT id_admin PK
-        VARCHAR nome
-        VARCHAR empresa
-        VARCHAR profissional
-    }
-
-    Servico {
-        INT id_servico PK
-        VARCHAR descricao
-        DECIMAL preco
-    }
-
-    Agendamento {
-        INT id_agendamento PK
-        DATETIME dataHora
-        VARCHAR status
-        INT id_cliente FK
-        INT id_profissional FK
-        INT id_servico FK
-    }
-
-    Notificacao {
-        INT id_notificacao PK
-        VARCHAR mensagem
-        DATETIME dataEnvio
-        INT id_agendamento FK
-    }
-
-    Relatorio {
-        INT id_relatorio PK
-        VARCHAR periodo
-        DECIMAL receita
-        INT id_admin FK
-    }
+O Projeto da Base de Dados é a materialização do Modelo ER em uma estrutura física e lógica. Aqui, as entidades conceituais se transformam em **tabelas**, os atributos em **colunas**, e os relacionamentos são implementados através de **chaves primárias e estrangeiras**. Esta é a representação final que será usada para criar e gerenciar o banco de dados do sistema.
