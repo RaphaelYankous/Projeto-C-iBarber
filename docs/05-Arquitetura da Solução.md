@@ -130,3 +130,158 @@ O diagrama a seguir representa visualmente o modelo conceitual, ilustrando as en
 
 <img width="1035" height="688" alt="image" src="https://github.com/user-attachments/assets/1aaea56a-a61d-4018-9b55-90b49ea7095e" />
 
+## 2. Estrutura das Tabelas (DDL)
+A seguir estão os scripts SQL (CREATE TABLE) para a criação de cada tabela no banco de dados.
+
+2.1. Tabela Cliente
+Armazena os dados dos clientes que utilizam o sistema.
+```
+CREATE TABLE Cliente (
+    id_cliente INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20),
+    email VARCHAR(100) UNIQUE NOT NULL,
+    senha VARCHAR(255) NOT NULL
+);
+```
+## 2.2. Tabela Profissional
+Armazena os dados dos barbeiros/profissionais da barbearia.
+```
+CREATE TABLE Profissional (
+    id_profissional INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    especialidade VARCHAR(100)
+);
+```
+## 2.3. Tabela Administrador
+Armazena os usuários com permissões administrativas.
+```
+CREATE TABLE Administrador (
+    id_admin INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL
+);
+```
+
+## 2.4. Tabela Servico
+Catálogo de serviços oferecidos, com preço e duração.
+```
+CREATE TABLE Servico (
+    id_servico INT PRIMARY KEY AUTO_INCREMENT,
+    descricao VARCHAR(150) NOT NULL,
+    preco DECIMAL(10,2) NOT NULL,
+    duracao INT NOT NULL -- duração em minutos
+);
+```
+
+## 2.5. Tabela Agendamento
+Tabela principal que conecta clientes, profissionais e serviços em um horário específico.
+
+```
+CREATE TABLE Agendamento (
+    id_agendamento INT PRIMARY KEY AUTO_INCREMENT,
+    dataHora DATETIME NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    id_cliente INT NOT NULL,
+    id_profissional INT NOT NULL,
+    id_servico INT NOT NULL,
+    FOREIGN KEY (id_cliente) REFERENCES Cliente(id_cliente),
+    FOREIGN KEY (id_profissional) REFERENCES Profissional(id_profissional),
+    FOREIGN KEY (id_servico) REFERENCES Servico(id_servico)
+);
+```
+
+## 2.6. Tabela Notificacao
+Armazena lembretes e notificações relacionadas aos agendamentos.
+```
+CREATE TABLE Notificacao (
+    id_notificacao INT PRIMARY KEY AUTO_INCREMENT,
+    mensagem VARCHAR(255) NOT NULL,
+    dataEnvio DATETIME NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    id_agendamento INT NOT NULL,
+    FOREIGN KEY (id_agendamento) REFERENCES Agendamento(id_agendamento)
+);
+```
+
+## 2.7. Tabela Relatorio
+Registra dados consolidados para fins de análise gerencial.
+
+```
+CREATE TABLE Relatorio (
+    id_relatorio INT PRIMARY KEY AUTO_INCREMENT,
+    periodo VARCHAR(50) NOT NULL,
+    totalAgendamentos INT,
+    receita DECIMAL(10,2),
+    id_admin INT NOT NULL,
+    FOREIGN KEY (id_admin) REFERENCES Administrador(id_admin)
+);
+```
+
+## 3. Regras de Integridade e Relacionamentos
+Chaves Primárias (PK): Todas as tabelas possuem uma coluna de identificação única (id_...) como chave primária.
+
+Chaves Estrangeiras (FK): As relações entre as tabelas são mantidas por chaves estrangeiras, conforme a tabela abaixo:
+
+| Tabela Origem | Chave Estrangeira  | Tabela Destino | Chave Primária   |
+|---------------|--------------------|----------------|------------------|
+| Agendamento   | id_cliente         | Cliente        | id_cliente       |
+| Agendamento   | id_profissional    | Profissional   | id_profissional  |
+| Agendamento   | id_servico         | Servico        | id_servico       |
+| Notificacao   | id_agendamento     | Agendamento    | id_agendamento   |
+| Relatorio     | id_admin           | Administrador  | id_admin         |
+
+Integridade Referencial: A exclusão de registros em tabelas primárias (como Cliente, Profissional ou Servico) só deve ser permitida se não houver registros dependentes na tabela Agendamento.
+
+## 4. Considerações Técnicas
+Segurança de Senhas: As senhas na tabela Cliente devem ser armazenadas utilizando um algoritmo de hash seguro (ex: bcrypt ou Argon2). Nunca armazene senhas em texto plano.
+
+Otimização de Consultas: Para melhorar o desempenho, recomenda-se a criação de índices em colunas frequentemente usadas em buscas, como email na tabela Cliente e dataHora na tabela Agendamento.
+
+Melhorias Futuras: O modelo atual permite apenas um serviço por agendamento. Uma futura melhoria seria criar uma tabela de associação (Agendamento_Servico) para permitir múltiplos serviços em um único agendamento (relação N:M).
+
+## 5. Script de Carga Inicial (DML)
+O script SQL abaixo contém um conjunto de dados iniciais para popular o banco de dados, permitindo a realização de testes funcionais na aplicação.
+
+```
+-- Inserção de Clientes
+INSERT INTO Cliente (nome, telefone, email, senha) VALUES
+('Pedro Almeida', '31999990001', 'pedro.almeida@email.com', '$2a$12$...'); -- Exemplo com hash bcrypt
+INSERT INTO Cliente (nome, telefone, email, senha) VALUES
+('João Souza', '31999990002', 'joao.souza@email.com', '$2a$12$...');
+INSERT INTO Cliente (nome, telefone, email, senha) VALUES
+('Lucas Pereira', '31999990003', 'lucas.pereira@email.com', '$2a$12$...');
+
+-- Inserção de Profissionais
+INSERT INTO Profissional (nome, especialidade) VALUES
+('Carlos Mendes', 'Corte de Cabelo'),
+('Rafael Silva', 'Barba e Corte'),
+('Diego Santos', 'Corte Infantil');
+
+-- Inserção de Administradores
+INSERT INTO Administrador (nome) VALUES
+('André Bernardes'),
+('Julio Nascimento');
+
+-- Inserção de Serviços
+INSERT INTO Servico (descricao, preco, duracao) VALUES
+('Corte Masculino', 40.00, 30),
+('Barba Completa', 25.00, 20),
+('Corte + Barba', 60.00, 50),
+('Corte Infantil', 30.00, 25);
+
+-- Inserção de Agendamentos
+INSERT INTO Agendamento (dataHora, status, id_cliente, id_profissional, id_servico) VALUES
+('2025-09-20 14:00:00', 'Confirmado', 1, 1, 1),
+('2025-09-20 15:00:00', 'Pendente', 2, 2, 3),
+('2025-09-21 10:30:00', 'Confirmado', 3, 3, 4);
+
+-- Inserção de Notificações
+INSERT INTO Notificacao (mensagem, dataEnvio, status, id_agendamento) VALUES
+('Seu corte está confirmado para 20/09 às 14h.', '2025-09-19 18:00:00', 'Enviado', 1),
+('Lembrete: Corte + Barba amanhã às 15h.', '2025-09-19 19:00:00', 'Enviado', 2);
+
+-- Inserção de Relatórios
+INSERT INTO Relatorio (periodo, totalAgendamentos, receita, id_admin) VALUES
+('Setembro/2025', 25, 1500.00, 1),
+('Agosto/2025', 18, 980.00, 2);
+```
