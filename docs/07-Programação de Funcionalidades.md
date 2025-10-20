@@ -21,9 +21,17 @@ A tabela a seguir é um exemplo de como ela deverá ser preenchida considerando 
 
 |ID    | Descrição do Requisito  | Artefatos produzidos | Aluno(a) responsável |
 |------|-----------------------------------------|----|----|
-|RF-001| A aplicação deve permitir que o usuário avalie uma agência de intercâmbio com base na sua experiência| |  |
-|RF-002| A aplicação deve permitir que o usuário inclua comentários ao fazer uma avaliação de uma agência de intercâmbio     |  |  |
-|RF-003| A aplicação deve permitir que o usuário consulte todas as agências de intercâmbio cadastradas ordenando-as com base em suas notas |  |  |
+|RF-001| O sistema deve permitir cadastro de barbearias, barbeiros e clientes. | Páginas HTML/CSS/JS de cadastro; Script de validação de formulário; Funções JavaScript para CRUD; Classes de modelo (Barbearia, Profissional, Cliente); Controladores de cadastro (); Scripts SQL de criação de tabelas.  | 
+|RF-002| O sistema deve permitir realizar o login |Página de login (); Script de autenticação (verificação de credenciais); Controlador de login (); Script de verificação de sessão; Função de redirecionamento por tipo de usuário. |
+|RF-003| O sistema deve permitir a recuperação de senha |Página de recuperação de senha (); Função de envio de código ou link de redefinição; Controlador de redefinição de senha ( ); Script de atualização da senha no banco de dados.  |
+|RF-004| O sistema deve permitir o gerenciamento de cada  perfil. | Páginas de perfil (); Funções de edição e exclusão de conta; Controlador de perfil (); Funções para carregar dados do usuário autenticado.| 
+|RF-005| O sistema deve permitir o gerenciamento da agenda por parte do cliente |Página de agendamento (); Funções JavaScript de seleção de horário e serviço; Controlador de agenda ( ); Script SQL de armazenamento dos agendamentos.  |
+|RF-006| O sistema deve permitir a barbearia incluir serviços e preços, junto a um quadro de horários | Página de gerenciamento de serviços (); Controlador de serviços (); Script SQL de inserção/atualização de serviços e horários; Funções de validação de preços. |
+|RF-007| O sistema deve preencher de forma automatizada o quadro de horários da barbearia de acordo com o agendamento dos clientes. | Script JavaScript ou função backend para atualização automática da agenda; Controlador de atualização de horários (); Código SQL para sincronização de agendamentos; Função de atualização em tempo real.|
+|RF-008| O sistema deve enviar notificações automáticas (E-mail) |Função backend para envio de e-mails (); Template HTML de e-mail; Configuração de SMTP; Script de agendamento de envio automático. |
+|RF-009| O sistema deve enviar notificações automáticas (WhatsApp e SMS) | Funções backend para envio de mensagens (); Tabela SQL Notificacao para registro de mensagens; Script de agendamento de envio automático; Funções de controle de status de envio e logs de erro. |
+|RF-010| O administrador (Barbearia) deve poder gerar relatórios ( Serviços mais utilizados, horários com mais agendamentos, pesquisas de satisfação)   |Controlador de relatórios ( ); Scripts SQL de consultas para serviços, horários e pesquisas de satisfação; Funções de geração de gráficos e tabelas; Rotas para exportação de relatórios; Funções de validação de filtros e período do relatório |
+
 
 
 # Instruções de acesso
