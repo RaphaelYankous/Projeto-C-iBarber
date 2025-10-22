@@ -14,7 +14,7 @@ Desenvolver uma aplicação responsiva que permita o gerenciamento eficiente de 
 
 Objetivos Específicos:
 
-Oferecer aos clientes uma ferramenta prática para buscar barbearias, agendar serviços e receber lembretes automáticos.
+Oferecer aos clientes uma ferramenta prática para agendar serviços e receber lembretes automáticos.
 
 Disponibilizar aos barbeiros uma agenda organizada e atualizada em tempo real.
 
