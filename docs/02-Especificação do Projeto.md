@@ -65,7 +65,8 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 ## Diagrama de Casos de Uso
 
 
-<img width="1082" height="1280" alt="Diagrama em branco" src="https://github.com/user-attachments/assets/71639141-c523-455f-b3f4-cd773c046851" />
+![Diagrama casos de uso](https://github.com/user-attachments/assets/3911f3d1-24a3-4c8c-a48e-f5ffcba2d0a5)
+
 
 
 
