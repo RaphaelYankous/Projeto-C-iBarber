@@ -68,44 +68,27 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 
 
 
-**Cenário 4**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
-
-**Cenário 5**:         
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
 
 ## Relatório dos testes de usabilidade 
 
 O relatório de testes de usabilidade deve ser um documento claro e estruturado, contendo análises dos testes realizados, identificação de problemas, propostas de correção, melhorias e sugestões para a evolução do sistema. 
 Ele servirá como base para refinamentos no sistema e futuras iterações de testes.
 Deve incluir: 
-- Taxa de sucesso por cenário
-- Tempo médio para completar cada cenário
-- Número médio de erros cometidos por tarefa
-- Taxa de abandono (usuários que não conseguiram concluir a tarefa do cenário)
-- Feedback qualitativo
+- Taxa de sucesso por cenário: 100%
+- Tempo médio para completar cada cenário: Cenario 1: 210s. / Cenario 2: 156s. / Cenario 3: 92s.
+- Número médio de erros cometidos por tarefa: 1
+- Taxa de abandono (usuários que não conseguiram concluir a tarefa do cenário): 0
+- Feedback qualitativo: Bom
   
 A partir disso, organize os resultados e identifique padrões:
-- Principais dificuldades enfrentadas pelos usuários.
-- Quais tarefas foram concluídas sem problemas e quais apresentaram falhas.
-- Sugestões de melhorias para interface, navegação e acessibilidade.
+- Principais dificuldades enfrentadas pelos usuários: Erros do usuario.
+- Quais tarefas foram concluídas sem problemas e quais apresentaram falhas: Todas foram bem executadas.
+- Sugestões de melhorias para interface, navegação e acessibilidade: Lembrete de senha.
 
 Dica: Agrupe problemas em níveis de prioridade:
-- Crítico: Impede o uso do sistema.
-- Moderado: Dificulta a experiência, mas não impede o uso.
-- Leve: Pode ser melhorado, mas não compromete a usabilidade.
+- Crítico: Impede o uso do sistema: Nenhum
+- Moderado: Dificulta a experiência, mas não impede o uso: Nennhum
+- Leve: Pode ser melhorado, mas não compromete a usabilidade: Lembrete de senha.
 
 Apresente propostas de ações para corrigir os problemas críticos e recorrentes identificados e proponha melhorias incrementais para otimizar a experiência do usuário.
 
