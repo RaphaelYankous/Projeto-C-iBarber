@@ -42,14 +42,31 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 | Luan        |       180          |               13                |     Sim         |      Nenhum            |        Rápido                      |                     | 
 | Claudia     |       115          |               8                 |     Sim         |        Nenhum          |        Bom                      |                     | 
 
-**Cenário 3**:         
+
+
+
+
+
+**Cenário 3**: O administrador busca uma aplicação eficiente para geração de relatórios organizados e controle total dos serviços. 
+
+
+## Perfil dos usuários que participaram do teste
+- Ana: 40 anos, administradora, conhecimento avançado tecnologia
+- Patrícia: 38 anos, administradora, nível superior completo, conhecimento avançado tecnologia
+- Luciana: 47 anos, administradora, nível superior completo, conhecimento básico tecnologia
+- Rafael: 40 anos, administrador, nível superior completo, conhecimento básico tecnologia
+- Leonardo: 30 anos, administrador, nível superior completo, conhecimento avançado tecnologia
+
+
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+|Ana          |       80           |             6                    |     Sim           |         Nenhum               |         Eficiente                     |                     |      
+| Patrícia    |       70           |             5                    |        Sim            |      Nenhum                   |    Completo                          |                     |      
+| Luciana     |       100          |             7                    |         Sim           |      Nenhum                   |    Facil uso                          |                     |  
+| Rafael      |       120          |             8                    |         Sim           |       Nenhum                  |    Bom                          |                     | 
+| Leonardo    |       90           |              7                   |          Sim          |      Nenhum                   |     Eficiente                         |                     |
+
+
 
 **Cenário 4**:         
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
