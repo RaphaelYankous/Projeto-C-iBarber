@@ -9,7 +9,7 @@ O registro de testes de usabilidade é um documento ou planilha onde são coleta
 - Fernando: 25 anos, barbeiro, nível superior completo, conhecimento avançado tecnologia
 - Hugo: 28 anos, barbeiro, nível superior completo, conhecimento avançado tecnologia
 
-## Exemplo de tabela de registro dos testes de usabilidade  
+## Tabela de registro dos testes de usabilidade  
 
 Para registrar os indicadores de cada cenário, é preciso manter a coerência com os critérios quantitativos e qualitativos que foram definidos no plano de testes de usabilidade.
 
@@ -22,14 +22,25 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 | Fernando    |      150           |            12                   |       Sim       |    Nenhum                    |    Sistema fácil de manipular                          |                     | 
 | Hugo        |      180           |            10                   |       Sim       |    Nenhum                    |    Bom                          |                     | 
 
-**Cenário 2**:         
+
+
+
+**Cenário 2**: O cliente necessita cortar o cabelo nessa semana. Ele usa o sistema atraves do site https://github.com/kelvenrdev/iBarberpara faz seu cadastro e login para encontrar um horário com seu barbeiro preferido, agendar o serviço de 'Corte Masculino'. Porem, ele acabou tendo um imprevisto e precisou cancelar este agendamento.
+
+## Perfil dos usuários que participaram do teste
+- João: 25 anos, estudante universitário, conhecimento avançado tecnologia
+- Maria: 35 anos, advogada, nível superior completo, conhecimento avançado tecnologia
+- Sérgio: 70 anos, aposentado, nível básico incompleto, conhecimento básico tecnologia
+- Luan: 40 anos, comerciante, nível superior incompleto, conhecimento básico tecnologia
+- Cláudia: 30 anos, enfermeira, nível superior completo, conhecimento avançado tecnologia
+  
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2   |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3   |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5   |                    |                                 |                 |                        |                              |                     | 
+| João        |       120          |               8                 |    Sim          |    Nenhum              |       Eficiente                       |                     |      
+| Maria       |       125          |               9                 |     Sim         |      Nenhum            |       Muito útil                       |                     |      
+| Sérgio      |       240          |               15                |      Sim        |      Usuario incorreto |       Interessante                       |                     |  
+| Luan        |       180          |               13                |     Sim         |      Nenhum            |        Rápido                      |                     | 
+| Claudia     |       115          |               8                 |     Sim         |        Nenhum          |        Bom                      |                     | 
 
 **Cenário 3**:         
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
