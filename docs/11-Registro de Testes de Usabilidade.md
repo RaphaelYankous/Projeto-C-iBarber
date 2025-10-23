@@ -3,24 +3,24 @@
 O registro de testes de usabilidade é um documento ou planilha onde são coletadas e organizadas as informações sobre a experiência dos usuários ao interagir com um sistema. Ele inclui dados como tempo de execução de tarefas, taxa de sucesso, dificuldades encontradas, erros cometidos e _feedback_ dos usuários. Esse registro permite identificar padrões de uso, obstáculos/dificuldades encontrados na interface e oportunidades de melhoria, fornecendo _insights_ quantitativos e qualitativos para otimizar a experiência do usuário. Além disso, serve como base para análises, correções e futuras iterações do sistema, garantindo que ele atenda às necessidades do público-alvo de forma eficiente.
 
 ## Perfil dos usuários que participaram do teste
-- Usuário 1: 45 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 18 anos, nível superior incompleto, conhecimento avançado tecnologia
-- Usuário 1: 70 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 25 anos, nível superior completo, conhecimento avançado tecnologia
-- Usuário 2: 28 anos, nível superior completo, conhecimento avançado tecnologia
+- Carlos: 45 anos, nível básico incompleto, conhecimento básico tecnologia
+- Pedro: 18 anos, nível superior incompleto, conhecimento avançado tecnologia
+- Jose: 70 anos, nível básico incompleto, conhecimento básico tecnologia
+- Fernando 2: 25 anos, nível superior completo, conhecimento avançado tecnologia
+- Hugo: 28 anos, nível superior completo, conhecimento avançado tecnologia
 
 ## Exemplo de tabela de registro dos testes de usabilidade  
 
 Para registrar os indicadores de cada cenário, é preciso manter a coerência com os critérios quantitativos e qualitativos que foram definidos no plano de testes de usabilidade.
 
-**Cenário 1**: O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.         
+**Cenário 1**: O Barbeiro deseja encontrar um aplicatido que permita uma melhor gestao de horarios e organizacao de agenda. Para isso, ele deverá entrar no site https://github.com/kelvenrdev/iBarber  fazer um cadastro e logar para buscar opções disponíveis, cadastrar serviços e horarios para gerenciar sua agenda.         
 | **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1    |                    |                                 |                 |                        |                              |                     |      
-| Usuário 2    |                    |                                 |                 |                        |                              |                     |      
-| Usuário 3    |                    |                                 |                 |                        |                              |                     |  
-| Usuário 4    |                    |                                 |                 |                        |                              |                     | 
-| Usuário 5    |                    |                                 |                 |                        |                              |                     | 
+| Carlos      |      300           |            20                   |       Sim       |    Erro ao logar digitando senha incorreta |   Um lembrete de senha seria bom                           |                     |      
+| Pedro       |      180           |            12                   |       Sim       |    Nenhum                    |    Sistema ok                          |                     |      
+| Jose        |      240           |            18                   |       Sim       |    Nenhum                    |    Bom                          |                     |  
+| Fernando    |      150           |            12                   |       Sim       |    Nenhum                    |    Sistema fácil de manipular                          |                     | 
+| Hugo        |      180           |            10                   |       Sim       |    Nenhum                    |    Bom                          |                     | 
 
 **Cenário 2**:         
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
