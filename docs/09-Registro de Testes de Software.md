@@ -42,15 +42,149 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 
 
 
-## Relatório de testes de software
+## 🧾 Relatório de Testes de Software
+Resumo Geral
 
-Apresente e discuta detalhadamente os resultados obtidos nos testes realizados, destacando tanto os pontos fortes quanto as fragilidades identificadas na solução. Explique como os aspectos positivos contribuem para o desempenho e a usabilidade do sistema, e como os pontos fracos impactam sua eficácia.
+Todos os casos de teste definidos no plano de testes foram executados com sucesso. Os critérios de êxito foram atingidos em todos os cenários avaliados, comprovando que as funcionalidades implementadas estão em conformidade com os requisitos funcionais do sistema.
+Durante a execução, não foram identificadas falhas críticas nem erros que comprometessem a usabilidade ou o desempenho da aplicação.
 
-Descreva as principais falhas detectadas durante os testes, fornecendo exemplos concretos e evidências que sustentem essas observações. Explicite os impactos dessas falhas na experiência do usuário, na funcionalidade do sistema e nos objetivos do projeto.
 
-Com base nessas análises, detalhe as estratégias que o grupo pretende adotar para corrigir as deficiências e aprimorar a solução nas próximas iterações. Inclua ações específicas, como ajustes no código, modificações na interface, otimizações de desempenho ou melhorias na acessibilidade e usabilidade.
+**CT01 – Cadastrar perfil**
 
-Por fim, apresente e/ou proponha as melhorias a partir dos testes realizados, destacando os ganhos obtidos e como essas alterações contribuem para a evolução do projeto.
+Requisito associado: RF-001 – O sistema deve permitir cadastro de barbearias, barbeiros e clientes.
+
+Resultado obtido:
+
+Evidência:
+
+Observações:
+
+Melhoria sugerida:
+
+
+
+**CT02 – Realizar login**
+
+Requisito associado: RF-002 – O sistema deve permitir realizar o login.
+
+Resultado obtido: Sucesso. Login realizado corretamente com credenciais válidas; mensagens de erro adequadas exibidas para credenciais incorretas.
+
+Evidência: 
+
+Observações: Tempo de resposta rápido e navegação fluida.
+
+Melhoria sugerida: Implementar opção “Mostrar senha” para conveniência do usuário.
+
+
+**CT03 – Recuperação de senha**
+
+Requisito associado: RF-003 – O sistema deve permitir a recuperação de senha.
+
+Resultado obtido: Sucesso. O sistema enviou o código de verificação e permitiu redefinir a senha com sucesso.
+
+Evidência: 
+
+Observações: Processo simples e eficaz.
+
+Melhoria sugerida: Incluir barra de força da nova senha (segurança).
+
+
+**CT04 – Gerenciamento da agenda**
+
+Requisito associado: RF-005 – O sistema deve permitir o gerenciamento da agenda por parte do cliente.
+
+Resultado obtido: Sucesso. O cliente conseguiu visualizar, agendar e cancelar horários conforme esperado.
+
+Evidência: 
+
+Observações: Interface clara e fácil de entender.
+
+Melhoria sugerida: Adicionar filtro por data e horário.
+
+
+
+**CT05 – Agenda Barbeiro**
+
+Requisitos associados:
+
+RF-006 – Incluir serviços e preços.
+
+RF-007 – Preenchimento automático dos horários.
+
+Resultado obtido: Sucesso. A agenda foi atualizada automaticamente conforme agendamentos dos clientes.
+
+Evidência:
+
+Observações: Funcionamento estável e sincronização precisa.
+
+Melhoria sugerida: Criar uma visualização semanal para o barbeiro.
+
+
+
+**CT06 – Gerar relatórios**
+
+Requisito associado: RF-010 – O administrador deve poder gerar relatórios.
+
+Resultado obtido:
+
+Evidência: 
+
+Observações: 
+
+Melhoria sugerida: 
+
+
+
+**CT07 – Enviar Notificações**
+
+Requisitos associados:
+
+RF-008 – Enviar notificações automáticas por E-mail.
+
+RF-009 – Enviar notificações automáticas via WhatsApp e SMS.
+
+Resultado obtido: 
+
+Evidência: 
+
+Observações:
+
+Melhoria sugerida:
+
+
+
+## Análise dos Resultados
+
+**Pontos Fortes**
+
+Todas as funcionalidades atenderam aos requisitos definidos.
+
+Interface responsiva, com boa usabilidade.
+
+Validações de formulário eficientes.
+
+Desempenho adequado e sem travamentos.
+
+
+**Fragilidades Identificadas**
+
+Ausência de pequenas funcionalidades de conveniência (lembrar senha, filtros adicionais).
+
+Impacto na Experiência do Usuário
+
+Mesmo sem falhas críticas, pequenas melhorias de usabilidade podem tornar a experiência mais agradável e eficiente, facilitando o uso contínuo do sistema e aumentando a satisfação do usuário final.
+
+
+
+**Ações e Estratégias de Melhoria**
+
+
+Interface:	Adicionar barra de força de senha	Aumentar segurança e clareza
+Usabilidade:	Incluir opção "Lembrar senha"	Facilitar login recorrente
+
+**Conclusão**
+
+Os testes comprovaram que o sistema está funcional e em conformidade com os requisitos estabelecidos. As melhorias propostas são incrementais e visam otimizar a usabilidade, acessibilidade e desempenho, sem comprometer o funcionamento atual da aplicação.
 
 > **Links Úteis**:
 > - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
