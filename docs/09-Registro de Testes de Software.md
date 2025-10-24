@@ -6,13 +6,36 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 
 | **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
 |:---:	|:---:	|
-|	Requisito Associado 	| RF-00X - A aplicação deve apresentar, na página principal, a funcionalidade de cadastro de usuários para que esses consigam criar e gerenciar seu perfil. |
+|	Requisito Associado 	| RF-001	O sistema deve permitir cadastro de barbearias, barbeiros e clientes.|
 |Registro de evidência | www.teste.com.br/drive/ct-01 |
 
 | **Caso de Teste** 	| **CT02 – Realizar login** 	|
 |:---:	|:---:	|
-|	Requisito Associado 	| RF-00Y - A aplicação deve permitir que um usuário previamente cadastrado faça login |
+|	Requisito Associado 	| RF-002	O sistema deve permitir realizar o login |
 |Registro de evidência | www.teste.com.br/drive/ct-02 |
+
+| **Caso de Teste** 	| **CT03 – Recuperacao de senha** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	| RF-003	O sistema deve permitir a recuperação de senha |
+|Registro de evidência | www.teste.com.br/drive/ct-02 |
+
+| **Caso de Teste** 	| **CT04 – Gerenciamento da agenda** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	|RF-005	O sistema deve permitir o gerenciamento da agenda por parte do cliente. |
+|Registro de evidência | www.teste.com.br/drive/ct-02 |
+
+| **Caso de Teste** 	| **CT05 – Agenda Barbeiro** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	|RF-006	O sistema deve permitir a barbearia incluir serviços e preços, junto a um quadro de horários./ RF-007	O sistema deve preencher de forma automatizada o quadro de horários da barbearia de acordo com o agendamento dos clientes.|
+|Registro de evidência | www.teste.com.br/drive/ct-02 |
+
+| **Caso de Teste** 	| **CT06 – Gerar relatorios** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	|RF-010	O administrador (Barbearia) deve poder gerar relatórios ( Serviços mais utilizados, horários com mais agendamentos, pesquisas de satisfação). |
+|Registro de evidência | www.teste.com.br/drive/ct-02 |
+
+
+
 
 ## Relatório de testes de software
 
