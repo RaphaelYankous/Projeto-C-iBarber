@@ -34,6 +34,11 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 |	Requisito Associado 	|RF-010	O administrador (Barbearia) deve poder gerar relatórios ( Serviços mais utilizados, horários com mais agendamentos, pesquisas de satisfação). |
 |Registro de evidência | www.teste.com.br/drive/ct-02 |
 
+| **Caso de Teste** 	| **CT07 – Enviar Notificações ** 	|
+|:---:	|:---:	|
+|	Requisito Associado 	|RF-008	O sistema deve enviar notificações automáticas (E-mail)	/ RF-009	O sistema deve enviar notificações automáticas (WhatsApp e SMS |
+|Registro de evidência | www.teste.com.br/drive/ct-02 |
+
 
 
 
