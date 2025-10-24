@@ -71,8 +71,6 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 
 ## Relatório dos testes de usabilidade 
 
-O relatório de testes de usabilidade deve ser um documento claro e estruturado, contendo análises dos testes realizados, identificação de problemas, propostas de correção, melhorias e sugestões para a evolução do sistema. 
-Ele servirá como base para refinamentos no sistema e futuras iterações de testes.
 Deve incluir: 
 - Taxa de sucesso por cenário: 100%
 - Tempo médio para completar cada cenário: Cenario 1: 210s. / Cenario 2: 156s. / Cenario 3: 92s.
@@ -80,19 +78,45 @@ Deve incluir:
 - Taxa de abandono (usuários que não conseguiram concluir a tarefa do cenário): 0
 - Feedback qualitativo: Bom
   
-A partir disso, organize os resultados e identifique padrões:
+
 - Principais dificuldades enfrentadas pelos usuários: Erros do usuario.
 - Quais tarefas foram concluídas sem problemas e quais apresentaram falhas: Todas foram bem executadas.
 - Sugestões de melhorias para interface, navegação e acessibilidade: Lembrete de senha.
 
-Dica: Agrupe problemas em níveis de prioridade:
+ Agrupe problemas em níveis de prioridade:
 - Crítico: Impede o uso do sistema: Nenhum
 - Moderado: Dificulta a experiência, mas não impede o uso: Nennhum
 - Leve: Pode ser melhorado, mas não compromete a usabilidade: Lembrete de senha.
 
-Apresente propostas de ações para corrigir os problemas críticos e recorrentes identificados e proponha melhorias incrementais para otimizar a experiência do usuário.
+  
 
-As referências abaixo irão auxiliá-lo na geração do artefato “Registro de Testes de Usabilidade”.
+## Propostas de ações para corrigir os problemas críticos e recorrentes identificados e melhorias incrementais para otimizar a experiência do usuário:
 
-> **Links Úteis**:
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+**Críticos** (Impedem o uso do sistema)
+
+Situação: Nenhum problema identificado.
+
+Ação:
+
+Monitorar continuamente: criar rotina de testes (automatizados ou manuais) para garantir que login, cadastro e demais funções principais continuem operando sem erros após futuras atualizações.
+Plano preventivo: manter backup de código e banco de dados para rápida restauração em caso de falhas graves.
+
+
+
+**Moderados** (Dificultam, mas não impedem o uso)
+
+Situação: Nenhum problema identificado.
+
+Ação:
+
+Manter registro de feedbacks de usuários para detectar possíveis dificuldades futuras (como lentidão, mensagens de erro confusas ou campos de formulário pouco intuitivos). 
+Aplicar testes de usabilidade periódicos — por exemplo, pedindo a novos usuários para realizar tarefas simples e observar onde há dúvidas.
+
+
+**Leves** (Não comprometem a usabilidade, mas podem ser melhorados)
+
+Problema identificado: Ausência de lembrete de senha.
+         
+Ações corretivas:
+
+Adicionar opção “Mostrar/Ocultar senha” no campo de senha para reduzir erros de digitação.
