@@ -33,6 +33,9 @@ Garantir que as funcionalidades entregues atuem conforme especificado e que regr
     -   Garantir que horários cancelados voltem a ficar disponíveis.
 -   **Relatórios:**
     -   Verificar a integridade e a precisão dos dados exportados nos relatórios.
+    - **Notificações:**
+    - Enviar notificações automaticas via email.
+    - Enviar notificações automaticas via WhatsApp e SMS.
 
 ## 5. Critérios de Aprovação
 
