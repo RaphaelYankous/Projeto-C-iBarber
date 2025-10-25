@@ -61,13 +61,13 @@ Durante a execução, não foram identificadas falhas críticas nem erros que co
 
 Requisito associado: RF-001 – O sistema deve permitir cadastro de barbearias, barbeiros e clientes.
 
-Resultado obtido:
+Resultado obtido:Sucesso. O sistema permitiu o cadastro corretamente, com armazenamento dos dados.
 
-Evidência:
+Evidência: https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Create
 
-Observações:
+Observações:O fluxo de cadastro foi intuitivo, o layout é claro e responsivo.
 
-Melhoria sugerida:
+Melhoria sugerida:Adicionar uma validação visual mais evidente para campos obrigatórios (ex: bordas vermelhas).
 
 
 
@@ -75,7 +75,7 @@ Melhoria sugerida:
 
 Requisito associado: RF-002 – O sistema deve permitir realizar o login.
 
-Resultado obtido: Sucesso. Login realizado corretamente com credenciais válidas; mensagens de erro adequadas exibidas para credenciais incorretas.
+Resultado obtido: Sucesso. Login realizado corretamente com credenciais válidas.
 
 Evidência: 
 
@@ -90,7 +90,7 @@ Requisito associado: RF-003 – O sistema deve permitir a recuperação de senha
 
 Resultado obtido: Sucesso. O sistema enviou o código de verificação e permitiu redefinir a senha com sucesso.
 
-Evidência: 
+Evidência: https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Login
 
 Observações: Processo simples e eficaz.
 
@@ -101,13 +101,12 @@ Melhoria sugerida: Incluir barra de força da nova senha (segurança).
 
 Requisito associado: RF-005 – O sistema deve permitir o gerenciamento da agenda por parte do cliente.
 
-Resultado obtido: Sucesso. O cliente conseguiu visualizar, agendar e cancelar horários conforme esperado.
-
+Resultado obtido: 
 Evidência: 
 
-Observações: Interface clara e fácil de entender.
+Observações: 
 
-Melhoria sugerida: Adicionar filtro por data e horário.
+Melhoria sugerida:
 
 
 
@@ -119,13 +118,12 @@ RF-006 – Incluir serviços e preços.
 
 RF-007 – Preenchimento automático dos horários.
 
-Resultado obtido: Sucesso. A agenda foi atualizada automaticamente conforme agendamentos dos clientes.
-
+Resultado obtido:
 Evidência:
 
-Observações: Funcionamento estável e sincronização precisa.
+Observações: 
 
-Melhoria sugerida: Criar uma visualização semanal para o barbeiro.
+Melhoria sugerida: .
 
 
 
