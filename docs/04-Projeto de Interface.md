@@ -40,7 +40,8 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** A página inicial serve como o primeiro ponto de contato para o usuário, apresentando a proposta de valor do serviço, destaques e os principais pontos de navegação, como "Login" e "Criar Conta".
 
 **Imagem:**
-![Homepage](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/01%20-%20Home%20Page.png?raw=true)
+<img width="1920" height="1028" alt="image" src="https://github.com/user-attachments/assets/aa2da06c-6182-401e-aa0d-4ffe4a10837f" />
+
 
 ---
 
