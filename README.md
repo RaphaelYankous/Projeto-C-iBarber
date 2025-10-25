@@ -26,13 +26,16 @@ Além disso, a solução oferecerá painéis específicos para clientes, barbeir
 ## Instruções de Instalação, Execução e Acesso
 
 **Acesso rápido (produção)**
-* URL da aplicação: https://seu-dominio.com/caminho
-* Status: online / instável / em manutenção (atualize conforme o caso)
+* https://ibarber.eastus2.cloudapp.azure.com/
+* Status: online
 * Ambiente: produção / homologação
 
 **Usuário(s) de teste (se houver):**
-* Login: usuario_teste
-* Senha: senha_teste
+* Login: Admin
+* Senha: 1234
+
+* Login: Usuario
+* Senha: 1234
 
 # Documentação
 
