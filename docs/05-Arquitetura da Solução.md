@@ -32,16 +32,15 @@ Uma **entidade** representa um objeto do mundo real sobre o qual desejamos armaz
 
 A seguir, são detalhadas as entidades que compõem o sistema e seus respectivos atributos.
 
-### 1.1. Cliente
-Esta entidade é fundamental para o sistema, pois representa o usuário final que irá agendar e consumir os serviços. Todos os agendamentos e históricos são vinculados a um cliente.
+### 1.1. Administrador
+Representa os usuários com permissões elevadas, responsáveis por gerenciar o funcionamento da barbearia no sistema.
 
-| Atributo     | Chave / Tipo | Descrição                                 |
-| :----------- | :----------- | :---------------------------------------- |
-| `id_cliente` | **PK** | Identificador único e sequencial do cliente. |
-| `nome`         | Atributo     | Nome completo do cliente.                 |
-| `email`        | Atributo     | Endereço de e-mail, utilizado para login e notificações. |
-| `telefone`     | Atributo     | Número de telefone para contato e lembretes. |
-| `senha`        | Atributo     | Senha de acesso (deve ser armazenada com hash). |
+| Atributo   | Chave / Tipo | Descrição                               |
+| :--------- | :----------- | :-------------------------------------- |
+| `id_admin` | **PK** | Identificador único do administrador.   |
+| `nome`     | Atributo     | Nome completo do administrador.         |
+| `cpf`     | Atributo     | Numero do cpf do administrador.         |
+| `telefone`     | Atributo     | Numero de telefone do administrador.         |
 
 ### 1.2. Profissional
 Armazena as informações dos barbeiros ou funcionários que prestam os serviços e possuem uma agenda a ser gerenciada.
@@ -53,15 +52,18 @@ Armazena as informações dos barbeiros ou funcionários que prestam os serviço
 | `telefone`     | Atributo     | Numero de telefone do profissional. |
 | `Barbearia`     | *FK*     | Chave estrangeira que referencia a barbearia onde trabalha |
 
-### 1.3. Administrador
-Representa os usuários com permissões elevadas, responsáveis por gerenciar o funcionamento da barbearia no sistema.
 
-| Atributo   | Chave / Tipo | Descrição                               |
-| :--------- | :----------- | :-------------------------------------- |
-| `id_admin` | **PK** | Identificador único do administrador.   |
-| `nome`     | Atributo     | Nome completo do administrador.         |
-| `cpf`     | Atributo     | Numero do cpf do administrador.         |
-| `telefone`     | Atributo     | Numero de telefone do administrador.         |
+### 1.3. Cliente
+Esta entidade é fundamental para o sistema, pois representa o usuário final que irá agendar e consumir os serviços. Todos os agendamentos e históricos são vinculados a um cliente.
+
+| Atributo     | Chave / Tipo | Descrição                                 |
+| :----------- | :----------- | :---------------------------------------- |
+| `id_cliente` | **PK** | Identificador único e sequencial do cliente. |
+| `nome`         | Atributo     | Nome completo do cliente.                 |
+| `email`        | Atributo     | Endereço de e-mail, utilizado para login e notificações. |
+| `telefone`     | Atributo     | Número de telefone para contato e lembretes. |
+| `senha`        | Atributo     | Senha de acesso (deve ser armazenada com hash). |
+
 
 ### 1.4. Serviço
 Define o catálogo de serviços oferecidos pela barbearia, incluindo informações essenciais para o agendamento.
