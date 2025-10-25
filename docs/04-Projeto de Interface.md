@@ -53,6 +53,10 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 ---
 
+<img width="1920" height="1025" alt="image" src="https://github.com/user-attachments/assets/326c8334-5666-459e-9b0e-77d2884adbfa" />
+
+---
+
 #### **03 - Criação de Conta**
 
 **Descrição:** Página inicial do fluxo de cadastro, onde o novo usuário seleciona qual tipo de perfil deseja criar: "Cliente" ou "Barbearia".
@@ -62,12 +66,21 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 ---
 
+<img width="1920" height="1028" alt="image" src="https://github.com/user-attachments/assets/def5c7b0-9376-46a1-b5b6-792698435bec" />
+
+
+---
+
 #### **04 - Criação de Conta Cliente**
 
 **Descrição:** Formulário de cadastro específico para o cliente final, solicitando informações essenciais como nome, e-mail, telefone e senha.
 
 **Imagem:**
 ![Criação de Conta Cliente](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/04%20-%20Cria%C3%A7%C3%A3o%20de%20conta%20cliente.png?raw=true)
+
+---
+
+<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/cf28c479-1dba-41d0-91f1-8e52124b2a07" />
 
 ---
 
