@@ -7,7 +7,7 @@
 
 
 
-<img width="800" height="540" alt="Diagrama" src="https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/Diagrama%20de%20Fluxo.png?raw=true" />
+<img width="800" height="540" alt="Diagrama" src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/08-diagrama%20de%20fluxo.jpeg?raw=true" />
 
 ## Userflow
 
