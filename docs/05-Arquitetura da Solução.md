@@ -39,8 +39,8 @@ Esta entidade é fundamental para o sistema, pois representa o usuário final qu
 | :----------- | :----------- | :---------------------------------------- |
 | `id_cliente` | **PK** | Identificador único e sequencial do cliente. |
 | `nome`         | Atributo     | Nome completo do cliente.                 |
-| `telefone`     | Atributo     | Número de telefone para contato e lembretes. |
 | `email`        | Atributo     | Endereço de e-mail, utilizado para login e notificações. |
+| `telefone`     | Atributo     | Número de telefone para contato e lembretes. |
 | `senha`        | Atributo     | Senha de acesso (deve ser armazenada com hash). |
 
 ### 1.2. Profissional
@@ -50,7 +50,8 @@ Armazena as informações dos barbeiros ou funcionários que prestam os serviço
 | :---------------- | :----------- | :-------------------------------------- |
 | `id_profissional` | **PK** | Identificador único do profissional.    |
 | `nome`              | Atributo     | Nome completo do profissional.          |
-| `especialidade`     | Atributo     | Especialidade principal do profissional (ex: "Corte", "Barba"). |
+| `telefone`     | Atributo     | Numero de telefone do profissional. |
+| `Barbearia`     | *FK*     | Chave estrangeira que referencia a barbearia onde trabalha |
 
 ### 1.3. Administrador
 Representa os usuários com permissões elevadas, responsáveis por gerenciar o funcionamento da barbearia no sistema.
@@ -59,6 +60,8 @@ Representa os usuários com permissões elevadas, responsáveis por gerenciar o 
 | :--------- | :----------- | :-------------------------------------- |
 | `id_admin` | **PK** | Identificador único do administrador.   |
 | `nome`     | Atributo     | Nome completo do administrador.         |
+| `cpf`     | Atributo     | Numero do cpf do administrador.         |
+| `telefone`     | Atributo     | Numero de telefone do administrador.         |
 
 ### 1.4. Serviço
 Define o catálogo de serviços oferecidos pela barbearia, incluindo informações essenciais para o agendamento.
@@ -128,7 +131,7 @@ Este documento detalha a estrutura, os relacionamentos e os dados iniciais do ba
 
 O diagrama a seguir representa visualmente o modelo conceitual, ilustrando as entidades como caixas e os relacionamentos entre elas como linhas. Os símbolos nas pontas das linhas indicam a cardinalidade da relação.
 
-<img width="1035" height="688" alt="image" src="https://github.com/user-attachments/assets/1aaea56a-a61d-4018-9b55-90b49ea7095e" />
+<img width="1035" height="688" alt="image" src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/09-diagrama%20de%20classe.jpeg?raw=true" />
 
 ## 2. Estrutura das Tabelas (DDL)
 A seguir estão os scripts SQL (CREATE TABLE) para a criação de cada tabela no banco de dados.
