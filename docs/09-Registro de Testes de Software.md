@@ -7,7 +7,11 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 | **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-001	O sistema deve permitir cadastro de barbearias, barbeiros e clientes.|
-|Registro de evidência | www.teste.com.br/drive/ct-01 |
+|Registro de evidência | 
+
+https://github.com/user-attachments/assets/5ebb5c9d-2eaa-497c-9fbb-756791a7d8df
+
+ |
 
 | **Caso de Teste** 	| **CT02 – Realizar login** 	|
 |:---:	|:---:	|
