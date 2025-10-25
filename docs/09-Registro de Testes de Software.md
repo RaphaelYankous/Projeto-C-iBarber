@@ -20,6 +20,9 @@ https://github.com/user-attachments/assets/3b2dd145-3532-4b26-9c11-df11355fbc1c
 
 https://github.com/user-attachments/assets/0c31bdbd-d3d8-46ae-9e26-e8b553e25fc1
 
+https://github.com/user-attachments/assets/53e5baa5-cfe1-4c9d-a695-c48e9648c89a
+
+
  |
 
 | **Caso de Teste** 	| **CT03 – Recuperacao de senha** 	|
