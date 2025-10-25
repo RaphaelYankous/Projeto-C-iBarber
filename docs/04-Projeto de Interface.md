@@ -49,9 +49,6 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Tela onde usuários já cadastrados podem acessar suas contas fornecendo suas credenciais (geralmente e-mail e senha). Inclui um link para "Recuperação de Senha".
 
 **Imagem:**
-![Login](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/02%20-%20Login.png?raw=true)
-
----
 
 <img width="1920" height="1025" alt="image" src="https://github.com/user-attachments/assets/326c8334-5666-459e-9b0e-77d2884adbfa" />
 
@@ -62,12 +59,8 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Página inicial do fluxo de cadastro, onde o novo usuário seleciona qual tipo de perfil deseja criar: "Cliente" ou "Barbearia".
 
 **Imagem:**
-![Criação de Conta](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/03%20-%20Cria%C3%A7%C3%A3o%20de%20conta.png?raw=true)
-
----
 
 <img width="1920" height="1028" alt="image" src="https://github.com/user-attachments/assets/def5c7b0-9376-46a1-b5b6-792698435bec" />
-
 
 ---
 
@@ -76,9 +69,6 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Formulário de cadastro específico para o cliente final, solicitando informações essenciais como nome, e-mail, telefone e senha.
 
 **Imagem:**
-![Criação de Conta Cliente](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/04%20-%20Cria%C3%A7%C3%A3o%20de%20conta%20cliente.png?raw=true)
-
----
 
 <img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/cf28c479-1dba-41d0-91f1-8e52124b2a07" />
 
@@ -89,7 +79,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Formulário de cadastro para o estabelecimento, demandando informações detalhadas como nome da barbearia, CNPJ, endereço, horário de funcionamento e dados do responsável.
 
 **Imagem:**
-![Criação de Conta Barbearia](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/05%20-%20Cria%C3%A7%C3%A3o%20de%20conta%20barbearia.png?raw=true)
+<img width="1920" height="1027" alt="image" src="https://github.com/user-attachments/assets/4e5659ff-5fcc-4c68-9309-97bf917d50a4" />
 
 ---
 
