@@ -16,7 +16,11 @@ https://github.com/user-attachments/assets/5ebb5c9d-2eaa-497c-9fbb-756791a7d8df
 | **Caso de Teste** 	| **CT02 – Realizar login** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-002	O sistema deve permitir realizar o login |
-|Registro de evidência | www.teste.com.br/drive/ct-02 |
+|Registro de evidência | 
+
+https://github.com/user-attachments/assets/881fd0b5-a3a9-4d7c-9756-35bf544f3870
+
+ |
 
 | **Caso de Teste** 	| **CT03 – Recuperacao de senha** 	|
 |:---:	|:---:	|
