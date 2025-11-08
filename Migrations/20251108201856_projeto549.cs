@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace iBarber.Migrations
 {
     /// <inheritdoc />
-    public partial class projetoPOC : Migration
+    public partial class projeto549 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

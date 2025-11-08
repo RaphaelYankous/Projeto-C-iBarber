@@ -12,8 +12,8 @@ using iBarber.Models;
 namespace iBarber.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251030211038_projetoPOC")]
-    partial class projetoPOC
+    [Migration("20251108201856_projeto549")]
+    partial class projeto549
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
