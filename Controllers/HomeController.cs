@@ -1,8 +1,8 @@
 using System.Diagnostics;
-using iBarber_Kelven.Models;
+using iBarber.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace iBarber_Kelven.Controllers
+namespace iBarber.Controllers
 {
     public class HomeController : Controller
     {

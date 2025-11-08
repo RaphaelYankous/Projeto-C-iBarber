@@ -1,4 +1,4 @@
-namespace iBarber_Kelven.Models
+namespace iBarber.Models
 {
     public class ErrorViewModel
     {
