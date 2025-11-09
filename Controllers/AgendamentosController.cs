@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using iBarber.Models;
-using System.Collections.Generic; // Necessário para List<T>
+using System.Collections.Generic;
 
 namespace iBarber.Controllers
 {
@@ -21,19 +21,77 @@ namespace iBarber.Controllers
             _context = context;
         }
 
-        // GET: Agendamentos (Carrega Barbearia via ThenInclude)
+        // --- MÉTODO HELPER ---
+        // Adicionei este método para facilitar a obtenção do ID do usuário
+        private int? GetCurrentUserId()
+        {
+            var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (!string.IsNullOrEmpty(userIdString) && int.TryParse(userIdString, out int userId))
+            {
+                return userId;
+            }
+            return null; // Usuário não encontrado ou não logado
+        }
+
+        // --- REDIRECIONAMENTO INTELIGENTE ---
+        // Adicionei este método para decidir para onde voltar (lista do Admin ou do Cliente)
+        private IActionResult RedirectAposSalvar()
+        {
+            if (User.IsInRole("Admin"))
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            return RedirectToAction(nameof(MeusAgendamentos));
+        }
+
+
+        // -----------------------------------------------------------------
+        // GET: Agendamentos (VISÃO DO ADMIN)
+        // Apenas quem tem a "Role" (perfil) de "Admin" pode acessar aqui.
+        // -----------------------------------------------------------------
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Index()
         {
             var appDbContext = _context.Agendamentos
                 .Include(a => a.Profissional)
                     .ThenInclude(p => p.Barbearia)
-                .Include(a => a.Servico) // Assume que Agendamento tem um ServicoId (mestre)
-                .Include(a => a.Usuario);
+                .Include(a => a.Servico)
+                .Include(a => a.Usuario)
+                .OrderByDescending(a => a.DataHora); // Ordena pelos mais recentes
 
             return View(await appDbContext.ToListAsync());
         }
 
+        // -----------------------------------------------------------------
+        // GET: Agendamentos/MeusAgendamentos (VISÃO DO CLIENTE)
+        // Esta é a nova Action que você pediu.
+        // -----------------------------------------------------------------
+        public async Task<IActionResult> MeusAgendamentos()
+        {
+            var usuarioId = GetCurrentUserId();
+            if (usuarioId == null)
+            {
+                return Unauthorized(); // Se não conseguir pegar o ID, não autoriza
+            }
+
+            var meusAgendamentos = await _context.Agendamentos
+                .Where(a => a.UsuarioId == usuarioId) // <-- A MÁGICA ACONTECE AQUI
+                .Include(a => a.Profissional)
+                    .ThenInclude(p => p.Barbearia)
+                .Include(a => a.Servico)
+                .OrderByDescending(a => a.DataHora)
+                .ToListAsync();
+
+            // Para esta View funcionar, crie um arquivo:
+            // Views/Agendamentos/MeusAgendamentos.cshtml
+            // Você pode copiar o conteúdo de Index.cshtml para ele.
+            return View(meusAgendamentos);
+        }
+
+
+        // -----------------------------------------------------------------
         // GET: Agendamentos/Details/5
+        // -----------------------------------------------------------------
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
@@ -46,17 +104,27 @@ namespace iBarber.Controllers
 
             if (agendamento == null) return NotFound();
 
+            // --- CHECAGEM DE SEGURANÇA ---
+            var currentUserId = GetCurrentUserId();
+            if (agendamento.UsuarioId != currentUserId && !User.IsInRole("Admin"))
+            {
+                // Se o agendamento NÃO é do usuário E ele NÃO é Admin
+                return Forbid(); // Proibido de ver
+            }
+            // -----------------------------
+
             return View(agendamento);
         }
 
+        // -----------------------------------------------------------------
         // GET: Agendamentos/Create 
+        // -----------------------------------------------------------------
         public IActionResult Create()
         {
-            var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            if (!string.IsNullOrEmpty(userIdString) && int.TryParse(userIdString, out int userId))
+            var userId = GetCurrentUserId();
+            if (userId != null)
             {
-                var usuarioLogado = _context.Usuarios.FirstOrDefault(u => u.Id == userId);
+                var usuarioLogado = _context.Usuarios.FirstOrDefault(u => u.Id == userId.Value);
                 if (usuarioLogado != null)
                 {
                     ViewData["NomeClienteLogado"] = usuarioLogado.Nome;
@@ -64,33 +132,32 @@ namespace iBarber.Controllers
             }
 
             ViewData["BarbeariaId"] = new SelectList(_context.Barbearias, "Id", "Nome");
-
             return View();
         }
 
-        // POST: Agendamentos/Create (Agora recebe a lista de serviços selecionados)
+        // -----------------------------------------------------------------
+        // POST: Agendamentos/Create
+        // -----------------------------------------------------------------
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
             [Bind("Id,DataHora,ProfissionalId")] Agendamento agendamento,
             string ServicosSelecionados)
         {
-            var userIdString = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            if (string.IsNullOrEmpty(userIdString) || !int.TryParse(userIdString, out int usuarioId))
+            var usuarioId = GetCurrentUserId();
+            if (usuarioId == null)
             {
                 ModelState.AddModelError(string.Empty, "Não foi possível identificar o cliente logado. Por favor, faça login novamente.");
             }
             else
             {
-                agendamento.UsuarioId = usuarioId;
+                agendamento.UsuarioId = usuarioId.Value;
             }
 
-            // Processa os IDs de serviços selecionados (ex: "1,5,7")
             var servicoIds = ServicosSelecionados?.Split(',')
-                                                  .Where(s => int.TryParse(s.Trim(), out _))
-                                                  .Select(int.Parse)
-                                                  .ToList() ?? new List<int>();
+                                .Where(s => int.TryParse(s.Trim(), out _))
+                                .Select(int.Parse)
+                                .ToList() ?? new List<int>();
 
             if (!servicoIds.Any())
             {
@@ -99,32 +166,26 @@ namespace iBarber.Controllers
 
             if (ModelState.IsValid)
             {
-                // ** LÓGICA DE SALVAMENTO DE MÚLTIPLOS SERVIÇOS **
-                // Simplificação: Cria um Agendamento para cada serviço, sequencialmente.
-                // Isso garante que os slots de 30 min sejam ocupados no banco.
-
                 var dataHoraInicio = agendamento.DataHora;
                 var duracaoServico = TimeSpan.FromMinutes(30);
 
                 foreach (var servicoId in servicoIds)
                 {
-                    // Cria uma NOVA instância de agendamento para cada serviço
                     var novoAgendamento = new Agendamento
                     {
                         DataHora = dataHoraInicio,
                         ProfissionalId = agendamento.ProfissionalId,
                         UsuarioId = agendamento.UsuarioId,
-                        ServicoId = servicoId // Salva o ID do serviço individual
+                        ServicoId = servicoId
                     };
-
                     _context.Add(novoAgendamento);
-
-                    // Avança o horário de início para o próximo serviço (30 minutos)
                     dataHoraInicio = dataHoraInicio.Add(duracaoServico);
                 }
 
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+
+                // Redireciona para a lista certa (Admin ou Cliente)
+                return RedirectAposSalvar();
             }
 
             // Se houver erro, recarrega o ViewData
@@ -138,14 +199,147 @@ namespace iBarber.Controllers
             return View(agendamento);
         }
 
-        // ... (Edit, Delete, Details - Mantidos do código anterior, com correções) ...
-        public async Task<IActionResult> Edit(int? id) { /* ... */ return View(); }
-        [HttpPost] public async Task<IActionResult> Edit(int id, [Bind("Id,DataHora,UsuarioId,ProfissionalId,ServicoId")] Agendamento agendamento) { /* ... */ return View(); }
-        public async Task<IActionResult> Delete(int? id) { /* ... */ return View(); }
-        [HttpPost, ActionName("Delete")] public async Task<IActionResult> DeleteConfirmed(int id) { /* ... */ return RedirectToAction(nameof(Index)); }
-        private bool AgendamentoExists(int id) { return _context.Agendamentos.Any(e => e.Id == id); }
+        // -----------------------------------------------------------------
+        // GET: Agendamentos/Edit/5
+        // -----------------------------------------------------------------
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null) return NotFound();
 
-        // --- ENDPOINTS JSON ---
+            var agendamento = await _context.Agendamentos.FindAsync(id);
+            if (agendamento == null) return NotFound();
+
+            // --- CHECAGEM DE SEGURANÇA ---
+            var currentUserId = GetCurrentUserId();
+            if (agendamento.UsuarioId != currentUserId && !User.IsInRole("Admin"))
+            {
+                return Forbid(); // Proibido de editar
+            }
+            // -----------------------------
+
+            // Popula os dropdowns para o formulário de edição
+            // NOTA: Esta lógica de Edit/Create para múltiplos serviços é complexa.
+            // Esta tela de Edit simples só edita UM slot de 30min.
+            ViewData["ProfissionalId"] = new SelectList(_context.Profissionais, "Id", "Nome", agendamento.ProfissionalId);
+            ViewData["ServicoId"] = new SelectList(_context.Servicos, "Id", "Nome", agendamento.ServicoId);
+            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Nome", agendamento.UsuarioId);
+
+            return View(agendamento);
+        }
+
+        // -----------------------------------------------------------------
+        // POST: Agendamentos/Edit/5
+        // -----------------------------------------------------------------
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id,
+            // CORREÇÃO DE SEGURANÇA: Removi "UsuarioId" do Bind.
+            // NUNCA permita que o formulário defina o dono do registro.
+            [Bind("Id,DataHora,ProfissionalId,ServicoId")] Agendamento agendamento)
+        {
+            if (id != agendamento.Id) return NotFound();
+
+            // Pega o agendamento ORIGINAL do banco ANTES de qualquer alteração
+            var agendamentoOriginal = await _context.Agendamentos
+                                                .AsNoTracking() // Importante
+                                                .FirstOrDefaultAsync(a => a.Id == id);
+
+            if (agendamentoOriginal == null) return NotFound();
+
+            // --- CHECAGEM DE SEGURANÇA (OBRIGATÓRIO REPETIR AQUI) ---
+            var currentUserId = GetCurrentUserId();
+            if (agendamentoOriginal.UsuarioId != currentUserId && !User.IsInRole("Admin"))
+            {
+                return Forbid(); // O usuário está tentando editar algo que não é dele
+            }
+            // -----------------------------
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    // GARANTE A INTEGRIDADE:
+                    // O "dono" (UsuarioId) do agendamento NUNCA muda.
+                    agendamento.UsuarioId = agendamentoOriginal.UsuarioId;
+
+                    _context.Update(agendamento);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!AgendamentoExists(agendamento.Id)) return NotFound();
+                    else throw;
+                }
+
+                // Redireciona para a lista certa
+                return RedirectAposSalvar();
+            }
+
+            // Se o modelo falhar, recarrega os dropdowns
+            ViewData["ProfissionalId"] = new SelectList(_context.Profissionais, "Id", "Nome", agendamento.ProfissionalId);
+            ViewData["ServicoId"] = new SelectList(_context.Servicos, "Id", "Nome", agendamento.ServicoId);
+            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Nome", agendamento.UsuarioId);
+            return View(agendamento);
+        }
+
+        // -----------------------------------------------------------------
+        // GET: Agendamentos/Delete/5
+        // -----------------------------------------------------------------
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var agendamento = await _context.Agendamentos
+                .Include(a => a.Profissional)
+                .Include(a => a.Servico)
+                .Include(a => a.Usuario)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (agendamento == null) return NotFound();
+
+            // --- CHECAGEM DE SEGURANÇA ---
+            var currentUserId = GetCurrentUserId();
+            if (agendamento.UsuarioId != currentUserId && !User.IsInRole("Admin"))
+            {
+                return Forbid(); // Proibido de excluir
+            }
+            // -----------------------------
+
+            return View(agendamento);
+        }
+
+        // -----------------------------------------------------------------
+        // POST: Agendamentos/Delete/5
+        // -----------------------------------------------------------------
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var agendamento = await _context.Agendamentos.FindAsync(id);
+            if (agendamento == null) return NotFound();
+
+            // --- CHECAGEM DE SEGURANÇA (OBRIGATÓRIO REPETIR AQUI) ---
+            var currentUserId = GetCurrentUserId();
+            if (agendamento.UsuarioId != currentUserId && !User.IsInRole("Admin"))
+            {
+                return Forbid();
+            }
+            // -----------------------------
+
+            _context.Agendamentos.Remove(agendamento);
+            await _context.SaveChangesAsync();
+
+            // Redireciona para a lista certa
+            return RedirectAposSalvar();
+        }
+
+        private bool AgendamentoExists(int id)
+        {
+            return _context.Agendamentos.Any(e => e.Id == id);
+        }
+
+        // --- ENDPOINTS JSON (Mantidos como estavam) ---
+        // (Não precisam de checagem de "dono", pois apenas listam opções)
 
         [HttpGet]
         public IActionResult GetProfissionaisPorBarbearia(int barbeariaId)
@@ -157,27 +351,25 @@ namespace iBarber.Controllers
             return Json(profissionais);
         }
 
-        // NOVO ENDPOINT: Retorna serviços com detalhes (Nome e Preço)
         [HttpGet]
         public IActionResult GetServicosDetalhesPorBarbearia(int barbeariaId)
         {
             var servicos = _context.Servicos
-                           .Where(s => s.BarbeariaId == barbeariaId)
-                           .Select(s => new {
-                               id = s.Id,
-                               nome = s.Nome,
-                               preco = s.Preco // Assume a propriedade 'Preco'
-                           })
-                           .Distinct()
-                           .ToList();
-
+                                .Where(s => s.BarbeariaId == barbeariaId)
+                                .Select(s => new {
+                                    id = s.Id,
+                                    nome = s.Nome,
+                                    preco = s.Preco
+                                })
+                                .Distinct()
+                                .ToList();
             return Json(servicos);
         }
 
-        // NOVO ENDPOINT: Gera e verifica horários disponíveis (com duração variável)
         [HttpGet]
         public IActionResult GetHorariosDisponiveis(int profissionalId, string data, int duracaoMinutos)
         {
+            // ... (Sua lógica de horários continua aqui, está correta) ...
             if (!DateTime.TryParse(data, out DateTime dataSelecionada))
             {
                 return BadRequest(new { message = "Data inválida." });
@@ -191,47 +383,40 @@ namespace iBarber.Controllers
             var horaInicio = new TimeSpan(8, 0, 0);
             var horaFim = new TimeSpan(18, 0, 0);
             var duracaoIntervalo = TimeSpan.FromMinutes(30);
-            var duracaoAgendamento = TimeSpan.FromMinutes(duracaoMinutos); // Duração total requerida
+            var duracaoAgendamento = TimeSpan.FromMinutes(duracaoMinutos);
 
-            // Buscar todos os blocos ocupados (considerando 30 minutos por agendamento salvo)
             var agendamentosOcupados = _context.Agendamentos
                 .Where(a => a.ProfissionalId == profissionalId &&
                             a.DataHora.Date == dataSelecionada.Date)
                 .OrderBy(a => a.DataHora)
                 .Select(a => new {
                     Inicio = a.DataHora,
-                    // Assumimos que cada Agendamento salvo no BD dura 30 minutos
                     Fim = a.DataHora.Add(TimeSpan.FromMinutes(30))
                 })
                 .ToList();
 
             var listaHorarios = new List<object>();
 
-            // Gera a lista de horários de início válidos
             for (var hora = horaInicio; hora.Add(duracaoAgendamento) <= horaFim; hora = hora.Add(duracaoIntervalo))
             {
                 var blocoInicio = dataSelecionada.Date.Add(hora);
                 var blocoFim = blocoInicio.Add(duracaoAgendamento);
 
-                // Impede agendamentos no passado
                 if (blocoInicio <= DateTime.Now)
                 {
                     continue;
                 }
 
                 bool isOcupado = false;
-
-                // Verifica se o bloco de tempo (blocoInicio a blocoFim) se sobrepõe a qualquer agendamento existente
                 foreach (var agendamento in agendamentosOcupados)
                 {
-                    // Lógica de sobreposição: A < D e C > B
                     if (blocoInicio < agendamento.Fim && blocoFim > agendamento.Inicio)
                     {
                         isOcupado = true;
                         break;
                     }
                 }
-                // Adiciona o horário à lista com a disponibilidade
+
                 listaHorarios.Add(new
                 {
                     horario = hora.ToString(@"hh\:mm"),
