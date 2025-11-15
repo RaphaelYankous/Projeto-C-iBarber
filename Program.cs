@@ -19,7 +19,16 @@ builder.Services.AddAuthentication("Cookies")
     {
         options.AccessDeniedPath = "/Usuarios/AccessDenied/";
         options.LoginPath = "/Usuarios/Login/";
+    })
+
+    .AddGoogle(googleOptions =>
+    {
+        // Esta é a forma correta de ler as chaves
+        // (Vou explicar o porquê no próximo tópico)
+        googleOptions.ClientId = builder.Configuration["Authentication:Google:ClientId"];
+        googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
     });
+
 
 // Configuração do banco de dados
 builder.Services.AddDbContext<AppDbContext>(options =>
