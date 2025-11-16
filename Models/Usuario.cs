@@ -11,6 +11,9 @@ namespace iBarber.Models
 
         [Required(ErrorMessage ="Obrigatorio inserir um nome")]
         public string Nome { get; set; }
+        
+        [Required(ErrorMessage = "Obrigatorio inserir um email")]
+        public string Email { get; set; }
 
         [Required(ErrorMessage = "Obrigatorio inserir uma senha")]
         [DataType(DataType.Password)]

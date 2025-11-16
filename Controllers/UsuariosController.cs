@@ -70,7 +70,7 @@ namespace iBarber.Controllers
                     new Claim(ClaimTypes.Role, dados.Perfil.ToString())
                 };
 
-                var usuarioIdentity = new ClaimsIdentity(claims, "Login");
+                var usuarioIdentity = new ClaimsIdentity(claims, "Cookies");
                 ClaimsPrincipal principal = new ClaimsPrincipal(usuarioIdentity);
 
                 var props = new AuthenticationProperties
@@ -80,7 +80,7 @@ namespace iBarber.Controllers
                     IsPersistent = true
                 };
 
-                await HttpContext.SignInAsync(principal, props);
+                await HttpContext.SignInAsync("Cookies", principal, props);
 
                 return Redirect("/");
 
@@ -240,7 +240,10 @@ namespace iBarber.Controllers
         {
             var result = await HttpContext.AuthenticateAsync(GoogleDefaults.AuthenticationScheme);
             if (!result.Succeeded || result.Principal == null)
+            {
+                TempData["Erro"] = "Falha no login com Google.";
                 return RedirectToAction("Login");
+            }
 
             var claims = result.Principal.Claims;
             var email = claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
@@ -252,18 +255,52 @@ namespace iBarber.Controllers
                 return RedirectToAction("Login");
             }
 
-            var localClaims = new List<Claim>
-            { new Claim(ClaimTypes.Name, nome),
-        new Claim(ClaimTypes.Email, email),
-            
-            };
+            // ---
+            // ▼▼▼ LÓGICA DE BANCO DE DADOS (IMPORTANTE) ▼▼▼
+            // ---
+            // 1. Procura o usuário pelo email no SEU banco de dados
+            //    (Isso assume que você ADICIONOU um campo 'Email' no seu Model 'Usuario')
+            var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
 
-            var localIdentity = new ClaimsIdentity(localClaims, "Cookies"); // Nome do seu scheme
+            // 2. Se o usuário não existe, crie um
+            if (usuario == null)
+            {
+                usuario = new Usuario
+                {
+                    Nome = nome, // Nome vindo do Google
+                    Email = email, // Email vindo do Google
+                    Perfil = Perfil.User, // <-- TODO: Defina um perfil padrão
+                    Senha = "" // Senha pode ser vazia, já que ele usa Google
+                               // ou você pode gerar uma senha aleatória
+                };
+                _context.Add(usuario);
+                await _context.SaveChangesAsync();
+            }
+
+            // 3. Agora que temos o usuário (novo ou existente),
+            //    crie o cookie de login do *seu* site (iBarber)
+            var localClaims = new List<Claim>
+    {
+        new Claim(ClaimTypes.Name, usuario.Nome),
+        new Claim(ClaimTypes.Email, usuario.Email),
+        new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
+        new Claim(ClaimTypes.Role, usuario.Perfil.ToString())
+    };
+
+            // Use o scheme "Cookies" (veja o próximo erro)
+            var localIdentity = new ClaimsIdentity(localClaims, "Cookies");
             var localPrincipal = new ClaimsPrincipal(localIdentity);
 
-            await HttpContext.SignInAsync("Cookies", localPrincipal);
+            var props = new AuthenticationProperties
+            {
+                AllowRefresh = true,
+                ExpiresUtc = DateTime.UtcNow.ToLocalTime().AddHours(8),
+                IsPersistent = true
+            };
 
-           
+            // Use o "Cookies" scheme, como definido no Program.cs
+            await HttpContext.SignInAsync("Cookies", localPrincipal, props);
+
             return RedirectToAction("Index", "Home");
         }
 
