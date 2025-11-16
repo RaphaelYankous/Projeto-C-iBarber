@@ -1,13 +1,11 @@
 ﻿@model iBarber.Models.Agendamento
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalhes do Agendamento";
 }
 
-<h1>Details</h1>
-
 <div>
-    <h4>Agendamento</h4>
+    <h4>Detalhes do meu agendamento</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
@@ -37,6 +35,6 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="MeusAgendamentos" class="btn btn-secondary">Voltar</a>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Editar</a>
 </div>

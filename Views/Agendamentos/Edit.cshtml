@@ -1,12 +1,10 @@
 ﻿@model iBarber.Models.Agendamento
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar";
 }
 
-<h1>Edit</h1>
-
-<h4>Agendamento</h4>
+<h1>Editar meu Agendamento</h1>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -33,15 +31,13 @@
                 <select asp-for="ServicoId" class="form-control" asp-items="ViewBag.ServicoId"></select>
                 <span asp-validation-for="ServicoId" class="text-danger"></span>
             </div>
+            <br />
             <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="MeusAgendamentos" class="btn btn-secondary">Voltar</a>
+                <input type="submit" value="Salvar" class="btn btn-primary" />
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {
