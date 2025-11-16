@@ -93,6 +93,51 @@ namespace iBarber.Controllers
             return View();
         }
 
+        [AllowAnonymous] // Permite acesso sem estar logado
+        public IActionResult ForgotPassword()
+        {
+            return View();
+        }
+
+
+        [AllowAnonymous]
+        [HttpPost]
+        public async Task<IActionResult> ForgotPassword(string email)
+        {
+            // 1. Procura o usuário pelo email
+            var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
+
+            // 2. Se o usuário existir...
+            if (usuario != null)
+            {
+                // 3. Gera um token único e aleatório
+                string token = Guid.NewGuid().ToString();
+
+                // 4. Salva o token e a data de expiração no usuário
+                usuario.ResetToken = token;
+                usuario.ResetTokenExpiry = DateTime.UtcNow.AddHours(1); // Token expira em 1 hora
+
+                _context.Update(usuario);
+                await _context.SaveChangesAsync();
+
+                // 5. Gera o link de redefinição que será enviado por e-mail
+                var resetLink = Url.Action("ResetPassword", "Usuarios",
+                                    new { token = token }, Request.Scheme);
+
+                // ---
+                // TODO: ENVIAR O E-MAIL
+                // ---
+                // (Aqui entraremos com o MailKit)
+
+                System.Diagnostics.Debug.WriteLine(resetLink); // (Apenas para debug)
+            }
+
+            // 6. Mostra uma mensagem genérica por segurança.
+            ViewBag.Message = "Se um e-mail correspondente for encontrado, um link de redefinição de senha foi enviado.";
+            return View();
+        }
+
+
         [AllowAnonymous]// Permite acesso sem autenticação
         public async Task<IActionResult> Logout()
         {
