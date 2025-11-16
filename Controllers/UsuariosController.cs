@@ -1,4 +1,10 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Google;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Google;
+using System.Security.Claims;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -220,6 +226,47 @@ namespace iBarber.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult LoginComGoogle()
+        {
+            var properties = new AuthenticationProperties { RedirectUri = Url.Action("CallbackGoogle", "Usuarios")
+            };
+            return Challenge(properties, GoogleDefaults.AuthenticationScheme);
+        }
+        [AllowAnonymous]
+        [HttpGet]
+        public async Task<IActionResult> CallbackGoogle()
+        {
+            var result = await HttpContext.AuthenticateAsync(GoogleDefaults.AuthenticationScheme);
+            if (!result.Succeeded || result.Principal == null)
+                return RedirectToAction("Login");
+
+            var claims = result.Principal.Claims;
+            var email = claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
+            var nome = claims.FirstOrDefault(c => c.Type == ClaimTypes.Name)?.Value;
+
+            if (email == null)
+            {
+                TempData["Erro"] = "Não foi possível obter o e-mail do Google.";
+                return RedirectToAction("Login");
+            }
+
+            var localClaims = new List<Claim>
+            { new Claim(ClaimTypes.Name, nome),
+        new Claim(ClaimTypes.Email, email),
+            
+            };
+
+            var localIdentity = new ClaimsIdentity(localClaims, "Cookies"); // Nome do seu scheme
+            var localPrincipal = new ClaimsPrincipal(localIdentity);
+
+            await HttpContext.SignInAsync("Cookies", localPrincipal);
+
+           
+            return RedirectToAction("Index", "Home");
+        }
+
 
         private bool UsuarioExists(int id)
         {
