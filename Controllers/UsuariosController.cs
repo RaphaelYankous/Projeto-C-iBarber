@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.Authentication;
+﻿using MimeKit;
+using MailKit.Net.Smtp;
+using Microsoft.Extensions.Configuration; // Para ler o secrets.json
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Google;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
@@ -22,10 +25,13 @@ namespace iBarber.Controllers
     public class UsuariosController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly IConfiguration _configuration; // <--- NOVO
 
-        public UsuariosController(AppDbContext context)
+        // Atualizamos o construtor para receber a configuração
+        public UsuariosController(AppDbContext context, IConfiguration configuration)
         {
             _context = context;
+            _configuration = configuration;
         }
 
         // GET: Usuarios
@@ -102,37 +108,74 @@ namespace iBarber.Controllers
 
         [AllowAnonymous]
         [HttpPost]
+        [HttpPost]
         public async Task<IActionResult> ForgotPassword(string email)
         {
-            // 1. Procura o usuário pelo email
             var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
 
-            // 2. Se o usuário existir...
             if (usuario != null)
             {
-                // 3. Gera um token único e aleatório
+                // 1. Gerar Token
                 string token = Guid.NewGuid().ToString();
-
-                // 4. Salva o token e a data de expiração no usuário
                 usuario.ResetToken = token;
-                usuario.ResetTokenExpiry = DateTime.UtcNow.AddHours(1); // Token expira em 1 hora
+                usuario.ResetTokenExpiry = DateTime.UtcNow.AddHours(1);
 
                 _context.Update(usuario);
                 await _context.SaveChangesAsync();
 
-                // 5. Gera o link de redefinição que será enviado por e-mail
+                // 2. Gerar Link
                 var resetLink = Url.Action("ResetPassword", "Usuarios",
                                     new { token = token }, Request.Scheme);
 
-                // ---
-                // TODO: ENVIAR O E-MAIL
-                // ---
-                // (Aqui entraremos com o MailKit)
+                // 3. Configurar o E-mail (MailKit)
+                try
+                {
+                    var emailMessage = new MimeMessage();
 
-                System.Diagnostics.Debug.WriteLine(resetLink); // (Apenas para debug)
+                    // De quem é o email (Lê do secrets.json)
+                    var remetenteNome = _configuration["EmailSettings:SenderName"];
+                    var remetenteEmail = _configuration["EmailSettings:SenderEmail"];
+                    emailMessage.From.Add(new MailboxAddress(remetenteNome, remetenteEmail));
+
+                    // Para quem vai
+                    emailMessage.To.Add(new MailboxAddress(usuario.Nome, usuario.Email));
+
+                    // Assunto e Corpo
+                    emailMessage.Subject = "Redefinição de Senha - iBarber";
+                    emailMessage.Body = new TextPart("html")
+                    {
+                        Text = $"<p>Olá, {usuario.Nome}.</p>" +
+                               $"<p>Você solicitou a redefinição de sua senha.</p>" +
+                               $"<p>Clique no link abaixo para criar uma nova senha:</p>" +
+                               $"<a href='{resetLink}'>Redefinir Minha Senha</a>" +
+                               $"<p>Se não foi você, ignore este e-mail.</p>"
+                    };
+
+                    // 4. Enviar via Gmail
+                    using (var client = new SmtpClient())
+                    {
+                        // Conecta no servidor do Gmail (TLS, porta 587)
+                        var servidor = _configuration["EmailSettings:SmtpServer"];
+                        var porta = int.Parse(_configuration["EmailSettings:Port"]);
+                        await client.ConnectAsync(servidor, porta, MailKit.Security.SecureSocketOptions.StartTls);
+
+                        // Autentica com a senha de app
+                        var senha = _configuration["EmailSettings:Password"];
+                        await client.AuthenticateAsync(remetenteEmail, senha);
+
+                        // Envia
+                        await client.SendAsync(emailMessage);
+                        await client.DisconnectAsync(true);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Se der erro no envio, logamos (pode ver na janela de Saída)
+                    // Mas não mostramos erro pro usuário para não assustar
+                    System.Diagnostics.Debug.WriteLine("Erro ao enviar email: " + ex.Message);
+                }
             }
 
-            // 6. Mostra uma mensagem genérica por segurança.
             ViewBag.Message = "Se um e-mail correspondente for encontrado, um link de redefinição de senha foi enviado.";
             return View();
         }
@@ -175,7 +218,9 @@ namespace iBarber.Controllers
         [HttpPost]
         [AllowAnonymous]// Permite criar o usuario antes de logar
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Nome,Senha,Perfil")] Usuario usuario)
+        
+        // Adicionei "Email" na lista dentro do Bind
+        public async Task<IActionResult> Create([Bind("Id,Nome,Email,Senha,Perfil")] Usuario usuario)
         {
             if (ModelState.IsValid)
             {
@@ -208,7 +253,7 @@ namespace iBarber.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Nome,Senha,Perfil")] Usuario usuario)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Nome,Email,Senha,Perfil")] Usuario usuario)
         {
             if (id != usuario.Id)
             {
