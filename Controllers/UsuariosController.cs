@@ -181,6 +181,52 @@ namespace iBarber.Controllers
         }
 
 
+        [AllowAnonymous]
+        public IActionResult ResetPassword(string token)
+        {
+            // Se o link não tiver token, manda pro Login
+            if (string.IsNullOrEmpty(token))
+            {
+                return RedirectToAction("Login");
+            }
+
+            // Envia o token para a View (precisamos dele para salvar depois)
+            // Vamos usar um "Modelo Dinâmico" simples aqui para facilitar
+            ViewBag.Token = token;
+            return View();
+        }
+
+        // 2. POST: Recebe a nova senha e salva no banco
+        [AllowAnonymous]
+        [HttpPost]
+        public async Task<IActionResult> ResetPassword(string token, string senha)
+        {
+            // 1. Procura o usuário pelo Token e verifica se não expirou
+            var usuario = await _context.Usuarios
+                .FirstOrDefaultAsync(u => u.ResetToken == token && u.ResetTokenExpiry > DateTime.UtcNow);
+
+            if (usuario == null)
+            {
+                ViewBag.Message = "Token inválido ou expirado.";
+                return View();
+            }
+
+            // 2. Criptografa a nova senha
+            usuario.Senha = BCrypt.Net.BCrypt.HashPassword(senha);
+
+            // 3. Limpa o token (para não ser usado de novo)
+            usuario.ResetToken = null;
+            usuario.ResetTokenExpiry = null;
+
+            // 4. Salva
+            _context.Update(usuario);
+            await _context.SaveChangesAsync();
+
+            // 5. Manda pro login com mensagem de sucesso
+            TempData["Mensagem"] = "Senha alterada com sucesso! Faça login.";
+            return RedirectToAction("Login");
+        }
+
         [AllowAnonymous]// Permite acesso sem autenticação
         public async Task<IActionResult> Logout()
         {
