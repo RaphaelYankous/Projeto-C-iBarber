@@ -1,9 +1,6 @@
 ﻿using MimeKit;
 using MailKit.Net.Smtp;
-using Microsoft.Extensions.Configuration; // Para ler o secrets.json
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Google;
-using System.Security.Claims;
+using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Google;
 using System.Security.Claims;
@@ -15,8 +12,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using iBarber.Models;
-using System.Security.Claims;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 
 namespace iBarber.Controllers
@@ -25,9 +20,8 @@ namespace iBarber.Controllers
     public class UsuariosController : Controller
     {
         private readonly AppDbContext _context;
-        private readonly IConfiguration _configuration; // <--- NOVO
+        private readonly IConfiguration _configuration;
 
-        // Atualizamos o construtor para receber a configuração
         public UsuariosController(AppDbContext context, IConfiguration configuration)
         {
             _context = context;
@@ -40,31 +34,31 @@ namespace iBarber.Controllers
             return View(await _context.Usuarios.ToListAsync());
         }
 
-        [AllowAnonymous]// Permite acesso sem autenticação
+        [AllowAnonymous]
         public IActionResult AccessDenied()
         {
             return View();
-
         }
 
-
-        [AllowAnonymous]// Permite acesso sem autenticação
+        [AllowAnonymous]
         public IActionResult Login()
         {
             return View();
         }
 
         [HttpPost]
-        [AllowAnonymous]// Permite acesso sem autenticação
+        [AllowAnonymous]
         public async Task<IActionResult> Login(Usuario usuario)
         {
             var dados = await _context.Usuarios
                 .FirstOrDefaultAsync(u => u.Nome == usuario.Nome);
+
             if (dados == null)
             {
                 ViewBag.Mensagem = "Usuário ou senha errados";
                 return View();
             }
+
             bool senhaOk = BCrypt.Net.BCrypt.Verify(usuario.Senha, dados.Senha);
 
             if (senhaOk)
@@ -89,7 +83,6 @@ namespace iBarber.Controllers
                 await HttpContext.SignInAsync("Cookies", principal, props);
 
                 return Redirect("/");
-
             }
             else
             {
@@ -99,15 +92,13 @@ namespace iBarber.Controllers
             return View();
         }
 
-        [AllowAnonymous] // Permite acesso sem estar logado
+        [AllowAnonymous]
         public IActionResult ForgotPassword()
         {
             return View();
         }
 
-
         [AllowAnonymous]
-        [HttpPost]
         [HttpPost]
         public async Task<IActionResult> ForgotPassword(string email)
         {
@@ -132,7 +123,7 @@ namespace iBarber.Controllers
                 {
                     var emailMessage = new MimeMessage();
 
-                    // De quem é o email (Lê do secrets.json)
+                    // De quem é o email (Lê do appsettings.json)
                     var remetenteNome = _configuration["EmailSettings:SenderName"];
                     var remetenteEmail = _configuration["EmailSettings:SenderEmail"];
                     emailMessage.From.Add(new MailboxAddress(remetenteNome, remetenteEmail));
@@ -154,9 +145,10 @@ namespace iBarber.Controllers
                     // 4. Enviar via Gmail
                     using (var client = new SmtpClient())
                     {
-                        // Conecta no servidor do Gmail (TLS, porta 587)
-                        var servidor = _configuration["EmailSettings:SmtpServer"];
-                        var porta = int.Parse(_configuration["EmailSettings:Port"]);
+                        // --- CORREÇÃO AQUI: Usando os nomes corretos do JSON ---
+                        var servidor = _configuration["EmailSettings:MailServer"];
+                        var porta = int.Parse(_configuration["EmailSettings:MailPort"]);
+
                         await client.ConnectAsync(servidor, porta, MailKit.Security.SecureSocketOptions.StartTls);
 
                         // Autentica com a senha de app
@@ -170,9 +162,9 @@ namespace iBarber.Controllers
                 }
                 catch (Exception ex)
                 {
-                    // Se der erro no envio, logamos (pode ver na janela de Saída)
-                    // Mas não mostramos erro pro usuário para não assustar
-                    System.Diagnostics.Debug.WriteLine("Erro ao enviar email: " + ex.Message);
+                    // --- MELHORIA: Mostra o erro na tela se falhar ---
+                    ViewBag.Message = "Erro ao enviar email: " + ex.Message;
+                    return View();
                 }
             }
 
@@ -180,28 +172,21 @@ namespace iBarber.Controllers
             return View();
         }
 
-
         [AllowAnonymous]
         public IActionResult ResetPassword(string token)
         {
-            // Se o link não tiver token, manda pro Login
             if (string.IsNullOrEmpty(token))
             {
                 return RedirectToAction("Login");
             }
-
-            // Envia o token para a View (precisamos dele para salvar depois)
-            // Vamos usar um "Modelo Dinâmico" simples aqui para facilitar
             ViewBag.Token = token;
             return View();
         }
 
-        // 2. POST: Recebe a nova senha e salva no banco
         [AllowAnonymous]
         [HttpPost]
         public async Task<IActionResult> ResetPassword(string token, string senha)
         {
-            // 1. Procura o usuário pelo Token e verifica se não expirou
             var usuario = await _context.Usuarios
                 .FirstOrDefaultAsync(u => u.ResetToken == token && u.ResetTokenExpiry > DateTime.UtcNow);
 
@@ -211,61 +196,42 @@ namespace iBarber.Controllers
                 return View();
             }
 
-            // 2. Criptografa a nova senha
             usuario.Senha = BCrypt.Net.BCrypt.HashPassword(senha);
-
-            // 3. Limpa o token (para não ser usado de novo)
             usuario.ResetToken = null;
             usuario.ResetTokenExpiry = null;
 
-            // 4. Salva
             _context.Update(usuario);
             await _context.SaveChangesAsync();
 
-            // 5. Manda pro login com mensagem de sucesso
             TempData["Mensagem"] = "Senha alterada com sucesso! Faça login.";
             return RedirectToAction("Login");
         }
 
-        [AllowAnonymous]// Permite acesso sem autenticação
+        [AllowAnonymous]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync();
             return RedirectToAction("Login", "Usuarios");
         }
 
-        // GET: Usuarios/Details/5
+        // CRUD Padrão
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var usuario = await _context.Usuarios
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (usuario == null)
-            {
-                return NotFound();
-            }
-
+            if (id == null) return NotFound();
+            var usuario = await _context.Usuarios.FirstOrDefaultAsync(m => m.Id == id);
+            if (usuario == null) return NotFound();
             return View(usuario);
         }
-        [AllowAnonymous]// Permite acesso sem autenticação
-        // GET: Usuarios/Create
+
+        [AllowAnonymous]
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Usuarios/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [AllowAnonymous]// Permite criar o usuario antes de logar
+        [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        
-        // Adicionei "Email" na lista dentro do Bind
         public async Task<IActionResult> Create([Bind("Id,Nome,Email,Senha,Perfil")] Usuario usuario)
         {
             if (ModelState.IsValid)
@@ -278,98 +244,66 @@ namespace iBarber.Controllers
             return View(usuario);
         }
 
-        // GET: Usuarios/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
+            if (id == null) return NotFound();
             var usuario = await _context.Usuarios.FindAsync(id);
-            if (usuario == null)
-            {
-                return NotFound();
-            }
+            if (usuario == null) return NotFound();
             return View(usuario);
         }
 
-        // POST: Usuarios/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Nome,Email,Senha,Perfil")] Usuario usuario)
         {
-            if (id != usuario.Id)
-            {
-                return NotFound();
-            }
+            if (id != usuario.Id) return NotFound();
 
             if (ModelState.IsValid)
             {
                 try
                 {
+                    // Nota: Ao editar, idealmente você verifica se a senha mudou antes de fazer hash novamente
                     usuario.Senha = BCrypt.Net.BCrypt.HashPassword(usuario.Senha);
                     _context.Update(usuario);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!UsuarioExists(usuario.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    if (!UsuarioExists(usuario.Id)) return NotFound();
+                    else throw;
                 }
                 return RedirectToAction(nameof(Index));
             }
             return View(usuario);
         }
 
-        // GET: Usuarios/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var usuario = await _context.Usuarios
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (usuario == null)
-            {
-                return NotFound();
-            }
-
+            if (id == null) return NotFound();
+            var usuario = await _context.Usuarios.FirstOrDefaultAsync(m => m.Id == id);
+            if (usuario == null) return NotFound();
             return View(usuario);
         }
 
-        // POST: Usuarios/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var usuario = await _context.Usuarios.FindAsync(id);
-            if (usuario != null)
-            {
-                _context.Usuarios.Remove(usuario);
-            }
-
+            if (usuario != null) _context.Usuarios.Remove(usuario);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
+        // Google Auth
         [AllowAnonymous]
         [HttpGet]
         public IActionResult LoginComGoogle()
         {
-            var properties = new AuthenticationProperties { RedirectUri = Url.Action("CallbackGoogle", "Usuarios")
-            };
+            var properties = new AuthenticationProperties { RedirectUri = Url.Action("CallbackGoogle", "Usuarios") };
             return Challenge(properties, GoogleDefaults.AuthenticationScheme);
         }
+
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> CallbackGoogle()
@@ -391,39 +325,29 @@ namespace iBarber.Controllers
                 return RedirectToAction("Login");
             }
 
-            // ---
-            // ▼▼▼ LÓGICA DE BANCO DE DADOS (IMPORTANTE) ▼▼▼
-            // ---
-            // 1. Procura o usuário pelo email no SEU banco de dados
-            //    (Isso assume que você ADICIONOU um campo 'Email' no seu Model 'Usuario')
             var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
 
-            // 2. Se o usuário não existe, crie um
             if (usuario == null)
             {
                 usuario = new Usuario
                 {
-                    Nome = nome, // Nome vindo do Google
-                    Email = email, // Email vindo do Google
-                    Perfil = Perfil.User, // <-- TODO: Defina um perfil padrão
-                    Senha = "" // Senha pode ser vazia, já que ele usa Google
-                               // ou você pode gerar uma senha aleatória
+                    Nome = nome,
+                    Email = email,
+                    Perfil = Perfil.User,
+                    Senha = ""
                 };
                 _context.Add(usuario);
                 await _context.SaveChangesAsync();
             }
 
-            // 3. Agora que temos o usuário (novo ou existente),
-            //    crie o cookie de login do *seu* site (iBarber)
             var localClaims = new List<Claim>
-    {
-        new Claim(ClaimTypes.Name, usuario.Nome),
-        new Claim(ClaimTypes.Email, usuario.Email),
-        new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
-        new Claim(ClaimTypes.Role, usuario.Perfil.ToString())
-    };
+            {
+                new Claim(ClaimTypes.Name, usuario.Nome),
+                new Claim(ClaimTypes.Email, usuario.Email),
+                new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
+                new Claim(ClaimTypes.Role, usuario.Perfil.ToString())
+            };
 
-            // Use o scheme "Cookies" (veja o próximo erro)
             var localIdentity = new ClaimsIdentity(localClaims, "Cookies");
             var localPrincipal = new ClaimsPrincipal(localIdentity);
 
@@ -434,12 +358,9 @@ namespace iBarber.Controllers
                 IsPersistent = true
             };
 
-            // Use o "Cookies" scheme, como definido no Program.cs
             await HttpContext.SignInAsync("Cookies", localPrincipal, props);
-
             return RedirectToAction("Index", "Home");
         }
-
 
         private bool UsuarioExists(int id)
         {

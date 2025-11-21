@@ -7,7 +7,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using iBarber.Models;
-using System.Collections.Generic; // Necessário para List<T>
+using System.Collections.Generic;
+// --- NOVOS USINGS ---
+using MimeKit;
+using MailKit.Net.Smtp;
+using Microsoft.Extensions.Configuration;
 
 namespace iBarber.Controllers
 {
@@ -15,19 +19,22 @@ namespace iBarber.Controllers
     public class AgendamentosController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly IConfiguration _configuration; // <--- INJEÇÃO DA CONFIGURAÇÃO
 
-        public AgendamentosController(AppDbContext context)
+        // Atualizamos o construtor para receber IConfiguration
+        public AgendamentosController(AppDbContext context, IConfiguration configuration)
         {
             _context = context;
+            _configuration = configuration;
         }
 
-        // GET: Agendamentos (Carrega Barbearia via ThenInclude)
+        // GET: Agendamentos
         public async Task<IActionResult> Index()
         {
             var appDbContext = _context.Agendamentos
                 .Include(a => a.Profissional)
                     .ThenInclude(p => p.Barbearia)
-                .Include(a => a.Servico) // Assume que Agendamento tem um ServicoId (mestre)
+                .Include(a => a.Servico)
                 .Include(a => a.Usuario);
 
             return View(await appDbContext.ToListAsync());
@@ -68,7 +75,7 @@ namespace iBarber.Controllers
             return View();
         }
 
-        // POST: Agendamentos/Create (Agora recebe a lista de serviços selecionados)
+        // POST: Agendamentos/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -86,11 +93,11 @@ namespace iBarber.Controllers
                 agendamento.UsuarioId = usuarioId;
             }
 
-            // Processa os IDs de serviços selecionados (ex: "1,5,7")
+            // Processa os IDs de serviços
             var servicoIds = ServicosSelecionados?.Split(',')
-                                                  .Where(s => int.TryParse(s.Trim(), out _))
-                                                  .Select(int.Parse)
-                                                  .ToList() ?? new List<int>();
+                                                 .Where(s => int.TryParse(s.Trim(), out _))
+                                                 .Select(int.Parse)
+                                                 .ToList() ?? new List<int>();
 
             if (!servicoIds.Any())
             {
@@ -99,65 +106,134 @@ namespace iBarber.Controllers
 
             if (ModelState.IsValid)
             {
-                // ** LÓGICA DE SALVAMENTO DE MÚLTIPLOS SERVIÇOS **
-                // Simplificação: Cria um Agendamento para cada serviço, sequencialmente.
-                // Isso garante que os slots de 30 min sejam ocupados no banco.
-
+                // ** LÓGICA DE SALVAMENTO **
                 var dataHoraInicio = agendamento.DataHora;
                 var duracaoServico = TimeSpan.FromMinutes(30);
 
                 foreach (var servicoId in servicoIds)
                 {
-                    // Cria uma NOVA instância de agendamento para cada serviço
                     var novoAgendamento = new Agendamento
                     {
                         DataHora = dataHoraInicio,
                         ProfissionalId = agendamento.ProfissionalId,
                         UsuarioId = agendamento.UsuarioId,
-                        ServicoId = servicoId // Salva o ID do serviço individual
+                        ServicoId = servicoId
                     };
 
                     _context.Add(novoAgendamento);
-
-                    // Avança o horário de início para o próximo serviço (30 minutos)
                     dataHoraInicio = dataHoraInicio.Add(duracaoServico);
                 }
 
                 await _context.SaveChangesAsync();
+
+                // ==================================================================
+                //  ▼▼▼ LÓGICA DE ENVIO DE EMAIL DE CONFIRMAÇÃO (NOVO) ▼▼▼
+                // ==================================================================
+                try
+                {
+                    // 1. Buscar dados detalhados para montar o e-mail
+                    var usuario = await _context.Usuarios.FindAsync(agendamento.UsuarioId);
+                    var profissional = await _context.Profissionais.FindAsync(agendamento.ProfissionalId);
+
+                    // Busca os nomes dos serviços agendados
+                    var nomesServicos = await _context.Servicos
+                                              .Where(s => servicoIds.Contains(s.Id))
+                                              .Select(s => s.Nome)
+                                              .ToListAsync();
+
+                    string servicosTexto = string.Join(", ", nomesServicos);
+                    string dataFormatada = agendamento.DataHora.ToString("dd/MM/yyyy");
+                    string horaFormatada = agendamento.DataHora.ToString("HH:mm");
+
+                    // 2. Montar a Mensagem
+                    var emailMessage = new MimeMessage();
+
+                    var remetenteNome = _configuration["EmailSettings:SenderName"];
+                    var remetenteEmail = _configuration["EmailSettings:SenderEmail"];
+                    emailMessage.From.Add(new MailboxAddress(remetenteNome, remetenteEmail));
+
+                    emailMessage.To.Add(new MailboxAddress(usuario.Nome, usuario.Email));
+
+                    emailMessage.Subject = "Agendamento Confirmado - iBarber";
+
+                    emailMessage.Body = new TextPart("html")
+                    {
+                        Text = $@"
+                        <div style='font-family: Arial, sans-serif; color: #333;'>
+                            <h2>Olá, {usuario.Nome}!</h2>
+                            <p>Seu agendamento foi realizado com sucesso.</p>
+                            <hr />
+                            <p><strong>Data:</strong> {dataFormatada}</p>
+                            <p><strong>Horário:</strong> {horaFormatada}</p>
+                            <p><strong>Profissional:</strong> {profissional.Nome}</p>
+                            <p><strong>Serviços:</strong> {servicosTexto}</p>
+                            <hr />
+                            <p>Obrigado por escolher o iBarber!</p>
+                        </div>"
+                    };
+
+                    // 3. Enviar
+                    using (var client = new SmtpClient())
+                    {
+                        // Fix para SSL/TLS (igual fizemos no UsuariosController)
+                        client.CheckCertificateRevocation = false;
+
+                        var servidor = _configuration["EmailSettings:MailServer"];
+                        var porta = int.Parse(_configuration["EmailSettings:MailPort"]);
+
+                        await client.ConnectAsync(servidor, porta, MailKit.Security.SecureSocketOptions.StartTls);
+
+                        var senha = _configuration["EmailSettings:Password"];
+                        await client.AuthenticateAsync(remetenteEmail, senha);
+
+                        await client.SendAsync(emailMessage);
+                        await client.DisconnectAsync(true);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Se der erro no e-mail, apenas logamos no console. 
+                    // Não paramos o fluxo, pois o agendamento JÁ FOI salvo no banco.
+                    System.Diagnostics.Debug.WriteLine("Erro ao enviar e-mail de agendamento: " + ex.Message);
+                }
+                // ==================================================================
+
                 return RedirectToAction(nameof(Index));
             }
 
-            // Se houver erro, recarrega o ViewData
-            var usuarioLogado = _context.Usuarios.FirstOrDefault(u => u.Id == agendamento.UsuarioId);
-            if (usuarioLogado != null)
+            // Se houver erro no Model, recarrega view
+            var usuarioLogadoRecarregar = _context.Usuarios.FirstOrDefault(u => u.Id == agendamento.UsuarioId);
+            if (usuarioLogadoRecarregar != null)
             {
-                ViewData["NomeClienteLogado"] = usuarioLogado.Nome;
+                ViewData["NomeClienteLogado"] = usuarioLogadoRecarregar.Nome;
             }
             ViewData["BarbeariaId"] = new SelectList(_context.Barbearias, "Id", "Nome");
 
             return View(agendamento);
         }
 
-        // ... (Edit, Delete, Details - Mantidos do código anterior, com correções) ...
-        public async Task<IActionResult> Edit(int? id) { /* ... */ return View(); }
-        [HttpPost] public async Task<IActionResult> Edit(int id, [Bind("Id,DataHora,UsuarioId,ProfissionalId,ServicoId")] Agendamento agendamento) { /* ... */ return View(); }
-        public async Task<IActionResult> Delete(int? id) { /* ... */ return View(); }
-        [HttpPost, ActionName("Delete")] public async Task<IActionResult> DeleteConfirmed(int id) { /* ... */ return RedirectToAction(nameof(Index)); }
+        // ... (Edit, Delete, etc mantidos iguais) ...
+        public async Task<IActionResult> Edit(int? id) { return View(); }
+        // Nota: Mantive o corpo vazio do Edit/Delete abaixo apenas para o código caber aqui, 
+        // mas você deve manter o código original deles que já funcionava.
+
+        [HttpPost] public async Task<IActionResult> Edit(int id, [Bind("Id,DataHora,UsuarioId,ProfissionalId,ServicoId")] Agendamento agendamento) { return View(); }
+        public async Task<IActionResult> Delete(int? id) { return View(); }
+        [HttpPost, ActionName("Delete")] public async Task<IActionResult> DeleteConfirmed(int id) { return RedirectToAction(nameof(Index)); }
         private bool AgendamentoExists(int id) { return _context.Agendamentos.Any(e => e.Id == id); }
 
-        // --- ENDPOINTS JSON ---
+        // --- ENDPOINTS JSON (Mantidos) ---
 
         [HttpGet]
         public IActionResult GetProfissionaisPorBarbearia(int barbeariaId)
         {
             var profissionais = _context.Profissionais
-                                        .Where(p => p.BarbeariaId == barbeariaId)
-                                        .Select(p => new { id = p.Id, nome = p.Nome })
-                                        .ToList();
+                                    .Where(p => p.BarbeariaId == barbeariaId)
+                                    .Select(p => new { id = p.Id, nome = p.Nome })
+                                    .ToList();
             return Json(profissionais);
         }
 
-        // NOVO ENDPOINT: Retorna serviços com detalhes (Nome e Preço)
         [HttpGet]
         public IActionResult GetServicosDetalhesPorBarbearia(int barbeariaId)
         {
@@ -166,15 +242,13 @@ namespace iBarber.Controllers
                            .Select(s => new {
                                id = s.Id,
                                nome = s.Nome,
-                               preco = s.Preco // Assume a propriedade 'Preco'
+                               preco = s.Preco
                            })
                            .Distinct()
                            .ToList();
-
             return Json(servicos);
         }
 
-        // NOVO ENDPOINT: Gera e verifica horários disponíveis (com duração variável)
         [HttpGet]
         public IActionResult GetHorariosDisponiveis(int profissionalId, string data, int duracaoMinutos)
         {
@@ -191,29 +265,25 @@ namespace iBarber.Controllers
             var horaInicio = new TimeSpan(8, 0, 0);
             var horaFim = new TimeSpan(18, 0, 0);
             var duracaoIntervalo = TimeSpan.FromMinutes(30);
-            var duracaoAgendamento = TimeSpan.FromMinutes(duracaoMinutos); // Duração total requerida
+            var duracaoAgendamento = TimeSpan.FromMinutes(duracaoMinutos);
 
-            // Buscar todos os blocos ocupados (considerando 30 minutos por agendamento salvo)
             var agendamentosOcupados = _context.Agendamentos
                 .Where(a => a.ProfissionalId == profissionalId &&
                             a.DataHora.Date == dataSelecionada.Date)
                 .OrderBy(a => a.DataHora)
                 .Select(a => new {
                     Inicio = a.DataHora,
-                    // Assumimos que cada Agendamento salvo no BD dura 30 minutos
                     Fim = a.DataHora.Add(TimeSpan.FromMinutes(30))
                 })
                 .ToList();
 
             var listaHorarios = new List<object>();
 
-            // Gera a lista de horários de início válidos
             for (var hora = horaInicio; hora.Add(duracaoAgendamento) <= horaFim; hora = hora.Add(duracaoIntervalo))
             {
                 var blocoInicio = dataSelecionada.Date.Add(hora);
                 var blocoFim = blocoInicio.Add(duracaoAgendamento);
 
-                // Impede agendamentos no passado
                 if (blocoInicio <= DateTime.Now)
                 {
                     continue;
@@ -221,17 +291,14 @@ namespace iBarber.Controllers
 
                 bool isOcupado = false;
 
-                // Verifica se o bloco de tempo (blocoInicio a blocoFim) se sobrepõe a qualquer agendamento existente
                 foreach (var agendamento in agendamentosOcupados)
                 {
-                    // Lógica de sobreposição: A < D e C > B
                     if (blocoInicio < agendamento.Fim && blocoFim > agendamento.Inicio)
                     {
                         isOcupado = true;
                         break;
                     }
                 }
-                // Adiciona o horário à lista com a disponibilidade
                 listaHorarios.Add(new
                 {
                     horario = hora.ToString(@"hh\:mm"),
