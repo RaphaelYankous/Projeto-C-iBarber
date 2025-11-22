@@ -47,21 +47,24 @@ namespace iBarber.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Profissional",
+                name: "Profissionais",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Nome = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Telefone = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    BarbeariaId = table.Column<int>(type: "int", nullable: false)
+                    Telefone = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    BarbeariaId = table.Column<int>(type: "int", nullable: false),
+                    HorarioInicio = table.Column<TimeSpan>(type: "time", nullable: false),
+                    HorarioFim = table.Column<TimeSpan>(type: "time", nullable: false),
+                    DiasTrabalho = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Profissional", x => x.Id);
+                    table.PrimaryKey("PK_Profissionais", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Profissional_Barbearia_BarbeariaId",
+                        name: "FK_Profissionais_Barbearia_BarbeariaId",
                         column: x => x.BarbeariaId,
                         principalTable: "Barbearia",
                         principalColumn: "Id",
@@ -105,9 +108,9 @@ namespace iBarber.Migrations
                 {
                     table.PrimaryKey("PK_Agendamento", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Agendamento_Profissional_ProfissionalId",
+                        name: "FK_Agendamento_Profissionais_ProfissionalId",
                         column: x => x.ProfissionalId,
-                        principalTable: "Profissional",
+                        principalTable: "Profissionais",
                         principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Agendamento_Servico_ServicoId",
@@ -137,8 +140,8 @@ namespace iBarber.Migrations
                 column: "UsuarioId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Profissional_BarbeariaId",
-                table: "Profissional",
+                name: "IX_Profissionais_BarbeariaId",
+                table: "Profissionais",
                 column: "BarbeariaId");
 
             migrationBuilder.CreateIndex(
@@ -154,7 +157,7 @@ namespace iBarber.Migrations
                 name: "Agendamento");
 
             migrationBuilder.DropTable(
-                name: "Profissional");
+                name: "Profissionais");
 
             migrationBuilder.DropTable(
                 name: "Servico");

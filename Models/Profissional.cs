@@ -1,30 +1,38 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace iBarber.Models
 {
-    [Table("Profissional")]
     public class Profissional
     {
-        [Key]
         public int Id { get; set; }
 
-        [Required(ErrorMessage = "O nome é obrigatório.")]
+        [Required(ErrorMessage = "O nome é obrigatório")]
         public string Nome { get; set; }
 
-        [Required(ErrorMessage = "O telefone é obrigatório.")]
         public string Telefone { get; set; }
-
-        [Required(ErrorMessage = "O e-mail é obrigatório.")]
-        [EmailAddress(ErrorMessage = "O e-mail informado não é válido.")]
         public string Email { get; set; }
 
-        [ForeignKey("Barbearia")]
-        [Display(Name = "Barbearia")]
-        public int BarbeariaId { get; set; } // chave estrangeira que liga o profissional à barbearia
+        public int BarbeariaId { get; set; }
+        public Barbearia Barbearia { get; set; }
 
-        // Propriedade de navegação
-        public Barbearia Barbearia { get; set; } // propriedade que permite acessar os dados da barbearia diretamente a partir do profissional
+        // --- NOVOS CAMPOS DE HORÁRIO ---
 
+        [Display(Name = "Início do Expediente")]
+        [DataType(DataType.Time)]
+        public TimeSpan HorarioInicio { get; set; } = new TimeSpan(8, 0, 0); // Padrão 08:00
+
+        [Display(Name = "Fim do Expediente")]
+        [DataType(DataType.Time)]
+        public TimeSpan HorarioFim { get; set; } = new TimeSpan(18, 0, 0); // Padrão 18:00
+
+        // Armazena os dias como texto: "1,2,3,4,5,6" (0=Domingo, 6=Sábado)
+        public string? DiasTrabalho { get; set; }
+
+        // Propriedade auxiliar apenas para a Tela (não vai para o banco direto)
+        [NotMapped]
+        public List<int> DiasSelecionados { get; set; } = new List<int>();
     }
 }

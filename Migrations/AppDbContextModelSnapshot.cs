@@ -97,23 +97,30 @@ namespace iBarber.Migrations
                     b.Property<int>("BarbeariaId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Email")
-                        .IsRequired()
+                    b.Property<string>("DiasTrabalho")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeSpan>("HorarioFim")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan>("HorarioInicio")
+                        .HasColumnType("time");
 
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Telefone")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("BarbeariaId");
 
-                    b.ToTable("Profissional");
+                    b.ToTable("Profissionais");
                 });
 
             modelBuilder.Entity("iBarber.Models.Servico", b =>

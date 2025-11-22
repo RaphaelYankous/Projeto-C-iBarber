@@ -484,7 +484,8 @@ namespace iBarber.Controllers
         {
             var servicos = _context.Servicos
                            .Where(s => s.BarbeariaId == barbeariaId)
-                           .Select(s => new {
+                           .Select(s => new
+                           {
                                id = s.Id,
                                nome = s.Nome,
                                preco = s.Preco
@@ -495,51 +496,83 @@ namespace iBarber.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetHorariosDisponiveis(int profissionalId, string data, int duracaoMinutos)
+        [HttpGet]
+        public async Task<IActionResult> GetHorariosDisponiveis(int profissionalId, string data, int duracaoMinutos)
         {
             if (!DateTime.TryParse(data, out DateTime dataSelecionada))
             {
                 return BadRequest(new { message = "Data inválida." });
             }
 
-            if (duracaoMinutos <= 0)
+            if (duracaoMinutos <= 0) return Json(new List<object>());
+
+            // 1. BUSCAR DADOS DO PROFISSIONAL (Para saber o horário dele)
+            var profissional = await _context.Profissionais.FindAsync(profissionalId);
+
+            // Se não achar o profissional, retorna vazio
+            if (profissional == null) return Json(new List<object>());
+
+            // 2. VERIFICAR SE ELE TRABALHA NESTE DIA DA SEMANA
+            // DayOfWeek do C#: 0=Domingo, 1=Segunda, ..., 6=Sábado
+            int diaDaSemanaAtual = (int)dataSelecionada.DayOfWeek;
+
+            // Verifica se a string "1,2,3" contem o dia atual
+            bool trabalhaHoje = false;
+            if (!string.IsNullOrEmpty(profissional.DiasTrabalho))
+            {
+                var diasArray = profissional.DiasTrabalho.Split(',').Select(int.Parse).ToList();
+                if (diasArray.Contains(diaDaSemanaAtual))
+                {
+                    trabalhaHoje = true;
+                }
+            }
+
+            // Se o barbeiro não trabalha nesse dia, não retorna horários
+            if (!trabalhaHoje)
             {
                 return Json(new List<object>());
             }
 
-            var horaInicio = new TimeSpan(8, 0, 0);
-            var horaFim = new TimeSpan(18, 0, 0);
+            // 3. USAR O HORÁRIO DO PROFISSIONAL
+            var horaInicio = profissional.HorarioInicio; // Ex: 09:00
+            var horaFim = profissional.HorarioFim;       // Ex: 19:00
             var duracaoIntervalo = TimeSpan.FromMinutes(30);
             var duracaoAgendamento = TimeSpan.FromMinutes(duracaoMinutos);
 
-            var agendamentosOcupados = _context.Agendamentos
+            // Busca os agendamentos já ocupados desse profissional nesse dia
+            var agendamentosOcupados = await _context.Agendamentos
                 .Where(a => a.ProfissionalId == profissionalId &&
                             a.DataHora.Date == dataSelecionada.Date)
                 .OrderBy(a => a.DataHora)
-                .Select(a => new {
+                .Select(a => new
+                {
                     Inicio = a.DataHora,
-                    Fim = a.DataHora.Add(TimeSpan.FromMinutes(30))
+                    Fim = a.DataHora.Add(TimeSpan.FromMinutes(30)) // Assumindo slot de 30min no banco
                 })
-                .ToList();
+                .ToListAsync();
 
             var listaHorarios = new List<object>();
 
+            // Gera a lista de horários baseada no início e fim do profissional
             for (var hora = horaInicio; hora.Add(duracaoAgendamento) <= horaFim; hora = hora.Add(duracaoIntervalo))
             {
                 var blocoInicio = dataSelecionada.Date.Add(hora);
                 var blocoFim = blocoInicio.Add(duracaoAgendamento);
 
+                // Não mostra horários que já passaram (se for hoje)
                 if (blocoInicio <= DateTime.Now) continue;
 
                 bool isOcupado = false;
                 foreach (var agendamento in agendamentosOcupados)
                 {
+                    // Verifica colisão de horário
                     if (blocoInicio < agendamento.Fim && blocoFim > agendamento.Inicio)
                     {
                         isOcupado = true;
                         break;
                     }
                 }
+
                 listaHorarios.Add(new
                 {
                     horario = hora.ToString(@"hh\:mm"),
@@ -551,4 +584,4 @@ namespace iBarber.Controllers
             return Json(listaHorarios);
         }
     }
-}
+    }

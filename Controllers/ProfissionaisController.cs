@@ -57,16 +57,27 @@ namespace iBarber.Controllers
         // POST: Profissionais/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Nome,Telefone,Email,BarbeariaId")] Profissional profissional)
+        // Adicionei os novos campos no Bind
+        public async Task<IActionResult> Create([Bind("Id,Nome,Telefone,Email,BarbeariaId,HorarioInicio,HorarioFim,DiasSelecionados")] Profissional profissional)
         {
             if (ModelState.IsValid)
             {
+                // Converte a lista de dias (ex: [1, 3, 5]) em string (ex: "1,3,5")
+                if (profissional.DiasSelecionados != null && profissional.DiasSelecionados.Any())
+                {
+                    profissional.DiasTrabalho = string.Join(",", profissional.DiasSelecionados);
+                }
+                else
+                {
+                    // Se não selecionar nada, assumimos segunda a sexta como padrão ou vazio
+                    profissional.DiasTrabalho = "1,2,3,4,5";
+                }
+
                 _context.Add(profissional);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
 
-            // CORRIGIDO: Trocando "Bairro" por "Nome" para a exibição no Dropdown
             ViewData["BarbeariaId"] = new SelectList(_context.Barbearias, "Id", "Nome", profissional.BarbeariaId);
             return View(profissional);
         }
