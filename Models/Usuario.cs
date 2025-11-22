@@ -11,6 +11,9 @@ namespace iBarber.Models
 
         [Required(ErrorMessage ="Obrigatorio inserir um nome")]
         public string Nome { get; set; }
+        
+        [Required(ErrorMessage = "Obrigatorio inserir um email")]
+        public string Email { get; set; }
 
         [Required(ErrorMessage = "Obrigatorio inserir uma senha")]
         [DataType(DataType.Password)]
@@ -18,6 +21,11 @@ namespace iBarber.Models
 
         [Required(ErrorMessage = "Obrigatorio inserir um perfil de usuario")]
         public Perfil Perfil { get; set; }
+
+
+        public string? ResetToken { get; set; }
+        public DateTime? ResetTokenExpiry { get; set; }
+
     }
 
     public enum Perfil

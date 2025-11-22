@@ -8,6 +8,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using iBarber.Models;
 using System.Collections.Generic;
+<<<<<<< HEAD
+=======
+// --- USINGS NECESSÁRIOS PARA EMAIL ---
+using MimeKit;
+using MailKit.Net.Smtp;
+using Microsoft.Extensions.Configuration;
+>>>>>>> andre
 
 namespace iBarber.Controllers
 {
@@ -15,12 +22,15 @@ namespace iBarber.Controllers
     public class AgendamentosController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly IConfiguration _configuration;
 
-        public AgendamentosController(AppDbContext context)
+        public AgendamentosController(AppDbContext context, IConfiguration configuration)
         {
             _context = context;
+            _configuration = configuration;
         }
 
+<<<<<<< HEAD
         // --- MÉTODO HELPER ---
         // Adicionei este método para facilitar a obtenção do ID do usuário
         private int? GetCurrentUserId()
@@ -50,14 +60,21 @@ namespace iBarber.Controllers
         // Apenas quem tem a "Role" (perfil) de "Admin" pode acessar aqui.
         // -----------------------------------------------------------------
         [Authorize(Roles = "Admin")]
+=======
+        // GET: Agendamentos
+>>>>>>> andre
         public async Task<IActionResult> Index()
         {
             var appDbContext = _context.Agendamentos
                 .Include(a => a.Profissional)
                     .ThenInclude(p => p.Barbearia)
                 .Include(a => a.Servico)
+<<<<<<< HEAD
                 .Include(a => a.Usuario)
                 .OrderByDescending(a => a.DataHora); // Ordena pelos mais recentes
+=======
+                .Include(a => a.Usuario);
+>>>>>>> andre
 
             return View(await appDbContext.ToListAsync());
         }
@@ -135,9 +152,13 @@ namespace iBarber.Controllers
             return View();
         }
 
+<<<<<<< HEAD
         // -----------------------------------------------------------------
         // POST: Agendamentos/Create
         // -----------------------------------------------------------------
+=======
+        // POST: Agendamentos/Create
+>>>>>>> andre
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -154,10 +175,18 @@ namespace iBarber.Controllers
                 agendamento.UsuarioId = usuarioId.Value;
             }
 
+<<<<<<< HEAD
             var servicoIds = ServicosSelecionados?.Split(',')
                                 .Where(s => int.TryParse(s.Trim(), out _))
                                 .Select(int.Parse)
                                 .ToList() ?? new List<int>();
+=======
+            // Processa os IDs de serviços
+            var servicoIds = ServicosSelecionados?.Split(',')
+                                                 .Where(s => int.TryParse(s.Trim(), out _))
+                                                 .Select(int.Parse)
+                                                 .ToList() ?? new List<int>();
+>>>>>>> andre
 
             if (!servicoIds.Any())
             {
@@ -166,6 +195,12 @@ namespace iBarber.Controllers
 
             if (ModelState.IsValid)
             {
+<<<<<<< HEAD
+=======
+                // -------------------------------------------------------
+                // 1. SALVAR NO BANCO
+                // -------------------------------------------------------
+>>>>>>> andre
                 var dataHoraInicio = agendamento.DataHora;
                 var duracaoServico = TimeSpan.FromMinutes(30);
 
@@ -184,21 +219,97 @@ namespace iBarber.Controllers
 
                 await _context.SaveChangesAsync();
 
+<<<<<<< HEAD
                 // Redireciona para a lista certa (Admin ou Cliente)
                 return RedirectAposSalvar();
+=======
+                // -------------------------------------------------------
+                // 2. ENVIAR EMAIL DE CONFIRMAÇÃO
+                // -------------------------------------------------------
+                try
+                {
+                    // A. Buscar informações detalhadas para o email
+                    var usuario = await _context.Usuarios.FindAsync(agendamento.UsuarioId);
+                    var profissional = await _context.Profissionais.FindAsync(agendamento.ProfissionalId);
+
+                    // Pega os nomes dos serviços baseados nos IDs selecionados
+                    var nomesServicos = await _context.Servicos
+                                              .Where(s => servicoIds.Contains(s.Id))
+                                              .Select(s => s.Nome)
+                                              .ToListAsync();
+
+                    string listaServicos = string.Join(", ", nomesServicos);
+                    string dataFormatada = agendamento.DataHora.ToString("dd/MM/yyyy");
+                    string horaFormatada = agendamento.DataHora.ToString("HH:mm");
+
+                    // B. Montar o Email
+                    var emailMessage = new MimeMessage();
+                    var remetenteNome = _configuration["EmailSettings:SenderName"];
+                    var remetenteEmail = _configuration["EmailSettings:SenderEmail"];
+
+                    emailMessage.From.Add(new MailboxAddress(remetenteNome, remetenteEmail));
+                    emailMessage.To.Add(new MailboxAddress(usuario.Nome, usuario.Email));
+                    emailMessage.Subject = "Confirmação de Agendamento - iBarber";
+
+                    emailMessage.Body = new TextPart("html")
+                    {
+                        Text = $@"
+                        <div style='font-family: Arial, sans-serif; color: #333; padding: 20px; border: 1px solid #ddd;'>
+                            <h2 style='color: #2c3e50;'>Olá, {usuario.Nome}!</h2>
+                            <p>Seu agendamento foi realizado com sucesso.</p>
+                            <hr style='border: 0; border-top: 1px solid #eee;'/>
+                            <h3>Detalhes do Agendamento:</h3>
+                            <p><strong>📅 Data:</strong> {dataFormatada}</p>
+                            <p><strong>⏰ Horário:</strong> {horaFormatada}</p>
+                            <p><strong>💈 Profissional:</strong> {profissional.Nome}</p>
+                            <p><strong>✂️ Serviços:</strong> {listaServicos}</p>
+                            <hr style='border: 0; border-top: 1px solid #eee;'/>
+                            <p style='font-size: 12px; color: #777;'>Caso precise cancelar, entre em contato com a barbearia.</p>
+                        </div>"
+                    };
+
+                    // C. Enviar
+                    using (var client = new SmtpClient())
+                    {
+                        // Ignora erro de certificado (SSL) em ambiente de desenvolvimento
+                        client.CheckCertificateRevocation = false;
+
+                        var servidor = _configuration["EmailSettings:MailServer"];
+                        var porta = int.Parse(_configuration["EmailSettings:MailPort"]);
+
+                        await client.ConnectAsync(servidor, porta, MailKit.Security.SecureSocketOptions.StartTls);
+
+                        var senha = _configuration["EmailSettings:Password"];
+                        await client.AuthenticateAsync(remetenteEmail, senha);
+
+                        await client.SendAsync(emailMessage);
+                        await client.DisconnectAsync(true);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Se der erro no email, apenas logamos no Output do Visual Studio.
+                    // O agendamento NÃO é cancelado, pois já foi salvo no banco acima.
+                    System.Diagnostics.Debug.WriteLine("ERRO AO ENVIAR EMAIL: " + ex.Message);
+                }
+                // -------------------------------------------------------
+
+                return RedirectToAction(nameof(Index));
+>>>>>>> andre
             }
 
-            // Se houver erro, recarrega o ViewData
-            var usuarioLogado = _context.Usuarios.FirstOrDefault(u => u.Id == agendamento.UsuarioId);
-            if (usuarioLogado != null)
+            // Se der erro no Model, recarrega a tela
+            var usuarioLogadoRecarregar = _context.Usuarios.FirstOrDefault(u => u.Id == agendamento.UsuarioId);
+            if (usuarioLogadoRecarregar != null)
             {
-                ViewData["NomeClienteLogado"] = usuarioLogado.Nome;
+                ViewData["NomeClienteLogado"] = usuarioLogadoRecarregar.Nome;
             }
             ViewData["BarbeariaId"] = new SelectList(_context.Barbearias, "Id", "Nome");
 
             return View(agendamento);
         }
 
+<<<<<<< HEAD
         // -----------------------------------------------------------------
         // GET: Agendamentos/Edit/5
         // -----------------------------------------------------------------
@@ -340,14 +451,23 @@ namespace iBarber.Controllers
 
         // --- ENDPOINTS JSON (Mantidos como estavam) ---
         // (Não precisam de checagem de "dono", pois apenas listam opções)
+=======
+        // ... (Edit, Delete e JSONs mantidos abaixo) ...
+
+        public async Task<IActionResult> Edit(int? id) { return View(); }
+        [HttpPost] public async Task<IActionResult> Edit(int id, [Bind("Id,DataHora,UsuarioId,ProfissionalId,ServicoId")] Agendamento agendamento) { return View(); }
+        public async Task<IActionResult> Delete(int? id) { return View(); }
+        [HttpPost, ActionName("Delete")] public async Task<IActionResult> DeleteConfirmed(int id) { return RedirectToAction(nameof(Index)); }
+        private bool AgendamentoExists(int id) { return _context.Agendamentos.Any(e => e.Id == id); }
+>>>>>>> andre
 
         [HttpGet]
         public IActionResult GetProfissionaisPorBarbearia(int barbeariaId)
         {
             var profissionais = _context.Profissionais
-                                        .Where(p => p.BarbeariaId == barbeariaId)
-                                        .Select(p => new { id = p.Id, nome = p.Nome })
-                                        .ToList();
+                                    .Where(p => p.BarbeariaId == barbeariaId)
+                                    .Select(p => new { id = p.Id, nome = p.Nome })
+                                    .ToList();
             return Json(profissionais);
         }
 
@@ -355,6 +475,7 @@ namespace iBarber.Controllers
         public IActionResult GetServicosDetalhesPorBarbearia(int barbeariaId)
         {
             var servicos = _context.Servicos
+<<<<<<< HEAD
                                 .Where(s => s.BarbeariaId == barbeariaId)
                                 .Select(s => new {
                                     id = s.Id,
@@ -363,6 +484,16 @@ namespace iBarber.Controllers
                                 })
                                 .Distinct()
                                 .ToList();
+=======
+                           .Where(s => s.BarbeariaId == barbeariaId)
+                           .Select(s => new {
+                               id = s.Id,
+                               nome = s.Nome,
+                               preco = s.Preco
+                           })
+                           .Distinct()
+                           .ToList();
+>>>>>>> andre
             return Json(servicos);
         }
 
@@ -402,10 +533,14 @@ namespace iBarber.Controllers
                 var blocoInicio = dataSelecionada.Date.Add(hora);
                 var blocoFim = blocoInicio.Add(duracaoAgendamento);
 
+<<<<<<< HEAD
                 if (blocoInicio <= DateTime.Now)
                 {
                     continue;
                 }
+=======
+                if (blocoInicio <= DateTime.Now) continue;
+>>>>>>> andre
 
                 bool isOcupado = false;
                 foreach (var agendamento in agendamentosOcupados)
@@ -416,7 +551,10 @@ namespace iBarber.Controllers
                         break;
                     }
                 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> andre
                 listaHorarios.Add(new
                 {
                     horario = hora.ToString(@"hh\:mm"),

@@ -1,6 +1,6 @@
-﻿using FluentAssertions.Common;
-using iBarber.Models;
+﻿using iBarber.Models;
 using Microsoft.EntityFrameworkCore;
+// using FluentAssertions.Common; // Removi esta linha pois geralmente é usada apenas em testes, mas se der erro pode descomentar.
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +20,17 @@ builder.Services.AddAuthentication("Cookies")
         options.AccessDeniedPath = "/Usuarios/AccessDenied/";
         options.LoginPath = "/Usuarios/Login/";
     });
+/* BLOQUEEI O GOOGLE TEMPORARIAMENTE PARA O PROJETO ABRIR.
+
+   Se quiser usar o Google depois, configure o ClientId e ClientSecret 
+   no appsettings.json e remova este comentário de bloco.
+
+.AddGoogle(googleOptions =>
+{
+    googleOptions.ClientId = builder.Configuration["Authentication:Google:ClientId"];
+    googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+});
+*/
 
 // Configuração do banco de dados
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -39,7 +50,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseAuthentication(); // ✅ Adicionado
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

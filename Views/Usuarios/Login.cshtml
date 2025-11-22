@@ -29,13 +29,13 @@
 
                     <div class="d-grid gap-2 mb-3">
                         <input type="submit" value="Acessar" class="btn btn-success" />
-                        <button type="button" class="btn btn-outline-primary">
+                        <a href="@Url.Action("LoginComGoogle", "Usuarios")" class="btn btn-outline-primary">
                             <i class="bi bi-google"></i> Entrar com Google
-                        </button>
+                        </a>
                     </div>
 
                     <div class="text-center">
-                        <a href="#" class="text-decoration-none">Esqueceu a senha?</a>
+                        <a asp-action="ForgotPassword" asp-controller="Usuarios" class="text-decoration-none">Esqueceu a senha?</a>
                         <a asp-area="" asp-controller="Usuarios" asp-action="Create">Criar Conta</a>
                     </div>
                 </form>
