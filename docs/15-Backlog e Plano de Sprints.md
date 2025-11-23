@@ -28,7 +28,7 @@ Status: ✅ Concluído | 🚧 Em Andamento | 📅 A Fazer
 | **2.1** | Como **cliente**, quero visualizar a lista de serviços, para escolher o que desejo. | 🔴 | ✅ |
 | **2.2** | Como **cliente**, quero selecionar um barbeiro disponível, para ser atendido no horário escolhido. | 🔴 | ✅ |
 | **2.3** | Como **cliente**, quero agendar um serviço em um dia e horário disponíveis. | 🔴 | ✅ |
-| **2.4** | Como **cliente**, quero cancelar ou reagendar meu horário, caso seja necessário. | 🟡 | 🚧 |
+| **2.4** | Como **cliente**, quero cancelar ou reagendar meu horário, caso seja necessário. | 🟡 | ✅ |
 | **2.5** | Como **profissional**, quero visualizar meus agendamentos do dia, para organizar meu trabalho. | 🔴 | ✅ |
 
 ### 🛠️ Épico 3: Gestão Administrativa
