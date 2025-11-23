@@ -26,13 +26,13 @@ Além disso, a solução oferecerá painéis específicos para clientes, barbeir
 ## Instruções de Instalação, Execução e Acesso
 
 **Acesso rápido (produção)**
-* URL da aplicação: [https://seu-dominio.com/caminho](https://ibarberpuc.eastus2.cloudapp.azure.com/)
+* URL da aplicação: [Clique aqui para acessar o site](https://ibarberpuc.eastus2.cloudapp.azure.com/)
 * Status: online / instável / em manutenção (atualize conforme o caso)
 * Ambiente: produção / homologação
 
 **Usuário(s) de teste (se houver):**
-* Login: usuario_teste
-* Senha: senha_teste
+* Login: admin
+* Senha: puc@2025
 
 # Documentação
 
