@@ -1,49 +1,61 @@
-# Programação de Funcionalidades (INCLUIR A PROGRAMAÇAÕ DE FUNCIONALIDADE EM PROFUNDIDADE)
+# 9 – Programação de Funcionalidades
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="4-Metodologia.md"> Metodologia</a>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="5-Arquitetura da Solução.md"> Arquitetura da Solução</a>
+> <span style="color:red">Pré-requisitos: [Especificação do Projeto](2-Especificação%20do%20Projeto.md), [Projeto de Interface](3-Projeto%20de%20Interface.md), [Arquitetura da Solução](5-Arquitetura%20da%20Solução.md)</span>
 
-Nesta seção, a implementação do sistema descrita por meio dos requisitos funcionais e/ou não funcionais. Nesta seção, é essencial relacionar os requisitos atendidos com os artefatos criados (código fonte) e com o(s) responsável(is) pelo desenvolvimento de cada artefato a cada etapa. Nesta seção também deverão ser apresentadas, se necessário, as instruções para acesso e verificação da **implementação que deve estar funcional no ambiente de hospedagem, OBRIGATORIAMENTE, a partir da Etapa 03**.
+Nesta seção, é apresentada a implementação do sistema **iBarber**, relacionando os requisitos funcionais com os artefatos de código desenvolvidos (Controllers, Models, Views e Scripts). A aplicação foi desenvolvida utilizando a arquitetura **MVC (Model-View-Controller)** com **ASP.NET Core 8**, **Entity Framework** e **SQL Server**, hospedada em ambiente Linux (Ubuntu) no Microsoft Azure.
 
-**O que DEVE ser utilizado para o desenvolvimento da aplicação:**
-- Microsoft Visual Studio (IDE de Codificação)
-- HTML e CSS (frontend)
-- Javascript (frontend)
-- C# (backend)
-- MySQL ou SQLServer(Base de Dados)
-- Bootstrap (template responsivo para frontend)
-- Github (documentação e controle de versão)
+---
 
-**O que NÃO PODE ser utilizado:**
-- Template React (e qualquer outro template - exceto o Bootstrap)
-- Qualquer outra liguagem de programação diferente de C#
+## 9.1. Tabela de Rastreabilidade (Requisitos x Artefatos)
 
-A tabela a seguir é um exemplo de como ela deverá ser preenchida considerando os artefatos desenvolvidos.
+A tabela abaixo relaciona os requisitos funcionais com as classes, métodos e arquivos específicos desenvolvidos.
 
-|ID    | Descrição do Requisito  | Artefatos produzidos | Aluno(a) responsável |
-|------|-----------------------------------------|----|----|
-|RF-001| O sistema deve permitir cadastro de barbearias, barbeiros e clientes. | Páginas HTML/CSS/JS de cadastro; Script de validação de formulário; Funções JavaScript para CRUD; Classes de modelo (Barbearia, Profissional, Cliente); Controladores de cadastro (); Scripts SQL de criação de tabelas.  | Kelven
-|RF-002| O sistema deve permitir realizar o login |Página de login (); Script de autenticação (verificação de credenciais); Controlador de login (); Script de verificação de sessão; Função de redirecionamento por tipo de usuário. | Julio
-|RF-003| O sistema deve permitir a recuperação de senha |Página de recuperação de senha (); Função de envio de código ou link de redefinição; Controlador de redefinição de senha ( ); Script de atualização da senha no banco de dados.  |Raphael
-|RF-004| O sistema deve permitir o gerenciamento de cada  perfil. | Páginas de perfil (); Funções de edição e exclusão de conta; Controlador de perfil (); Funções para carregar dados do usuário autenticado.| Leticia
-|RF-005| O sistema deve permitir o gerenciamento da agenda por parte do cliente |Página de agendamento (); Funções JavaScript de seleção de horário e serviço; Controlador de agenda ( ); Script SQL de armazenamento dos agendamentos.  |Andre
-|RF-006| O sistema deve permitir a barbearia incluir serviços e preços, junto a um quadro de horários | Página de gerenciamento de serviços (); Controlador de serviços (); Script SQL de inserção/atualização de serviços e horários; Funções de validação de preços. |Mariana
-|RF-007| O sistema deve preencher de forma automatizada o quadro de horários da barbearia de acordo com o agendamento dos clientes. | Script JavaScript ou função backend para atualização automática da agenda; Controlador de atualização de horários (); Código SQL para sincronização de agendamentos; Função de atualização em tempo real.|Kelven
-|RF-008| O sistema deve enviar notificações automáticas (E-mail) |Função backend para envio de e-mails (); Template HTML de e-mail; Configuração de SMTP; Script de agendamento de envio automático. |Julio
-|RF-009| O sistema deve enviar notificações automáticas (WhatsApp e SMS) | Funções backend para envio de mensagens (); Tabela SQL Notificacao para registro de mensagens; Script de agendamento de envio automático; Funções de controle de status de envio e logs de erro. |Raphael
-|RF-010| O administrador (Barbearia) deve poder gerar relatórios ( Serviços mais utilizados, horários com mais agendamentos, pesquisas de satisfação)   |Controlador de relatórios ( ); Scripts SQL de consultas para serviços, horários e pesquisas de satisfação; Funções de geração de gráficos e tabelas; Rotas para exportação de relatórios; Funções de validação de filtros e período do relatório |Leticia
+| ID | Descrição do Requisito | Artefatos Produzidos (Código Fonte) | Aluno(a) Responsável |
+|---|---|---|---|
+| **RF-001** | O sistema deve permitir cadastro de barbearias, barbeiros e clientes. | **Controllers:** `UsuariosController.cs` (Action: Create), `ProfissionaisController.cs`, `BarbeariasController.cs`. <br> **Models:** `Usuario.cs`, `Profissional.cs`, `Barbearia.cs`. <br> **Views:** `Usuarios/Create.cshtml`, `Profissionais/Create.cshtml`. <br> **Banco:** Migrations (`InitialCreate`, `HorarioProfissional`). | Kelven |
+| **RF-002** | O sistema deve permitir realizar o login. | **Controller:** `UsuariosController.cs` (Action: Login). <br> **Segurança:** `Program.cs` (Configuração de CookieAuthentication), `BCrypt.Net` (Hash de senha). <br> **View:** `Usuarios/Login.cshtml`. | Julio |
+| **RF-003** | O sistema deve permitir a recuperação de senha. | **Controller:** `UsuariosController.cs` (Actions: ForgotPassword, ResetPassword). <br> **Lógica:** Geração de Token GUID e envio via SMTP. <br> **Views:** `ForgotPassword.cshtml`, `ResetPassword.cshtml`. | Raphael |
+| **RF-004** | O sistema deve permitir o gerenciamento de cada perfil. | **Controller:** `UsuariosController.cs` (Actions: Edit, Details). <br> **Logica:** Validação `User.Identity.Name` para restrição de acesso. <br> **View:** `Usuarios/Edit.cshtml` (com bloqueio de campos sensíveis). | Leticia |
+| **RF-005** | O sistema deve permitir o gerenciamento da agenda por parte do cliente. | **Controller:** `AgendamentosController.cs` (Actions: Create, MeusAgendamentos, Edit). <br> **Model:** `Agendamento.cs`. <br> **View:** `Agendamentos/Create.cshtml`, `MeusAgendamentos.cshtml`. | Andre |
+| **RF-006** | O sistema deve permitir a barbearia incluir serviços e preços, junto a um quadro de horários. | **Controller:** `ServicosController.cs`, `ProfissionaisController.cs` (Campos: `HorarioInicio`, `HorarioFim`, `DiasTrabalho`). <br> **View:** `Servicos/Create.cshtml`. | Mariana |
+| **RF-007** | O sistema deve preencher de forma automatizada o quadro de horários de acordo com o agendamento. | **Lógica Backend:** Método `GetHorariosDisponiveis` em `AgendamentosController.cs`. <br> **Algoritmo:** Verifica colisão de horários no SQL e dias de trabalho do profissional. <br> **Frontend:** AJAX/JSON para atualizar dropdown de horas. | Kelven |
+| **RF-008** | O sistema deve enviar notificações automáticas (E-mail). | **Biblioteca:** `MailKit` e `MimeKit`. <br> **Config:** `appsettings.json` (EmailSettings). <br> **Implementação:** Disparo no `Post: Create` e `Post: Edit` de `AgendamentosController`. | Julio |
+| **RF-009** | O sistema deve enviar notificações automáticas (WhatsApp e SMS). | *Previsto para próxima etapa.* <br> **Estrutura:** Integração via API (Twilio ou similar) a ser adicionada nos Controllers de Agendamento. | Raphael |
+| **RF-010** | O administrador deve poder gerar relatórios. | *Previsto para próxima etapa.* <br> **Controller:** `RelatoriosController.cs`. <br> **Queries:** LINQ (`GroupBy`, `Count`) para estatísticas de agendamentos. | Leticia |
 
+---
 
+## 9.2. Detalhamento da Implementação (Em Profundidade)
 
-# Instruções de acesso
+Abaixo são destacados os algoritmos e lógicas mais complexas desenvolvidas para atender aos requisitos críticos do sistema.
 
-Link onde a aplicação está disponível para acesso: https://ibarber.eastus2.cloudapp.azure.com/
+### A. Lógica de Disponibilidade de Horários (RF-007)
+Para impedir que dois clientes marquem o mesmo horário e respeitar a jornada de trabalho do barbeiro, foi implementado um algoritmo no backend que retorna apenas os "slots" livres.
 
-Usuário de teste, o login e a senha também deverão ser informados aqui: ( usuário - Alice  / senha - alice123 ).
+* **Arquivo:** `Controllers/AgendamentosController.cs`
+* **Método:** `GetHorariosDisponiveis(int profissionalId, string data, int duracaoMinutos)`
 
-> **Links Úteis**:
->
-> - [Trabalhando com HTML5 Local Storage e JSON](https://www.devmedia.com.br/trabalhando-com-html5-local-storage-e-json/29045)
-> - [JSON Tutorial](https://www.w3resource.com/JSON)
-> - [JSON Data Set Sample](https://opensource.adobe.com/Spry/samples/data_region/JSONDataSetSample.html)
-> - [JSON - Introduction (W3Schools)](https://www.w3schools.com/js/js_json_intro.asp)
-> - [JSON Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/json/index.htm)
+**Funcionamento:**
+1.  Recebe a data e o profissional selecionado.
+2.  Verifica no banco se o profissional trabalha naquele dia da semana (Campo `DiasTrabalho`).
+3.  Busca todos os agendamentos já existentes no banco para aquele dia.
+4.  Gera uma lista de horários (de 30 em 30 min) baseado no `HorarioInicio` e `HorarioFim` do profissional.
+5.  Remove da lista os horários que colidem com agendamentos existentes.
+6.  Retorna um JSON para o Frontend renderizar o campo de seleção.
+
+### B. Envio de E-mail Transacional (RF-008)
+Utilizamos a biblioteca **MailKit** para envio via SMTP autenticado, garantindo que o cliente receba confirmações.
+
+* **Arquivo:** `Controllers/AgendamentosController.cs` e `UsuariosController.cs`
+* **Configuração:** `appsettings.json`
+
+**Trecho de Código (Configuração SMTP):**
+```csharp
+using (var client = new SmtpClient())
+{
+    client.CheckCertificateRevocation = false; // Ajuste para ambiente de dev/local
+    await client.ConnectAsync(_configuration["EmailSettings:MailServer"], int.Parse(_configuration["EmailSettings:MailPort"]), SecureSocketOptions.StartTls);
+    await client.AuthenticateAsync(_configuration["EmailSettings:SenderEmail"], _configuration["EmailSettings:Password"]);
+    await client.SendAsync(emailMessage);
+    await client.DisconnectAsync(true);
+}
