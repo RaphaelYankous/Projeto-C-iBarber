@@ -10,8 +10,11 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 |Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Create
 
 https://github.com/user-attachments/assets/d28cad72-6f1e-40a0-90e4-2aab2e84dd25
+
 https://github.com/user-attachments/assets/7cd46f51-14fb-4164-9d50-731c59531d03
+
 https://github.com/user-attachments/assets/2a6e9770-ef9d-4052-937a-c68d630fc4b5
+
 https://github.com/user-attachments/assets/d050080e-b423-47d6-af5d-1efb7ed68cfa
 
  |
@@ -22,6 +25,7 @@ https://github.com/user-attachments/assets/d050080e-b423-47d6-af5d-1efb7ed68cfa
 |Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Login
 
 https://github.com/user-attachments/assets/5bde7b45-50fa-42c3-83d6-e3405cda03cc
+
 https://github.com/user-attachments/assets/faf3483b-8b95-4421-a913-a5b34b62220a
 
  |
