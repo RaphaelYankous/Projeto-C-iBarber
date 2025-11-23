@@ -1,122 +1,113 @@
-# Registro de Testes de Usabilidade
+# 11 – Registro de Testes de Usabilidade
 
-O registro de testes de usabilidade é um documento ou planilha onde são coletadas e organizadas as informações sobre a experiência dos usuários ao interagir com um sistema. Ele inclui dados como tempo de execução de tarefas, taxa de sucesso, dificuldades encontradas, erros cometidos e _feedback_ dos usuários. Esse registro permite identificar padrões de uso, obstáculos/dificuldades encontrados na interface e oportunidades de melhoria, fornecendo _insights_ quantitativos e qualitativos para otimizar a experiência do usuário. Além disso, serve como base para análises, correções e futuras iterações do sistema, garantindo que ele atenda às necessidades do público-alvo de forma eficiente.
+> <span style="color:red">Pré-requisitos: [10 – Plano de Testes de Usabilidade](10-Plano%20de%20Testes%20de%20Usabilidade.md)</span>
 
-## Perfil dos usuários que participaram do teste
-- Carlos: 45 anos, barbeiro, nível básico incompleto, conhecimento básico tecnologia
-- Pedro: 18 anos, profissional, nível superior incompleto, conhecimento avançado tecnologia
-- Jose: 70 anos, barbeiro, nível básico incompleto, conhecimento básico tecnologia
-- Fernando: 25 anos, barbeiro, nível superior completo, conhecimento avançado tecnologia
-- Hugo: 28 anos, barbeiro, nível superior completo, conhecimento avançado tecnologia
+## Introdução
 
-## Tabela de registro dos testes de usabilidade  
+O registro de testes de usabilidade é o artefato onde são documentadas as evidências da avaliação prática do sistema **iBarber**. Este documento consolida os dados coletados durante a observação dos usuários (perfis de Cliente, Profissional e Administrador) ao executarem tarefas críticas na aplicação.
 
-Para registrar os indicadores de cada cenário, é preciso manter a coerência com os critérios quantitativos e qualitativos que foram definidos no plano de testes de usabilidade.
+O objetivo é validar se as funcionalidades implementadas atendem aos critérios de eficácia, eficiência e satisfação definidos no planejamento, além de gerar um plano de ação para correções.
 
-**Cenário 1**: O Barbeiro(Profissional), deseja encontrar um aplicatido que permita uma melhor gestao de horarios e organizacao de agenda. Para isso, ele deverá entrar no site https://github.com/kelvenrdev/iBarber  fazer um cadastro e logar para buscar opções disponíveis, cadastrar serviços e horarios para gerenciar sua agenda.         
-| **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Carlos      |      300           |            20                   |       Sim       |    Erro ao logar digitando senha incorreta |   Um lembrete de senha seria bom                           |                     |      
-| Pedro       |      180           |            12                   |       Sim       |    Nenhum                    |    Sistema ok                          |                     |      
-| Jose        |      240           |            18                   |       Sim       |    Nenhum                    |    Bom                          |                     |  
-| Fernando    |      150           |            12                   |       Sim       |    Nenhum                    |    Sistema fácil de manipular                          |                     | 
-| Hugo        |      180           |            10                   |       Sim       |    Nenhum                    |    Bom                          |                     | 
+---
 
+## 1. Perfil dos Participantes
 
+Os testes foram realizados com 15 participantes, divididos igualmente entre os três perfis de usuário do sistema.
 
+**Grupo A: Profissionais (Barbeiros)**
+* **Carlos (45 anos):** Nível básico incompleto, conhecimento tecnológico básico.
+* **Pedro (18 anos):** Nível superior incompleto, conhecimento tecnológico avançado.
+* **José (70 anos):** Nível básico incompleto, conhecimento tecnológico básico.
+* **Fernando (25 anos):** Nível superior completo, conhecimento tecnológico avançado.
+* **Hugo (28 anos):** Nível superior completo, conhecimento tecnológico avançado.
 
-**Cenário 2**: O cliente necessita cortar o cabelo nessa semana. Ele usa o sistema atraves do site https://github.com/kelvenrdev/iBarberpara faz seu cadastro e login para encontrar um horário com seu barbeiro preferido, agendar o serviço de 'Corte Masculino'. Porem, ele acabou tendo um imprevisto e precisou cancelar este agendamento.
+**Grupo B: Clientes**
+* **João (25 anos):** Estudante universitário, conhecimento tecnológico avançado.
+* **Maria (35 anos):** Advogada, conhecimento tecnológico avançado.
+* **Sérgio (70 anos):** Aposentado, conhecimento tecnológico básico.
+* **Luan (40 anos):** Comerciante, conhecimento tecnológico básico.
+* **Cláudia (30 anos):** Enfermeira, conhecimento tecnológico avançado.
 
-## Perfil dos usuários que participaram do teste
-- João: 25 anos, estudante universitário, conhecimento avançado tecnologia
-- Maria: 35 anos, advogada, nível superior completo, conhecimento avançado tecnologia
-- Sérgio: 70 anos, aposentado, nível básico incompleto, conhecimento básico tecnologia
-- Luan: 40 anos, comerciante, nível superior incompleto, conhecimento básico tecnologia
-- Cláudia: 30 anos, enfermeira, nível superior completo, conhecimento avançado tecnologia
-  
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| João        |       120          |               8                 |    Sim          |    Nenhum              |       Eficiente                       |                     |      
-| Maria       |       125          |               9                 |     Sim         |      Nenhum            |       Muito útil                       |                     |      
-| Sérgio      |       240          |               15                |      Sim        |      Usuario incorreto |       Interessante                       |                     |  
-| Luan        |       180          |               13                |     Sim         |      Nenhum            |        Rápido                      |                     | 
-| Claudia     |       115          |               8                 |     Sim         |        Nenhum          |        Bom                      |                     | 
+**Grupo C: Administradores**
+* **Ana (40 anos):** Administradora, conhecimento tecnológico avançado.
+* **Patrícia (38 anos):** Administradora, conhecimento tecnológico avançado.
+* **Luciana (47 anos):** Administradora, conhecimento tecnológico básico.
+* **Rafael (40 anos):** Administrador, conhecimento tecnológico básico.
+* **Leonardo (30 anos):** Administrador, conhecimento tecnológico avançado.
 
+---
 
+## 2. Registro das Sessões (Resultados Detalhados)
 
+### Cenário 1: Gestão de Agenda (Perfil Profissional)
+**Objetivo:** Realizar cadastro, login e gerenciar horários/serviços.
 
+| Usuário | Tempo (s) | Cliques | Conclusão | Erros | Feedback |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **Carlos** | 300s | 20 | Sim | Erro de senha no login | Sugeriu lembrete de senha. |
+| **Pedro** | 180s | 12 | Sim | Nenhum | Considerou o sistema "ok". |
+| **José** | 240s | 18 | Sim | Nenhum | Avaliou como "Bom". |
+| **Fernando**| 150s | 12 | Sim | Nenhum | Achou fácil de manipular. |
+| **Hugo** | 180s | 10 | Sim | Nenhum | Avaliou como "Bom". |
 
+<br>
 
-**Cenário 3**: O administrador busca uma aplicação eficiente para geração de relatórios organizados e controle total dos serviços. 
+### Cenário 2: Agendamento e Cancelamento (Perfil Cliente)
+**Objetivo:** Realizar cadastro/login, agendar um corte e realizar o cancelamento posterior.
 
+| Usuário | Tempo (s) | Cliques | Conclusão | Erros | Feedback |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **João** | 120s | 8 | Sim | Nenhum | Eficiente. |
+| **Maria** | 125s | 9 | Sim | Nenhum | Muito útil. |
+| **Sérgio** | 240s | 15 | Sim | Erro de digitação (usuário) | Interessante. |
+| **Luan** | 180s | 13 | Sim | Nenhum | Rápido. |
+| **Cláudia** | 115s | 8 | Sim | Nenhum | Bom. |
 
-## Perfil dos usuários que participaram do teste
-- Ana: 40 anos, administradora, conhecimento avançado tecnologia
-- Patrícia: 38 anos, administradora, nível superior completo, conhecimento avançado tecnologia
-- Luciana: 47 anos, administradora, nível superior completo, conhecimento básico tecnologia
-- Rafael: 40 anos, administrador, nível superior completo, conhecimento básico tecnologia
-- Leonardo: 30 anos, administrador, nível superior completo, conhecimento avançado tecnologia
+<br>
 
+### Cenário 3: Gestão e Relatórios (Perfil Administrador)
+**Objetivo:** Acessar o painel administrativo e gerar relatórios de serviços.
 
-| **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
-|-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-|Ana          |       80           |             6                    |     Sim           |         Nenhum               |         Eficiente                     |                     |      
-| Patrícia    |       70           |             5                    |        Sim            |      Nenhum                   |    Completo                          |                     |      
-| Luciana     |       100          |             7                    |         Sim           |      Nenhum                   |    Facil uso                          |                     |  
-| Rafael      |       120          |             8                    |         Sim           |       Nenhum                  |    Bom                          |                     | 
-| Leonardo    |       90           |              7                   |          Sim          |      Nenhum                   |     Eficiente                         |                     |
+| Usuário | Tempo (s) | Cliques | Conclusão | Erros | Feedback |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **Ana** | 80s | 6 | Sim | Nenhum | Eficiente. |
+| **Patrícia**| 70s | 5 | Sim | Nenhum | Completo. |
+| **Luciana** | 100s | 7 | Sim | Nenhum | Fácil uso. |
+| **Rafael** | 120s | 8 | Sim | Nenhum | Bom. |
+| **Leonardo**| 90s | 7 | Sim | Nenhum | Eficiente. |
 
+---
 
+## 3. Relatório Consolidado
 
+### 3.1. Indicadores de Desempenho
+* **Taxa de Sucesso Global:** 100% (Todos os usuários completaram as tarefas, mesmo com dificuldades pontuais).
+* **Taxa de Abandono:** 0%.
 
-## Relatório dos testes de usabilidade 
+**Médias por Cenário:**
+* **Cenário 1 (Profissional):** 210 segundos | ~14 cliques.
+* **Cenário 2 (Cliente):** 156 segundos | ~10 cliques.
+* **Cenário 3 (Admin):** 92 segundos | ~6 cliques.
 
-Deve incluir: 
-- Taxa de sucesso por cenário: 100%
-- Tempo médio para completar cada cenário: Cenario 1: 210s. / Cenario 2: 156s. / Cenario 3: 92s.
-- Número médio de erros cometidos por tarefa: 1
-- Taxa de abandono (usuários que não conseguiram concluir a tarefa do cenário): 0
-- Feedback qualitativo: Bom
-  
+### 3.2. Análise Qualitativa
+* **Pontos Fortes:** O sistema foi unanimemente elogiado pela eficiência e facilidade de uso, especialmente no módulo administrativo, que obteve os tempos mais baixos de execução.
+* **Dificuldades:** As únicas dificuldades encontradas concentraram-se na etapa de **Login/Autenticação** (Cenários 1 e 2), onde usuários com menor familiaridade tecnológica (Carlos e Sérgio) cometeram erros de digitação de senha ou usuário e sentiram falta de recursos de auxílio visual.
 
-- Principais dificuldades enfrentadas pelos usuários: Erros do usuario.
-- Quais tarefas foram concluídas sem problemas e quais apresentaram falhas: Todas foram bem executadas.
-- Sugestões de melhorias para interface, navegação e acessibilidade: Lembrete de senha.
+---
 
- Agrupe problemas em níveis de prioridade:
-- Crítico: Impede o uso do sistema: Nenhum
-- Moderado: Dificulta a experiência, mas não impede o uso: Nennhum
-- Leve: Pode ser melhorado, mas não compromete a usabilidade: Lembrete de senha.
+## 4. Plano de Ação e Melhorias
 
-  
+Com base nos resultados, foram definidas as seguintes ações para o próximo ciclo de desenvolvimento:
 
-## Propostas de ações para corrigir os problemas críticos e recorrentes identificados e melhorias incrementais para otimizar a experiência do usuário:
+### 🔴 Problemas Críticos
+*Situação:* Nenhum problema impeditivo foi identificado.
+* **Ação Preventiva:** Manter rotina de testes automatizados no fluxo de Login e Cadastro para garantir estabilidade.
 
-**Críticos** (Impedem o uso do sistema)
+### 🟡 Problemas Moderados
+*Situação:* Nenhum problema moderado recorrente.
+* **Ação:** Continuar monitorando o tempo de execução dos usuários idosos (José e Sérgio) para garantir que futuras atualizações não aumentem a complexidade cognitiva.
 
-Situação: Nenhum problema identificado.
-
-Ação:
-
-Monitorar continuamente: criar rotina de testes (automatizados ou manuais) para garantir que login, cadastro e demais funções principais continuem operando sem erros após futuras atualizações.
-Plano preventivo: manter backup de código e banco de dados para rápida restauração em caso de falhas graves.
-
-
-
-**Moderados** (Dificultam, mas não impedem o uso)
-
-Situação: Nenhum problema identificado.
-
-Ação:
-
-Manter registro de feedbacks de usuários para detectar possíveis dificuldades futuras (como lentidão, mensagens de erro confusas ou campos de formulário pouco intuitivos). 
-Aplicar testes de usabilidade periódicos — por exemplo, pedindo a novos usuários para realizar tarefas simples e observar onde há dúvidas.
-
-
-**Leves** (Não comprometem a usabilidade, mas podem ser melhorados)
-
-Problema identificado: Ausência de lembrete de senha.
-         
-Ações corretivas:
-
-Adicionar opção “Mostrar/Ocultar senha” no campo de senha para reduzir erros de digitação.
+### 🟢 Problemas Leves (Melhorias de UX)
+*Problema:* Erros de digitação e falta de feedback no campo de senha.
+* **Ação 1:** Implementar funcionalidade de **"Olho Mágico" (Mostrar/Ocultar Senha)** nos formulários de Login e Cadastro.
+* **Ação 2:** Verificar se o link de "Esqueci minha senha" está visível e acessível o suficiente na tela de login.
