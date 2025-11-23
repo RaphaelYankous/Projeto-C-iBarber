@@ -7,7 +7,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 | **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-001	O sistema deve permitir cadastro de barbearias, barbeiros e clientes.|
-|Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Create
+|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Usuarios/Create
 
 https://github.com/user-attachments/assets/d28cad72-6f1e-40a0-90e4-2aab2e84dd25
 
@@ -22,7 +22,7 @@ https://github.com/user-attachments/assets/d050080e-b423-47d6-af5d-1efb7ed68cfa
 | **Caso de Teste** 	| **CT02 – Realizar login** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-002	O sistema deve permitir realizar login |
-|Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Login
+|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Usuarios/Login/?ReturnUrl=%2FAgendamentos%2FMeusAgendamentos
 
 https://github.com/user-attachments/assets/5bde7b45-50fa-42c3-83d6-e3405cda03cc
 
@@ -33,7 +33,7 @@ https://github.com/user-attachments/assets/faf3483b-8b95-4421-a913-a5b34b62220a
 | **Caso de Teste** 	| **CT03 – Recuperacao de senha** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-003	O sistema deve permitir a recuperação de senha |
-|Registro de evidência | www.teste.com.br/drive/ct-02 |
+|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Usuarios/ForgotPassword
 
 https://github.com/user-attachments/assets/7af1d23a-a25a-435c-a547-390eef9dbf83
 
@@ -43,7 +43,7 @@ https://github.com/user-attachments/assets/7af1d23a-a25a-435c-a547-390eef9dbf83
 | **Caso de Teste** 	| **CT04 – Gerenciamento da agenda** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	|RF-005	O sistema deve permitir o gerenciamento da agenda por parte do cliente. |
-|Registro de evidência | www.teste.com.br/drive/ct-02 |
+|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Agendamentos/MeusAgendamentos
 
 https://github.com/user-attachments/assets/9b4e22c8-ab0b-4aa0-a54f-4c7a0358561f
 
@@ -53,25 +53,16 @@ https://github.com/user-attachments/assets/9b4e22c8-ab0b-4aa0-a54f-4c7a0358561f
 | **Caso de Teste** 	| **CT05 – Agenda Barbeiro** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	|RF-006	O sistema deve permitir o profissional incluir serviços e preços, junto a um quadro de horários./ RF-007	O sistema deve preencher de forma automatizada o quadro de horários da barbearia de acordo com o agendamento dos clientes.|
-|Registro de evidência | www.teste.com.br/drive/ct-02 |
+|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Servicos
+
+
+
+https://github.com/user-attachments/assets/e9ff2467-cb1a-468f-af4d-e912420a956f
 
 
 
 
  |
-
-| **Caso de Teste** 	| **CT06 – Gerar relatorios** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	|RF-010	O administrador (Barbearia) deve poder gerar relatórios ( Serviços mais utilizados, horários com mais agendamentos, pesquisas de satisfação). |
-|Registro de evidência | www.teste.com.br/drive/ct-02 |
-
-| **Caso de Teste** 	| **CT07 – Enviar Notificações ** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	|RF-008	O sistema deve enviar notificações automáticas (E-mail)	/ RF-009	O sistema deve enviar notificações automáticas (WhatsApp e SMS |
-|Registro de evidência | www.teste.com.br/drive/ct-02 |
-
-
-
 
 ## 🧾 Relatório de Testes de Software
 Resumo Geral
