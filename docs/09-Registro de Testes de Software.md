@@ -9,19 +9,20 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 |	Requisito Associado 	| RF-001	O sistema deve permitir cadastro de barbearias, barbeiros e clientes.|
 |Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Create
 
-https://github.com/user-attachments/assets/3b2dd145-3532-4b26-9c11-df11355fbc1c
+https://github.com/user-attachments/assets/d28cad72-6f1e-40a0-90e4-2aab2e84dd25
+https://github.com/user-attachments/assets/7cd46f51-14fb-4164-9d50-731c59531d03
+https://github.com/user-attachments/assets/2a6e9770-ef9d-4052-937a-c68d630fc4b5
+https://github.com/user-attachments/assets/d050080e-b423-47d6-af5d-1efb7ed68cfa
 
  |
 
 | **Caso de Teste** 	| **CT02 – Realizar login** 	|
 |:---:	|:---:	|
-|	Requisito Associado 	| RF-002	O sistema deve permitir realizar o login |
+|	Requisito Associado 	| RF-002	O sistema deve permitir realizar login |
 |Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Login
 
-https://github.com/user-attachments/assets/0c31bdbd-d3d8-46ae-9e26-e8b553e25fc1
-
-https://github.com/user-attachments/assets/53e5baa5-cfe1-4c9d-a695-c48e9648c89a
-
+https://github.com/user-attachments/assets/5bde7b45-50fa-42c3-83d6-e3405cda03cc
+https://github.com/user-attachments/assets/faf3483b-8b95-4421-a913-a5b34b62220a
 
  |
 
