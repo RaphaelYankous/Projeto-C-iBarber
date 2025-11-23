@@ -75,8 +75,8 @@ Nosso modelo de ramificação foi simples e eficaz, baseado no GitFlow:
 #### 6.2. Processo de Pull Request (PR)
 
 1.  Ao concluir uma tarefa em uma branch de `feature`, o desenvolvedor abria um **Pull Request** para a branch `develop`.
-2.  O PR devia ser revisado por, no mínimo, **um outro membro da equipe**.
-3.  O revisor analisava o código em busca de erros, melhorias e conformidade com os padrões do projeto.
+2.  O PR devia ser revisado por, no mínimo, **três outros membros da equipe**.
+3.  Os revisores analisavam o código em busca de erros, melhorias e conformidade com os padrões do projeto.
 4.  Após a aprovação, o PR era mesclado (merged) na branch `develop`.
 
 ## 7. Qualidade e Testes
