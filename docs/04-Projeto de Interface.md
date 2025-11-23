@@ -40,8 +40,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** A página inicial serve como o primeiro ponto de contato para o usuário, apresentando a proposta de valor do serviço, destaques e os principais pontos de navegação, como "Login" e "Criar Conta".
 
 **Imagem:**
-<img width="1920" height="1028" alt="image" src="https://github.com/user-attachments/assets/aa2da06c-6182-401e-aa0d-4ffe4a10837f" />
-
+<img width="1915" height="1072" alt="Captura de tela 2025-11-23 111904" src="https://github.com/user-attachments/assets/b434166f-56e4-44b8-9858-9c8ec4acc0e8" />
 
 ---
 
@@ -51,7 +50,8 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 **Imagem:**
 
-<img width="1920" height="1025" alt="image" src="https://github.com/user-attachments/assets/326c8334-5666-459e-9b0e-77d2884adbfa" />
+<img width="1917" height="1079" alt="Captura de tela 2025-11-23 111920" src="https://github.com/user-attachments/assets/45d6c00e-a7ee-472b-98bb-8a84ca64d735" />
+
 
 ---
 
@@ -71,7 +71,8 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 **Imagem:**
 
-<img width="1920" height="1030" alt="image" src="https://github.com/user-attachments/assets/cf28c479-1dba-41d0-91f1-8e52124b2a07" />
+<img width="1916" height="1079" alt="Captura de tela 2025-11-23 111951" src="https://github.com/user-attachments/assets/111a1405-c577-44bc-928d-f2960a9e879f" />
+
 
 ---
 
@@ -80,7 +81,8 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Formulário de cadastro para o estabelecimento, demandando informações detalhadas como nome da barbearia, CNPJ, endereço, horário de funcionamento e dados do responsável.
 
 **Imagem:**
-<img width="1920" height="1027" alt="image" src="https://github.com/user-attachments/assets/4e5659ff-5fcc-4c68-9309-97bf917d50a4" />
+
+<img width="1915" height="1073" alt="Captura de tela 2025-11-23 111935" src="https://github.com/user-attachments/assets/e1221c72-0793-4242-b00b-522ae1f07834" />
 
 ---
 
@@ -89,7 +91,10 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Fluxo para usuários que esqueceram a senha. O usuário insere seu e-mail para receber um link ou código que permitirá a redefinição de uma nova senha.
 
 **Imagem:**
-![Recuperação de Senha](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/06%20-%20Recupera%C3%A7%C3%A3o%20de%20senha.png?raw=true)
+
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112507" src="https://github.com/user-attachments/assets/1e312001-500b-4105-bc92-3e09d1a66b08" />
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112519" src="https://github.com/user-attachments/assets/4cdf9096-af69-41ef-9322-7a06110bfd05" />
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112616" src="https://github.com/user-attachments/assets/ff9ec08d-fb98-469d-9feb-4a49c4e0101b" />
 
 ---
 
