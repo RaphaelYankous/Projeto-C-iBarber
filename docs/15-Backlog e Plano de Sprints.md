@@ -28,30 +28,25 @@ Status: ✅ Concluído | 🚧 Em Andamento | 📅 A Fazer
 | **2.1** | Como **cliente**, quero visualizar a lista de serviços, para escolher o que desejo. | 🔴 | ✅ |
 | **2.2** | Como **cliente**, quero selecionar um barbeiro disponível, para ser atendido no horário escolhido. | 🔴 | ✅ |
 | **2.3** | Como **cliente**, quero agendar um serviço em um dia e horário disponíveis. | 🔴 | ✅ |
-| **2.4** | Como **cliente**, quero cancelar ou reagendar meu horário, caso seja necessário. | 🟡 | ✅ |
-| **2.5** | Como **profissional**, quero visualizar meus agendamentos do dia, para organizar meu trabalho. | 🔴 | ✅ |
+| **2.4** | Como **cliente**, quero cancelar ou reagendar meu horário, caso seja necessário. | 🟡 | 🚧 |
+| **2.5** | Como **profissional**, quero visualizar **apenas meus agendamentos**, enquanto o **Admin vê todos**. | 🔴 | 🚧 |
 
 ### 🛠️ Épico 3: Gestão Administrativa
 | ID | História de Usuário | Prioridade | Status |
 | :--- | :--- | :---: | :---: |
 | **3.1** | Como **administrador**, quero cadastrar barbeiros (com horários), para seleção nos agendamentos. | 🔴 | ✅ |
 | **3.2** | Como **administrador**, quero gerenciar os serviços oferecidos, para atualizar preços e descrições. | 🔴 | ✅ |
-| **3.3** | Como **administrador**, quero gerar relatórios de atendimentos, para acompanhar o desempenho. | 🟡 | 📅 |
-| **3.4** | Como **administrador**, quero visualizar indicadores (cancelamentos, serviços mais agendados). | 🟢 | 📅 |
 
 ### 🔔 Épico 4: Notificações e Comunicação
 | ID | História de Usuário | Prioridade | Status |
 | :--- | :--- | :---: | :---: |
 | **4.1** | Como **cliente**, quero receber uma confirmação de agendamento (e-mail). | 🟡 | ✅ |
-| **4.2** | Como **cliente**, quero receber lembretes automáticos antes do horário. | 🟢 | 📅 |
-| **4.3** | Como **profissional**, quero ser notificado sobre novos agendamentos/alterações. | 🟡 | ✅ |
+| **4.1** | Como **cliente**, quero receber uma confirmação de alteração de senha (e-mail). | 🟡 | ✅ |
 
 ### 📊 Épico 5: Histórico e Usabilidade
 | ID | História de Usuário | Prioridade | Status |
 | :--- | :--- | :---: | :---: |
-| **5.1** | Como **cliente**, quero visualizar meu histórico de atendimentos. | 🟢 | ✅ |
-| **5.2** | Como **profissional**, quero ver estatísticas de atendimentos realizados. | 🟢 | 📅 |
-| **5.3** | Como **administrador**, quero exportar relatórios em PDF/Excel. | 🟢 | 📅 |
+| **5.4** | Como **visitante**, quero ver uma **Landing Page** moderna explicando a barbearia. | 🟡 | 🚧 |
 
 ---
 
@@ -64,27 +59,26 @@ Status: ✅ Concluído | 🚧 Em Andamento | 📅 A Fazer
 - [x] Criação da estrutura inicial do banco de dados (SQL Server).
 - [x] Criação das telas de login, cadastro e recuperação de senha.
 
-### Sprint 2: Core Business (Duração: 2 semanas)
+### Sprint 2: Segunda etapa (Duração: 2 semanas)
 **Status:** ✅ Concluída
 - [x] Implementação do fluxo de agendamento de serviços pelo cliente.
-- [x] Desenvolvimento da visualização da agenda ("Meus Agendamentos").
+- [x] Desenvolvimento da visualização da agenda ("Meus Agendamentos" - Cliente).
 - [x] Validação de horários disponíveis (Backend).
 
 ### Sprint 3: Administração e Comunicação (Duração: 2 semanas)
-**Status:** ✅ Concluída (Atual)
+**Status:** ✅ Concluída
 - [x] Desenvolvimento do módulo administrativo (CRUD de barbeiros e serviços).
 - [x] Implementação de gestão de horários dos profissionais.
 - [x] Configuração de notificações básicas (confirmação de agendamento por e-mail).
 - [x] Deploy no Servidor (Azure/Ubuntu) e Configuração HTTPS.
 
-### Sprint 4: Refinamento e Flexibilidade (Duração: 2 semanas)
+### Sprint 4: Refinamento e Layolt no design e landing page (Duração: 2 semanas)
 **Status:** 🚧 Em Andamento
 - [x] Notificação de alteração de agendamento (Edição).
-- [ ] Implementação das funcionalidades de cancelamento pelo usuário.
-- [ ] Desenvolvimento de relatórios básicos no painel Admin.
-- [ ] Notificações automáticas (Lembretes pré-agendamento).
+- [ ] **Reformulação visual da Landing Page (Home).**
+- [ ] **Implementação da regra de acesso: Profissional vê apenas sua agenda vs Admin vê geral.**
 
-### Sprint 5: Finalização e Polimento (Duração: 2 semanas)
+### Sprint 5: Finalização do Projeto (Duração: 2 semanas)
 **Status:** 📅 Planejada
 - [ ] Realização de ajustes de usabilidade com base em feedback.
 - [ ] Desenvolvimento das telas de estatísticas do profissional.
