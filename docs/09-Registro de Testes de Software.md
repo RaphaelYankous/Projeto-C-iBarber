@@ -118,11 +118,6 @@ Requisito associado: RF-005 – O sistema deve permitir o gerenciamento da agend
 Resultado obtido: 
 Evidência: 
 
-Observações: 
-
-Melhoria sugerida:
-
-
 
 **CT05 – Agenda Barbeiro**
 
@@ -130,42 +125,18 @@ Requisitos associados:
 
 RF-006 – Incluir serviços e preços.
 
-RF-007 – Preenchimento automático dos horários.
 
-Resultado obtido:
-Evidência:
-
-Observações: 
-
-Melhoria sugerida: .
-
-
-
-**CT06 – Gerar relatórios**
-
-Requisito associado: RF-010 – O administrador deve poder gerar relatórios.
-
-Resultado obtido:
-
-Evidência: 
-
-Observações: 
-
-Melhoria sugerida: 
-
-
-
-**CT07 – Enviar Notificações**
+**CT06 – Enviar Notificações**
 
 Requisitos associados:
 
 RF-008 – Enviar notificações automáticas por E-mail.
 
-RF-009 – Enviar notificações automáticas via WhatsApp e SMS.
 
 Resultado obtido: 
 
 Evidência: 
+<img width="832" height="379" alt="image" src="https://github.com/user-attachments/assets/bf700d3a-ca69-4dd3-bf9a-b293b55e02f5" />
 
 Observações:
 
