@@ -42,16 +42,16 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-006| O sistema deve permitir a barbearia incluir serviços e preços, junto a um quadro de horários | ALTA |
 |RF-007| O sistema deve preencher de forma automatizada o quadro de horários da barbearia de acordo com o agendamento dos clientes. | ALTA |
 |RF-008| O sistema deve enviar notificações automáticas (E-mail) | ALTA |
-|RF-009| O sistema deve enviar notificações automáticas (WhatsApp e SMS) | BAIXA |
-|RF-010| O administrador (Barbearia) deve poder gerar relatórios ( Serviços mais utilizados, horários com mais agendamentos, pesquisas de satisfação)   | ALTA |
+|RF-009| O sistema deve suportar múltiplos barbeiros e serviços | ALTA |
+|RF-010| O sistema deve ser seguro (autenticação e criptografia) |  ALTA |
 
 ### Requisitos não Funcionais
 
 |ID     | Descrição do Requisito  |Prioridade |
 |-------|-------------------------|----|
 |RNF-001| O sistema deve ser responsivo (PC, tablet e celular) | ALTA | 
-|RNF-002| O sistema deve ser seguro (autenticação e criptografia) |  ALTA |
-|RNF-003| O sistema deve suportar múltiplos barbeiros e serviços | MÉDIA | 
+|RNF-002| O administrador (Barbearia) deve poder gerar relatórios ( Serviços mais utilizados, horários com mais agendamentos, pesquisas de satisfação)   | ALTA |
+|RNF-003| O sistema deve enviar notificações automáticas (WhatsApp e SMS) | BAIXA | 
 
 
 ## Restrições
@@ -60,7 +60,7 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 |ID| Restrição                                             |
 |--|-------------------------------------------------------|
-|01| O sistema deverá ser desenvolvido em C#, HTML, CSS e JavaScript |
+|01| O sistema deverá ser desenvolvido em C#, HTML, CSS, Bootstrap 5 e JavaScript |
 
 ## Diagrama de Casos de Uso
 
