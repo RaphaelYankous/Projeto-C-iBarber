@@ -18,7 +18,6 @@ Status: ✅ Concluído | 🚧 Em Andamento | 📅 A Fazer
 | ID | História de Usuário | Prioridade | Status |
 | :--- | :--- | :---: | :---: |
 | **1.1** | Como **cliente**, quero me cadastrar com e-mail/telefone, para poder acessar o sistema. | 🔴 | ✅ |
-| **1.2** | Como **profissional**, quero fazer login, para acessar minha agenda. | 🔴 | ✅ |
 | **1.3** | Como **administrador**, quero me autenticar, para acessar o painel de controle. | 🔴 | ✅ |
 | **1.4** | Como **usuário**, quero recuperar minha senha, para voltar a acessar o sistema. | 🔴 | ✅ |
 
