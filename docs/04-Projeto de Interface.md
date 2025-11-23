@@ -99,11 +99,28 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 ---
 
-#### **07 - Autenticação**
+#### **07 - Tela Inicial Cliente**
 
-**Descrição:** Etapa de segurança adicional, como a autenticação de dois fatores (2FA), onde o usuário precisa inserir um código de verificação enviado por SMS ou e-mail para confirmar sua identidade e acessar a conta.
+**Descrição:** Tela inicial onde o usuario de ao clicar em "agendar agora" e ira direciona-lo para tela de agendamento onde podera ver seus agendamentos e fazer um novo agendameto.
 
 **Imagem:**
-![Autenticação](https://github.com/xSC4Rx/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/07%20-%20Autentica%C3%A7%C3%A3o.png?raw=true)
+
+<img width="1918" height="1079" alt="Captura de tela 2025-11-23 112028" src="https://github.com/user-attachments/assets/07060994-9f97-4a63-8fd4-f7cb17abea30" />
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112042" src="https://github.com/user-attachments/assets/590b93c7-5a80-4775-b87b-ccfe896ba0b9" />
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112135" src="https://github.com/user-attachments/assets/082b58fa-dbce-47df-aa8d-e6d17fd2feb7" />
+
+
+---
+
+#### **07 - Tela de Agendamento**
+
+**Descrição:** Tela de agendamento onde o usuario ao clicar em "novo agendamento"  ira abrir a tela de agendamento onde devera escolher a barbearia, profissional, tipo de serviço horario e data e confirmar.
+
+**Imagem:**
+
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112056" src="https://github.com/user-attachments/assets/89737684-e041-449a-9bde-1bad3e783871" />
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112124" src="https://github.com/user-attachments/assets/a9c02b5a-f7c2-41dc-a69b-8eecc9886da6" />
+
+
 
 ---
