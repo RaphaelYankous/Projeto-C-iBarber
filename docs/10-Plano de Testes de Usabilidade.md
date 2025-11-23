@@ -1,78 +1,91 @@
 # 10 – Plano de Testes de Usabilidade
 
+> <span style="color:red">Pré-requisitos: [Protótipo Interativo ou Versão Estável do Sistema]</span>
+
 ## Introdução
 
-O teste de usabilidade é uma etapa fundamental no ciclo de desenvolvimento do sistema **Ibarber**. Ele consiste em uma avaliação prática da interface do usuário, observando pessoas reais enquanto interagem com a aplicação para executar tarefas específicas. O objetivo principal não é encontrar bugs no código, mas sim identificar problemas de design, barreiras de navegação e pontos de fricção que possam frustrar ou confundir o usuário.
+O teste de usabilidade é uma etapa fundamental no ciclo de desenvolvimento do sistema **iBarber**. Ele consiste em uma avaliação prática da interface do usuário, observando pessoas reais enquanto interagem com a aplicação para executar tarefas específicas. O objetivo principal não é encontrar "bugs" no código, mas sim identificar problemas de design, barreiras de navegação e pontos de fricção que possam frustrar ou confundir o usuário.
 
-Este plano descreve a metodologia, os participantes, as tarefas e as métricas que serão utilizadas para conduzir os testes de usabilidade, garantindo que o produto final seja não apenas funcional, mas também intuitivo, eficiente e agradável de usar.
+Este plano descreve a metodologia, os participantes, as tarefas e as métricas que serão utilizadas para conduzir os testes, garantindo que o produto final seja intuitivo, eficiente e agradável de usar.
 
 ---
 
 ## 1. Objetivos do Teste
 
-O objetivo geral é avaliar a qualidade da experiência do usuário (UX) na interface do sistema **Ibarber**. Os objetivos específicos são:
+O objetivo geral é avaliar a qualidade da experiência do usuário (UX) na interface do sistema **iBarber**. Os objetivos específicos são:
 
--   **Verificar a Eficácia:** Determinar se os usuários dos dois perfis (**cliente** e **barbearia**) conseguem completar tarefas essenciais com sucesso e sem assistência.
--   **Medir a Eficiência:** Avaliar o tempo e o esforço necessários para que os usuários concluam essas tarefas, identificando fluxos que possam ser otimizados.
--   **Avaliar a Satisfação:** Medir o nível de satisfação subjetiva dos usuários ao interagir com a interface, utilizando métricas padronizadas.
--   **Identificar Problemas:** Localizar e documentar problemas específicos de usabilidade, como botões confusos, fluxos de navegação ilógicos ou falta de feedback do sistema.
--   **Coletar Feedback Qualitativo:** Reunir sugestões e comentários diretos dos usuários para guiar futuras melhorias no design.
+- **Verificar a Eficácia:** Determinar se os usuários conseguem completar fluxos críticos (agendar, cadastrar profissional, consultar agenda) sem erros.
+- **Medir a Eficiência:** Avaliar o tempo necessário para concluir tarefas chave, como o agendamento de um serviço.
+- **Avaliar a Satisfação:** Medir a percepção subjetiva do usuário quanto à facilidade de uso e estética.
+- **Validar Novas Funcionalidades:** Testar especificamente se a lógica de "Horários Disponíveis" e "Restrição de Acesso (Admin vs Profissional)" está clara para o usuário final.
+- **Identificar Problemas:** Documentar gargalos de navegação e terminologias confusas.
 
 ---
 
 ## 2. Metodologia e Abordagem
 
 ### 2.1. Perfil dos Participantes
-Serão recrutados de **5 a 8 usuários** para cada um dos três perfis, totalizando entre 15 e 24 sessões de teste. A seleção buscará participantes com diferentes níveis de familiaridade com tecnologia.
+Serão recrutados **3 a 5 usuários** para cada perfil, totalizando entre 9 e 15 sessões. A literatura de usabilidade (Nielsen) indica que 5 usuários são suficientes para descobrir 85% dos problemas de usabilidade.
 
--   **Cliente:** Usuários que costumam agendar serviços online (não necessariamente de barbearia). Incluirá tanto jovens acostumados com aplicativos quanto pessoas com menos experiência digital.
--   **Barbeiro (Profissional):** Profissionais da área que possam ou não usar sistemas de agenda digital atualmente. O foco é avaliar se a transição ou o uso da ferramenta é natural para eles.
--   **Administrador:** Pessoas com perfil de gerenciamento de pequenos negócios, que seriam responsáveis por cadastrar serviços, profissionais e analisar resultados.
+| Perfil | Descrição | Quantidade |
+| :--- | :--- | :---: |
+| **Cliente** | Pessoas que utilizam serviços de barbearia e têm familiaridade básica com tecnologia (uso de smartphone/web). | 5 |
+| **Profissional** | Barbeiros ou cabeleireiros que precisam consultar sua agenda diária. | 3 |
+| **Administrador** | Gerentes ou donos de barbearia responsáveis pelo cadastro de funcionários e serviços. | 3 |
 
 ### 2.2. Procedimento do Teste
-Cada sessão será individual, moderada e terá duração aproximada de 30 minutos, seguindo o roteiro:
+As sessões serão individuais, moderadas (presencialmente ou via Teams/Google Meet) e seguirão o protocolo **"Think Aloud"** (Pensar em Voz Alta).
 
-1.  **Introdução (5 min):** O moderador apresenta o objetivo do teste (avaliar o sistema, não o usuário), explica o protocolo "pense em voz alta" e solicita o consentimento para a gravação da tela e do áudio.
-2.  **Execução das Tarefas (15-20 min):** O participante recebe um cenário e executa as tarefas propostas enquanto verbaliza seus pensamentos. O moderador observa e faz anotações, intervindo o mínimo possível.
-3.  **Questionário Pós-Teste (5 min):** O participante preenche o questionário SUS (System Usability Scale).
-4.  **Debriefing (5 min):** Uma conversa final para coletar impressões gerais, críticas e sugestões.
+1.  **Boas-vindas (5 min):** Explicação de que "estamos testando o sistema, não você". Solicitação de permissão para gravação.
+2.  **Execução das Tarefas (20 min):** O usuário recebe um cenário e tenta realizá-lo no sistema.
+3.  **Questionário Pós-Teste (5 min):** Aplicação do SUS (System Usability Scale).
+4.  **Debriefing:** Perguntas abertas sobre a experiência.
 
-### 2.3. Cenários e Tarefas
-As tarefas propostas simulam o uso real do sistema:
+### 2.3. Cenários de Tarefa (Scripts)
 
--   **Cenário do Cliente:** "Imagine que você precisa cortar o cabelo esta semana. Use o sistema para encontrar um horário com seu barbeiro preferido, agendar o serviço de 'Corte Masculino' e, depois, imagine que surgiu um imprevisto e você precisa cancelar este agendamento."
--   **Cenário do Barbeiro:** "Você acabou de finalizar o atendimento de um cliente. Acesse sua agenda e marque o serviço como 'concluído' para liberar o horário seguinte."
--   **Cenário do Administrador:** "É o final do mês e você precisa verificar o desempenho da barbearia. Utilize o sistema para gerar um relatório que mostre o faturamento total de agosto de 2025."
+Os cenários foram desenhados para cobrir as funcionalidades principais já implementadas:
 
----
+#### 🧑 Cenário A: Cliente (Foco: Agendamento e Edição)
+> "Você precisa cortar o cabelo na próxima **Terça-feira**. Acesse o sistema, cadastre-se e agende um horário com o barbeiro **João**. Após agendar, imagine que você teve um imprevisto: entre nos seus agendamentos e altere o horário para mais tarde. Por fim, verifique se recebeu a confirmação no seu e-mail."
 
-## 3. Ferramentas e Instrumentos de Coleta
+#### 💈 Cenário B: Profissional (Foco: Visualização de Agenda)
+> "Você é o barbeiro **João**. Faça login no sistema e verifique quais clientes você tem para atender hoje. Tente ver a agenda de outro barbeiro para garantir que você só tem acesso aos seus dados."
 
-Para garantir a consistência e a qualidade dos dados coletados, os seguintes instrumentos serão utilizados:
-
--   **Roteiro de Tarefas:** Um documento padronizado para o moderador, garantindo que todos os participantes recebam as mesmas instruções.
--   **System Usability Scale (SUS):** Um questionário padrão da indústria com 10 perguntas para gerar uma pontuação quantitativa da percepção de usabilidade.
--   **Software de Gravação de Tela:** Ferramentas como Loom ou OBS Studio para gravar a tela e o áudio, permitindo uma análise posterior detalhada das sessões.
--   **Formulário de Anotações do Moderador:** Um template para registrar observações importantes, como tempo de tarefa, erros, hesitações e citações diretas dos participantes.
+#### 🛠️ Cenário C: Administrador (Foco: Gestão e Horários)
+> "Você contratou um novo barbeiro chamado **Pedro**. Cadastre-o no sistema, definindo que ele trabalha apenas de **Terça a Quinta**, das 13h às 19h. Em seguida, cadastre um novo serviço chamado 'Barboterapia' com o valor de R$ 45,00."
 
 ---
 
-## 4. Métricas e Critérios de Sucesso
+## 3. Ferramentas e Métricas
 
-A usabilidade do sistema será considerada aprovada se as seguintes metas forem atingidas:
+### 3.1. Ferramentas
+- **Ambiente de Teste:** Versão de Homologação do iBarber (Azure) ou Localhost estável.
+- **Captura:** OBS Studio ou gravação do Teams (Tela + Áudio).
+- **Formulário:** Google Forms para o questionário SUS.
 
-### 4.1. Métricas Quantitativas
--   **Taxa de Sucesso na Tarefa:** Pelo menos **80%** dos participantes devem conseguir completar as tarefas propostas sem erros críticos ou ajuda do moderador.
--   **Pontuação SUS:** A pontuação média do System Usability Scale deve ser igual ou superior a **70**, o que indica uma usabilidade "boa" na escala padrão.
+### 3.2. Métricas de Sucesso
+A usabilidade será considerada aprovada se atingir os seguintes critérios:
 
-### 4.2. Métricas Qualitativas
--   **Feedback Subjetivo:** Análise dos comentários e sugestões para identificar padrões e pontos de melhoria recorrentes.
--   **Lista de Problemas:** Ao final de todos os testes, será compilada uma lista de problemas de usabilidade, priorizada por severidade (crítico, alto, médio, baixo), que servirá como um backlog de melhorias para a equipe de desenvolvimento.
+* **Taxa de Sucesso:** 80% dos usuários completam a tarefa sem ajuda crítica.
+* **Erros Críticos:** Máximo de 1 erro impeditivo (que trava o usuário) por cenário.
+* **Score SUS:** Média acima de **68** (considerada a média global de usabilidade).
 
 ---
 
-## 5. Cronograma Proposto
+## 4. Roteiro de Perguntas (Debriefing)
 
--   **Semana 1:** Recrutamento dos participantes e finalização dos roteiros de teste.
--   **Semana 2:** Execução das sessões de teste de usabilidade com todos os perfis.
--   **Semana 3:** Análise dos dados coletados, tabulação dos resultados e elaboração do relatório final com os achados e recomendações.
+Ao final da tarefa, o moderador fará as seguintes perguntas:
+1.  *O que você achou mais difícil de fazer?*
+2.  *Houve algum momento em que você não sabia onde clicar?*
+3.  *As informações de horário disponível ficaram claras para você?*
+4.  *Se você pudesse mudar uma coisa no sistema, o que seria?*
+
+---
+
+## 5. Cronograma
+
+| Atividade | Período | Responsável |
+| :--- | :--- | :--- |
+| Planejamento e Recrutamento | Semana 1 | Equipe de Projeto |
+| Execução dos Testes (Sessões) | Semana 2 | Moderador |
+| Análise e Relatório de Melhorias | Semana 3 | Equipe de Dev/Design |
