@@ -99,28 +99,45 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 ---
 
-#### **07 - Tela Inicial Cliente**
+#### **07 - Tela Inicial Adm**
 
-**Descrição:** Tela inicial onde o usuario de ao clicar em "agendar agora" e ira direciona-lo para tela de agendamento onde podera ver seus agendamentos e fazer um novo agendameto.
-
+**Descrição:** Tela inicial onde o administrador podera cadastrar uma barbearia, cadastrar um profissional, cadastrar um servico e ver seus agendamentos alem de editar,visualizar e apagar.
 **Imagem:**
 
-<img width="1918" height="1079" alt="Captura de tela 2025-11-23 112028" src="https://github.com/user-attachments/assets/07060994-9f97-4a63-8fd4-f7cb17abea30" />
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112042" src="https://github.com/user-attachments/assets/590b93c7-5a80-4775-b87b-ccfe896ba0b9" />
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112135" src="https://github.com/user-attachments/assets/082b58fa-dbce-47df-aa8d-e6d17fd2feb7" />
-
+<img width="1919" height="1078" alt="Captura de tela 2025-11-23 112256" src="https://github.com/user-attachments/assets/2beaa640-62fd-43c3-a8ab-fd8b4f85c4db" />
 
 ---
 
-#### **07 - Tela de Agendamento**
+#### **08 - Tela de cadastro Barbearia**
 
-**Descrição:** Tela de agendamento onde o usuario ao clicar em "novo agendamento"  ira abrir a tela de agendamento onde devera escolher a barbearia, profissional, tipo de serviço horario e data e confirmar.
+**Descrição:** Tela onde o administrador podera cadastrar uma barbearia alem de editar,visualizar e apagar.
 
 **Imagem:**
 
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112056" src="https://github.com/user-attachments/assets/89737684-e041-449a-9bde-1bad3e783871" />
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112124" src="https://github.com/user-attachments/assets/a9c02b5a-f7c2-41dc-a69b-8eecc9886da6" />
-
-
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112305" src="https://github.com/user-attachments/assets/4ccc4f7b-dba4-4148-a2b0-d7d0816f393b" />
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112316" src="https://github.com/user-attachments/assets/9abebfbc-6fce-4740-936e-c091627d18fd" />
 
 ---
+
+#### **09 - Tela de cadastro de Profissional**
+
+**Descrição:** Tela onde o administrador podera cadastrar um profissional alem de editar,visualizar e apagar.
+
+**Imagem:**
+
+<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112327" src="https://github.com/user-attachments/assets/61318159-6277-4fa4-9a17-d91269145b09" />
+<img width="1917" height="1077" alt="Captura de tela 2025-11-23 112337" src="https://github.com/user-attachments/assets/ebabf52a-2a9d-47b2-9839-f27b8b6814ab" />
+
+---
+
+#### **10 - Tela de cadastro de serviço**
+
+**Descrição:** Tela onde o profissional podera cadastrar um serviço alem de editar,visualizar e apagar.
+
+**Imagem:**
+
+<img width="1918" height="1067" alt="Captura de tela 2025-11-23 112400" src="https://github.com/user-attachments/assets/62245b75-b6db-48e8-a0d7-ca6696a90c76" />
+<img width="1919" height="1074" alt="Captura de tela 2025-11-23 112408" src="https://github.com/user-attachments/assets/54ff41c3-aa2c-4fb7-9eaf-0a1669ae9ca7" />
+
+---
+
