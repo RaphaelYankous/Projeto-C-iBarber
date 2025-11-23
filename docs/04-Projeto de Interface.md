@@ -61,7 +61,8 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 **Imagem:**
 
-<img width="1920" height="1028" alt="image" src="https://github.com/user-attachments/assets/def5c7b0-9376-46a1-b5b6-792698435bec" />
+<img width="1919" height="1078" alt="image" src="https://github.com/user-attachments/assets/30efd573-07ca-4ec9-b189-56bf21d7f8a0" />
+
 
 ---
 
