@@ -56,13 +56,8 @@ https://github.com/user-attachments/assets/9b4e22c8-ab0b-4aa0-a54f-4c7a0358561f
 |Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Servicos
 
 
-
 https://github.com/user-attachments/assets/e9ff2467-cb1a-468f-af4d-e912420a956f
 
-
-
-
- |
 
 ## 🧾 Relatório de Testes de Software
 Resumo Geral
@@ -73,7 +68,7 @@ Durante a execução, não foram identificadas falhas críticas nem erros que co
 
 **CT01 – Cadastrar perfil**
 
-Requisito associado: RF-001 – O sistema deve permitir cadastro de barbearias, barbeiros e clientes.
+Requisito associado: RF-001 – O sistema deve permitir cadastro de barbearias, profissionais e clientes.
 
 Resultado obtido:Sucesso. O sistema permitiu o cadastro corretamente, com armazenamento dos dados.
 
@@ -116,7 +111,8 @@ Melhoria sugerida: Incluir barra de força da nova senha (segurança).
 Requisito associado: RF-005 – O sistema deve permitir o gerenciamento da agenda por parte do cliente.
 
 Resultado obtido: 
-Evidência: 
+<img width="1216" height="484" alt="image" src="https://github.com/user-attachments/assets/4723ea19-0537-4d04-8934-b27ffa51bb31" />
+
 
 
 **CT05 – Agenda Barbeiro**
@@ -134,14 +130,7 @@ RF-008 – Enviar notificações automáticas por E-mail.
 
 
 Resultado obtido: 
-
-Evidência: 
 <img width="832" height="379" alt="image" src="https://github.com/user-attachments/assets/bf700d3a-ca69-4dd3-bf9a-b293b55e02f5" />
-
-Observações:
-
-Melhoria sugerida:
-
 
 
 ## Análise dos Resultados
