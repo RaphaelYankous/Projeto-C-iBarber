@@ -35,15 +35,30 @@ https://github.com/user-attachments/assets/faf3483b-8b95-4421-a913-a5b34b62220a
 |	Requisito Associado 	| RF-003	O sistema deve permitir a recuperação de senha |
 |Registro de evidência | www.teste.com.br/drive/ct-02 |
 
+https://github.com/user-attachments/assets/7af1d23a-a25a-435c-a547-390eef9dbf83
+
+ |
+
+
 | **Caso de Teste** 	| **CT04 – Gerenciamento da agenda** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	|RF-005	O sistema deve permitir o gerenciamento da agenda por parte do cliente. |
 |Registro de evidência | www.teste.com.br/drive/ct-02 |
 
+https://github.com/user-attachments/assets/9b4e22c8-ab0b-4aa0-a54f-4c7a0358561f
+
+ |
+
+
 | **Caso de Teste** 	| **CT05 – Agenda Barbeiro** 	|
 |:---:	|:---:	|
-|	Requisito Associado 	|RF-006	O sistema deve permitir a barbearia incluir serviços e preços, junto a um quadro de horários./ RF-007	O sistema deve preencher de forma automatizada o quadro de horários da barbearia de acordo com o agendamento dos clientes.|
+|	Requisito Associado 	|RF-006	O sistema deve permitir o profissional incluir serviços e preços, junto a um quadro de horários./ RF-007	O sistema deve preencher de forma automatizada o quadro de horários da barbearia de acordo com o agendamento dos clientes.|
 |Registro de evidência | www.teste.com.br/drive/ct-02 |
+
+
+
+
+ |
 
 | **Caso de Teste** 	| **CT06 – Gerar relatorios** 	|
 |:---:	|:---:	|
