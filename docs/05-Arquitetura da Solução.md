@@ -121,7 +121,7 @@ Os relacionamentos definem como as entidades interagem entre si. A **cardinalida
 | **Profissional**| *atende* | **Agendamento** | `1..N`        | Um profissional pode atender múltiplos agendamentos, mas cada agendamento é atendido por um único profissional. |
 | **Serviço** | *compõe* | **Agendamento** | `1..N`        | Um mesmo serviço pode estar presente em vários agendamentos, mas cada agendamento possui um único serviço principal. |
 | **Agendamento** | *dispara* | **Notificação** | `1..N`        | Um agendamento pode gerar várias notificações (confirmação, lembrete), mas cada notificação se refere a um único agendamento. |
-| **Administrador**| *gera* | **Relatório** | `1..N`        | Um administrador pode gerar múltiplos relatórios, mas cada relatório é gerado por um único administrador. |
+| **Administrador**| *gera* | **Relatório** | `1..N`        | Um administrador pode gerar múltiplos relatórios, mas cada relatório é gerado por um único administrador |
 
 ---
 
