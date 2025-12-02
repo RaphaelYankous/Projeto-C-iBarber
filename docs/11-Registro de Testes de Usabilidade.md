@@ -60,7 +60,7 @@ Os testes foram realizados com 15 participantes, divididos igualmente entre os t
 | **João** | 120s | 8 | Sim | Nenhum | Eficiente. |
 | **Maria** | 125s | 9 | Sim | Nenhum | Muito útil. |
 | **Sérgio** | 240s | 15 | Sim | Erro de digitação (usuário) | Interessante. |
-| **Luan** | 180s | 13 | Sim | Nenhum | Rápido. |
+| **Luan** | 180s | 13 | Sim | Nenhum | Rápido. |Rápido.
 | **Cláudia** | 115s | 8 | Sim | Nenhum | Bom. |
 
 <br>
