@@ -20,8 +20,8 @@ A tabela abaixo relaciona os requisitos funcionais com as classes, métodos e ar
 | **RF-006** | O sistema deve permitir a barbearia incluir serviços e preços, junto a um quadro de horários. | **Controller:** `ServicosController.cs`, `ProfissionaisController.cs` (Campos: `HorarioInicio`, `HorarioFim`, `DiasTrabalho`). <br> **View:** `Servicos/Create.cshtml`. | Mariana |
 | **RF-007** | O sistema deve preencher de forma automatizada o quadro de horários de acordo com o agendamento. | **Lógica Backend:** Método `GetHorariosDisponiveis` em `AgendamentosController.cs`. <br> **Algoritmo:** Verifica colisão de horários no SQL e dias de trabalho do profissional. <br> **Frontend:** AJAX/JSON para atualizar dropdown de horas. | Kelven |
 | **RF-008** | O sistema deve enviar notificações automáticas (E-mail). | **Biblioteca:** `MailKit` e `MimeKit`. <br> **Config:** `appsettings.json` (EmailSettings). <br> **Implementação:** Disparo no `Post: Create` e `Post: Edit` de `AgendamentosController`. | Julio |
-| **RF-009** | O sistema deve enviar notificações automáticas (WhatsApp e SMS). | *Previsto para próxima etapa.* <br> **Estrutura:** Integração via API (Twilio ou similar) a ser adicionada nos Controllers de Agendamento. | Raphael |
-| **RF-010** | O administrador deve poder gerar relatórios. | *Previsto para próxima etapa.* <br> **Controller:** `RelatoriosController.cs`. <br> **Queries:** LINQ (`GroupBy`, `Count`) para estatísticas de agendamentos. | Leticia |
+| **RF-009** | O sistema deve enviar notificações automáticas (WhatsApp e SMS). |  <br> **Estrutura:** Integração via API (Twilio ou similar) a ser adicionada nos Controllers de Agendamento. | Raphael |
+| **RF-010** | O administrador deve poder gerar relatórios. | <br> **Controller:** `RelatoriosController.cs`. <br> **Queries:** LINQ (`GroupBy`, `Count`) para estatísticas de agendamentos. | Leticia |
 
 ---
 
