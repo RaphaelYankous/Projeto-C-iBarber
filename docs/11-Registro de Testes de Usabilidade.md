@@ -48,7 +48,7 @@ Os testes foram realizados com 15 participantes, divididos igualmente entre os t
 | **Pedro** | 180s | 12 | Sim | Nenhum | Considerou o sistema "ok". |
 | **José** | 240s | 18 | Sim | Nenhum | Avaliou como "Bom". |
 | **Fernando**| 150s | 12 | Sim | Nenhum | Achou fácil de manipular. |
-| **Hugo** | 180s | 10 | Sim | Nenhum | Avaliou como "Bom". |
+| **Hugo** | 180s | 10 | Sim | Nenhum |  "Bom". |
 
 <br>
 
@@ -60,7 +60,7 @@ Os testes foram realizados com 15 participantes, divididos igualmente entre os t
 | **João** | 120s | 8 | Sim | Nenhum | Eficiente. |
 | **Maria** | 125s | 9 | Sim | Nenhum | Muito útil. |
 | **Sérgio** | 240s | 15 | Sim | Erro de digitação (usuário) | Interessante. |
-| **Luan** | 180s | 13 | Sim | Nenhum | Rápido. |Rápido.
+| **Luan** | 180s | 13 | Sim | Nenhum    | Rápido. |
 | **Cláudia** | 115s | 8 | Sim | Nenhum | Bom. |
 
 <br>
