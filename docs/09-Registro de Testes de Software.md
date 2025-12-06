@@ -7,56 +7,45 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 | **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-001	O sistema deve permitir cadastro de barbearias, barbeiros e clientes.|
-|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Usuarios/Create
+|Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Create
 
-https://github.com/user-attachments/assets/d28cad72-6f1e-40a0-90e4-2aab2e84dd25
 
-https://github.com/user-attachments/assets/7cd46f51-14fb-4164-9d50-731c59531d03
 
-https://github.com/user-attachments/assets/2a6e9770-ef9d-4052-937a-c68d630fc4b5
+https://github.com/user-attachments/assets/1c6a9a4f-2f25-442e-bd35-58ae125d7ec6
 
-https://github.com/user-attachments/assets/d050080e-b423-47d6-af5d-1efb7ed68cfa
 
- |
 
 | **Caso de Teste** 	| **CT02 – Realizar login** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-002	O sistema deve permitir realizar login |
-|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Usuarios/Login/?ReturnUrl=%2FAgendamentos%2FMeusAgendamentos
+|Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Usuarios/Login
 
-https://github.com/user-attachments/assets/5bde7b45-50fa-42c3-83d6-e3405cda03cc
 
-https://github.com/user-attachments/assets/faf3483b-8b95-4421-a913-a5b34b62220a
 
- |
+https://github.com/user-attachments/assets/449e69b5-9a5a-4b78-9564-4a3581314816
+
+
 
 | **Caso de Teste** 	| **CT03 – Recuperacao de senha** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-003	O sistema deve permitir a recuperação de senha |
-|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Usuarios/ForgotPassword
+|Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Usuarios/EsqueceuSenha
 
-https://github.com/user-attachments/assets/7af1d23a-a25a-435c-a547-390eef9dbf83
 
- |
+
+https://github.com/user-attachments/assets/022827eb-30de-48ee-9c46-46e80ff072ba
+
 
 
 | **Caso de Teste** 	| **CT04 – Gerenciamento da agenda** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	|RF-005	O sistema deve permitir o gerenciamento da agenda por parte do cliente. |
-|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Agendamentos/MeusAgendamentos
-
-https://github.com/user-attachments/assets/9b4e22c8-ab0b-4aa0-a54f-4c7a0358561f
-
- |
+|Registro de evidência | https://ibarber.eastus2.cloudapp.azure.com/Agendamentos/MeusAgendamentos
 
 
-| **Caso de Teste** 	| **CT05 – Agenda Barbeiro** 	|
-|:---:	|:---:	|
-|	Requisito Associado 	|RF-006	O sistema deve permitir o profissional incluir serviços e preços, junto a um quadro de horários./ RF-007	O sistema deve preencher de forma automatizada o quadro de horários da barbearia de acordo com o agendamento dos clientes.|
-|Registro de evidência | https://ibarberpuc.eastus2.cloudapp.azure.com/Servicos
 
+https://github.com/user-attachments/assets/3f1b3fdb-d8bf-47de-8a41-e8f38cb5ec98
 
-https://github.com/user-attachments/assets/e9ff2467-cb1a-468f-af4d-e912420a956f
 
 
 ## 🧾 Relatório de Testes de Software
@@ -86,7 +75,7 @@ Requisito associado: RF-002 – O sistema deve permitir realizar o login.
 
 Resultado obtido: Sucesso. Login realizado corretamente com credenciais válidas.
 
-Evidência: 
+Evidência: https://ibarber.eastus2.cloudapp.azure.com/Usuarios/EsqueceuSenha
 
 Observações: Tempo de resposta rápido e navegação fluida.
 
@@ -111,8 +100,7 @@ Melhoria sugerida: Incluir barra de força da nova senha (segurança).
 Requisito associado: RF-005 – O sistema deve permitir o gerenciamento da agenda por parte do cliente.
 
 Resultado obtido: 
-<img width="1216" height="484" alt="image" src="https://github.com/user-attachments/assets/4723ea19-0537-4d04-8934-b27ffa51bb31" />
-
+<img width="1498" height="563" alt="image" src="https://github.com/user-attachments/assets/4e164355-0580-413a-b67e-2878d14e7eea" />
 
 
 **CT05 – Agenda Barbeiro**
@@ -120,6 +108,7 @@ Resultado obtido:
 Requisitos associados:
 
 RF-006 – Incluir serviços e preços.
+<img width="1442" height="810" alt="image" src="https://github.com/user-attachments/assets/76d2f0db-8134-4fd8-83c2-a00d2d57bf52" />
 
 
 **CT06 – Enviar Notificações**
@@ -130,7 +119,8 @@ RF-008 – Enviar notificações automáticas por E-mail.
 
 
 Resultado obtido: 
-<img width="832" height="379" alt="image" src="https://github.com/user-attachments/assets/bf700d3a-ca69-4dd3-bf9a-b293b55e02f5" />
+<img width="944" height="420" alt="image" src="https://github.com/user-attachments/assets/623b9000-4fb7-4788-8774-2ecce2866122" />
+
 
 
 ## Análise dos Resultados
@@ -165,6 +155,3 @@ Usabilidade:	Incluir opção "Lembrar senha"	Facilitar login recorrente
 **Conclusão**
 
 Os testes comprovaram que o sistema está funcional e em conformidade com os requisitos estabelecidos. As melhorias propostas são incrementais e visam otimizar a usabilidade, acessibilidade e desempenho, sem comprometer o funcionamento atual da aplicação.
-
-> **Links Úteis**:
-> - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
