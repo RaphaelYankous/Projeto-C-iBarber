@@ -30,11 +30,7 @@ Além disso, a solução oferecerá painéis específicos para clientes, barbeir
 * Status: online
 * Ambiente: produção / homologação
 
-**Usuário(s) de teste (se houver):**
 * Login: Admin
-* Senha: 1234
-
-* Login: Usuario
 * Senha: 1234
 
 # Documentação
