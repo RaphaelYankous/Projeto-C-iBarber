@@ -14,7 +14,8 @@
 O fluxograma apresentado na figura 1 mostra o fluxo de interação do usuário pelas telas do sistema. Cada uma das telas deste fluxo é detalhada na seção de Protótipo de baixa fidelidade que se segue.
 
 <img width="800" height="540" alt="Diagrama" src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-app-barbearia/blob/main/docs/img/11.png?raw=true" />
-![pictures](https://github.com/user-attachments/assets/f2387879-1700-4667-8366-44f803c49315)
+
+<img width="800" height="540" alt="Diagrama" src="https://github.com/user-attachments/assets/f2387879-1700-4667-8366-44f803c49315" />
 
 
 ### Protótipo de baixa fidelidade
