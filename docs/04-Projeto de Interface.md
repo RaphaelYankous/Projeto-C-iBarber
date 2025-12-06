@@ -103,7 +103,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Imagem:**
 
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 142855" src="https://github.com/user-attachments/assets/b8aa9a90-af23-4ce0-b2c5-5a9dcf0d1e0d" />
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142859" src="https://github.com/user-attachments/assets/61d56ef8-3e3f-43c7-bae6-9548ead6fec2" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 143130" src="https://github.com/user-attachments/assets/050f2b25-11a2-4f6e-8a73-f6363ade9af8" />
 
 ---
 
@@ -113,8 +113,8 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 **Imagem:**
 
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142913" src="https://github.com/user-attachments/assets/86b8becd-9d3b-4500-a436-5041e6e7c566" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 142909" src="https://github.com/user-attachments/assets/8024937c-7548-4a89-b035-a5d46fa3c520" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 143144" src="https://github.com/user-attachments/assets/c105f4ca-c17d-4f71-98e7-f1f730939573" />
 
 ---
 
@@ -124,9 +124,8 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 **Imagem:**
 
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142926" src="https://github.com/user-attachments/assets/a68f6ef6-0750-4c6e-bb08-b81fa20f405f" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 142921" src="https://github.com/user-attachments/assets/9db3bb8a-d277-4034-984b-1dd5661f6830" />
-
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 143159" src="https://github.com/user-attachments/assets/eb77c6cf-754d-47b3-8f24-8fbc40e02a50" />
 
 ---
 
