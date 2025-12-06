@@ -69,13 +69,14 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 104712" src="https://github.com/user-attachments/assets/4edb6c44-f8be-4bab-b755-9c7710981e4e" />
 ---
 
-#### **05 - Criação de Conta Barbearia**
+#### **05 - Criação de Conta Administrador**
 
-**Descrição:** Formulário de cadastro para o estabelecimento, demandando informações detalhadas como nome da barbearia, CNPJ, endereço, horário de funcionamento e dados do responsável.
+**Descrição:** Formulário de cadastro para o administrador, demandando informações detalhadas como nome da barbearia, CNPJ, telefone, e dados do responsável.
 
 **Imagem:**
 
-<img width="1915" height="1073" alt="Captura de tela 2025-11-23 111935" src="https://github.com/user-attachments/assets/e1221c72-0793-4242-b00b-522ae1f07834" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142414" src="https://github.com/user-attachments/assets/92bd8121-b96f-4f0d-b762-e0ef96c1090d" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142438" src="https://github.com/user-attachments/assets/a2e74775-d37d-41cf-87e0-f0101c169f6b" />
 
 ---
 
