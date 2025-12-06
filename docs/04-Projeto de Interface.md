@@ -53,15 +53,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 104657" src="https://github.com/user-attachments/assets/19e7c1ac-8403-4493-9a9c-8e48b17f2a58" />
 ---
 
-#### **03 - Criação de Conta**
-
-**Descrição:** Página inicial do fluxo de cadastro, onde o novo usuário seleciona qual tipo de perfil deseja criar: "Cliente" ou "Barbearia".
-
-**Imagem:**
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 104712" src="https://github.com/user-attachments/assets/bf8b6d6a-e0dc-422a-a69d-7acf00dd65fc" />
----
-
-#### **04 - Criação de Conta Cliente**
+#### **03 - Criação de Conta Cliente**
 
 **Descrição:** Formulário de cadastro específico para o cliente final, solicitando informações essenciais como nome, e-mail, telefone e senha.
 
@@ -69,7 +61,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 104712" src="https://github.com/user-attachments/assets/4edb6c44-f8be-4bab-b755-9c7710981e4e" />
 ---
 
-#### **05 - Criação de Conta Administrador**
+#### **04 - Criação de Conta Administrador**
 
 **Descrição:** Formulário de cadastro para o administrador, demandando informações detalhadas como nome da barbearia, CNPJ, telefone, e dados do responsável.
 
@@ -80,7 +72,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 ---
 
-#### **06 - Recuperação de Senha**
+#### **05 - Recuperação de Senha**
 
 **Descrição:** Fluxo para usuários que esqueceram a senha. O usuário insere seu e-mail para receber um link ou código que permitirá a redefinição de uma nova senha.
 
@@ -91,7 +83,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105346" src="https://github.com/user-attachments/assets/bf804c6b-60a6-4aa0-9783-c4bb41e1a8d6" />
 ---
 
-#### **07 - Tela Inicial Cliente**
+#### **06 - Tela Inicial Cliente**
 
 **Descrição:** Tela inicial onde o cliente podera agendar um servico e ver seus agendamentos alem de editar,visualizar e apagar.
 
@@ -104,36 +96,37 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 
 ---
 
-#### **08 - Tela de cadastro Barbearia**
+#### **07 - Tela de cadastro Barbearia**
 
 **Descrição:** Tela onde o administrador podera cadastrar uma barbearia alem de editar,visualizar e apagar.
 
 **Imagem:**
 
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112305" src="https://github.com/user-attachments/assets/4ccc4f7b-dba4-4148-a2b0-d7d0816f393b" />
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112316" src="https://github.com/user-attachments/assets/9abebfbc-6fce-4740-936e-c091627d18fd" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142855" src="https://github.com/user-attachments/assets/b8aa9a90-af23-4ce0-b2c5-5a9dcf0d1e0d" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142859" src="https://github.com/user-attachments/assets/61d56ef8-3e3f-43c7-bae6-9548ead6fec2" />
 
 ---
 
-#### **09 - Tela de cadastro de Profissional**
+#### **08 - Tela de cadastro de Profissional**
 
 **Descrição:** Tela onde o administrador podera cadastrar um profissional alem de editar,visualizar e apagar.
 
 **Imagem:**
 
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112327" src="https://github.com/user-attachments/assets/61318159-6277-4fa4-9a17-d91269145b09" />
-<img width="1917" height="1077" alt="Captura de tela 2025-11-23 112337" src="https://github.com/user-attachments/assets/ebabf52a-2a9d-47b2-9839-f27b8b6814ab" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142913" src="https://github.com/user-attachments/assets/86b8becd-9d3b-4500-a436-5041e6e7c566" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142909" src="https://github.com/user-attachments/assets/8024937c-7548-4a89-b035-a5d46fa3c520" />
 
 ---
 
-#### **10 - Tela de cadastro de serviço**
+#### **09 - Tela de cadastro de serviço**
 
 **Descrição:** Tela onde o profissional podera cadastrar um serviço alem de editar,visualizar e apagar.
 
 **Imagem:**
 
-<img width="1918" height="1067" alt="Captura de tela 2025-11-23 112400" src="https://github.com/user-attachments/assets/62245b75-b6db-48e8-a0d7-ca6696a90c76" />
-<img width="1919" height="1074" alt="Captura de tela 2025-11-23 112408" src="https://github.com/user-attachments/assets/54ff41c3-aa2c-4fb7-9eaf-0a1669ae9ca7" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142926" src="https://github.com/user-attachments/assets/a68f6ef6-0750-4c6e-bb08-b81fa20f405f" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142921" src="https://github.com/user-attachments/assets/9db3bb8a-d277-4034-984b-1dd5661f6830" />
+
 
 ---
 
