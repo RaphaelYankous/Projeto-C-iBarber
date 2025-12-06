@@ -84,7 +84,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Fluxo para usuários que esqueceram a senha. O usuário insere seu e-mail para receber um link ou código que permitirá a redefinição de uma nova senha.
 
 **Imagem:**
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 104719" src="https://github.com/user-attachments/assets/0db54629-0c63-471a-a6bb-1144846edc9f" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 141431" src="https://github.com/user-attachments/assets/87ceceac-b040-4eae-a561-3b1cc5b709bc" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105317" src="https://github.com/user-attachments/assets/08916ea9-3c6c-4ed8-9de8-10341e3fbca1" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105332" src="https://github.com/user-attachments/assets/81eb4f6f-501f-44b6-93fd-de1a5331891f" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105346" src="https://github.com/user-attachments/assets/bf804c6b-60a6-4aa0-9783-c4bb41e1a8d6" />
@@ -97,7 +97,11 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Imagem:**
 
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105059" src="https://github.com/user-attachments/assets/b49533c0-62a4-4ced-ade8-324db4cd3421" />
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105106" src="https://github.com/user-attachments/assets/79b72a66-e88d-4b55-b4a7-4fc11ae43f77" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 141743" src="https://github.com/user-attachments/assets/240a535c-1a97-4be4-b641-4e40a0a5d398" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 141658" src="https://github.com/user-attachments/assets/27c6c02f-a7f8-49d3-a5f5-c1bc222866b1" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 141736" src="https://github.com/user-attachments/assets/514c0c48-8911-4c34-b200-7a55f2540dc0" />
+
+
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105114" src="https://github.com/user-attachments/assets/aa2a0cc7-f03c-4f78-b915-96674d3b98e7" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105221" src="https://github.com/user-attachments/assets/68a1e879-62e4-4f5a-8481-0a18bb8d310d" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105227" src="https://github.com/user-attachments/assets/51e3d957-cf8d-4f83-8525-3eb88e16eeb4" />
