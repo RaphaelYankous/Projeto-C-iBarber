@@ -97,15 +97,10 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Imagem:**
 
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105059" src="https://github.com/user-attachments/assets/b49533c0-62a4-4ced-ade8-324db4cd3421" />
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 141743" src="https://github.com/user-attachments/assets/240a535c-1a97-4be4-b641-4e40a0a5d398" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 142204" src="https://github.com/user-attachments/assets/76fbce25-f01c-41cd-8910-de5e2a81914e" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 141658" src="https://github.com/user-attachments/assets/27c6c02f-a7f8-49d3-a5f5-c1bc222866b1" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 141736" src="https://github.com/user-attachments/assets/514c0c48-8911-4c34-b200-7a55f2540dc0" />
 
-
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105114" src="https://github.com/user-attachments/assets/aa2a0cc7-f03c-4f78-b915-96674d3b98e7" />
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105221" src="https://github.com/user-attachments/assets/68a1e879-62e4-4f5a-8481-0a18bb8d310d" />
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105227" src="https://github.com/user-attachments/assets/51e3d957-cf8d-4f83-8525-3eb88e16eeb4" />
-<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105232" src="https://github.com/user-attachments/assets/8bc1a9f9-4ec3-4bda-9eaf-421920600f3b" />
 ---
 
 #### **08 - Tela de cadastro Barbearia**
