@@ -90,13 +90,16 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105346" src="https://github.com/user-attachments/assets/bf804c6b-60a6-4aa0-9783-c4bb41e1a8d6" />
 ---
 
-#### **07 - Tela Inicial Adm**
+#### **07 - Tela Inicial Cliente**
 
-**Descrição:** Tela inicial onde o administrador podera cadastrar uma barbearia, cadastrar um profissional, cadastrar um servico e ver seus agendamentos alem de editar,visualizar e apagar.
+**Descrição:** Tela inicial onde o cliente podera agendar um servico e ver seus agendamentos alem de editar,visualizar e apagar.
 **Imagem:**
-
-<img width="1919" height="1078" alt="Captura de tela 2025-11-23 112256" src="https://github.com/user-attachments/assets/2beaa640-62fd-43c3-a8ab-fd8b4f85c4db" />
-
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105059" src="https://github.com/user-attachments/assets/b49533c0-62a4-4ced-ade8-324db4cd3421" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105106" src="https://github.com/user-attachments/assets/79b72a66-e88d-4b55-b4a7-4fc11ae43f77" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105114" src="https://github.com/user-attachments/assets/aa2a0cc7-f03c-4f78-b915-96674d3b98e7" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105221" src="https://github.com/user-attachments/assets/68a1e879-62e4-4f5a-8481-0a18bb8d310d" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105227" src="https://github.com/user-attachments/assets/51e3d957-cf8d-4f83-8525-3eb88e16eeb4" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105232" src="https://github.com/user-attachments/assets/8bc1a9f9-4ec3-4bda-9eaf-421920600f3b" />
 ---
 
 #### **08 - Tela de cadastro Barbearia**
