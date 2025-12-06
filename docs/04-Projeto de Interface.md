@@ -87,11 +87,10 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Fluxo para usuários que esqueceram a senha. O usuário insere seu e-mail para receber um link ou código que permitirá a redefinição de uma nova senha.
 
 **Imagem:**
-
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112507" src="https://github.com/user-attachments/assets/1e312001-500b-4105-bc92-3e09d1a66b08" />
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112519" src="https://github.com/user-attachments/assets/4cdf9096-af69-41ef-9322-7a06110bfd05" />
-<img width="1919" height="1079" alt="Captura de tela 2025-11-23 112616" src="https://github.com/user-attachments/assets/ff9ec08d-fb98-469d-9feb-4a49c4e0101b" />
-
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 104719" src="https://github.com/user-attachments/assets/0db54629-0c63-471a-a6bb-1144846edc9f" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105317" src="https://github.com/user-attachments/assets/08916ea9-3c6c-4ed8-9de8-10341e3fbca1" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105332" src="https://github.com/user-attachments/assets/81eb4f6f-501f-44b6-93fd-de1a5331891f" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 105346" src="https://github.com/user-attachments/assets/bf804c6b-60a6-4aa0-9783-c4bb41e1a8d6" />
 ---
 
 #### **07 - Tela Inicial Adm**
