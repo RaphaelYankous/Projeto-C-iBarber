@@ -12,7 +12,7 @@ O objetivo é validar se as funcionalidades implementadas atendem aos critérios
 
 ## 1. Perfil dos Participantes
 
-Os testes foram realizados com 15 participantes, divididos igualmente entre os três perfis de usuário do sistema.
+Os testes foram realizados com **11 participantes**, abrangendo os três perfis de usuário do sistema com variados níveis de conhecimento tecnológico.
 
 **Grupo A: Profissionais (Barbeiros)**
 * **Carlos (45 anos):** Nível básico incompleto, conhecimento tecnológico básico.
@@ -26,29 +26,25 @@ Os testes foram realizados com 15 participantes, divididos igualmente entre os t
 * **Maria (35 anos):** Advogada, conhecimento tecnológico avançado.
 * **Sérgio (70 anos):** Aposentado, conhecimento tecnológico básico.
 * **Luan (40 anos):** Comerciante, conhecimento tecnológico básico.
-* **Cláudia (30 anos):** Enfermeira, conhecimento tecnológico avançado.
 
 **Grupo C: Administradores**
-* **Ana (40 anos):** Administradora, conhecimento tecnológico avançado.
-* **Patrícia (38 anos):** Administradora, conhecimento tecnológico avançado.
-* **Luciana (47 anos):** Administradora, conhecimento tecnológico básico.
-* **Rafael (40 anos):** Administrador, conhecimento tecnológico básico.
-* **Leonardo (30 anos):** Administrador, conhecimento tecnológico avançado.
+* **Rafael (40 anos):** Empresário, dono de rede de barbearia.
+* **Leonardo (30 anos):** Sócio da barbearia, administra as barbearias.
 
 ---
 
 ## 2. Registro das Sessões (Resultados Detalhados)
 
 ### Cenário 1: Gestão de Agenda (Perfil Profissional)
-**Objetivo:** Realizar cadastro, login e gerenciar horários/serviços.
+**Objetivo:** Realizar cadastro, login e visualizar a agenda de horários.
 
 | Usuário | Tempo (s) | Cliques | Conclusão | Erros | Feedback |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Carlos** | 300s | 20 | Sim | Erro de senha no login | Sugeriu lembrete de senha. |
-| **Pedro** | 180s | 12 | Sim | Nenhum | Considerou o sistema "ok". |
-| **José** | 240s | 18 | Sim | Nenhum | Avaliou como "Bom". |
-| **Fernando**| 150s | 12 | Sim | Nenhum | Achou fácil de manipular. |
-| **Hugo** | 180s | 10 | Sim | Nenhum |  "Bom". |
+| **Carlos** | 30s | 20 | Sim | Erro de senha no login | Sugeriu lembrete de senha. |
+| **Pedro** | 80s | 12 | Sim | Nenhum | Considerou o sistema "ok". |
+| **José** | 40s | 18 | Sim | Nenhum | Avaliou como "Bom". |
+| **Fernando**| 50s | 12 | Sim | Nenhum | Achou fácil de manipular. |
+| **Hugo** | 80s | 10 | Sim | Nenhum | "Bom". |
 
 <br>
 
@@ -58,10 +54,9 @@ Os testes foram realizados com 15 participantes, divididos igualmente entre os t
 | Usuário | Tempo (s) | Cliques | Conclusão | Erros | Feedback |
 | :--- | :---: | :---: | :---: | :--- | :--- |
 | **João** | 120s | 8 | Sim | Nenhum | Eficiente. |
-| **Maria** | 125s | 9 | Sim | Nenhum | Muito útil. |
+| **Maria** | 140s | 10 | Sim | Nenhum | Interface limpa e intuitiva. |
 | **Sérgio** | 240s | 15 | Sim | Erro de digitação (usuário) | Interessante. |
-| **Luan** | 180s | 13 | Sim | Nenhum    | Rápido. |
-| **Cláudia** | 115s | 8 | Sim | Nenhum | Bom. |
+| **Luan** | 180s | 13 | Sim | Nenhum | Rápido. |
 
 <br>
 
@@ -70,9 +65,6 @@ Os testes foram realizados com 15 participantes, divididos igualmente entre os t
 
 | Usuário | Tempo (s) | Cliques | Conclusão | Erros | Feedback |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **Ana** | 80s | 6 | Sim | Nenhum | Eficiente. |
-| **Patrícia**| 70s | 5 | Sim | Nenhum | Completo. |
-| **Luciana** | 100s | 7 | Sim | Nenhum | Fácil uso. |
 | **Rafael** | 120s | 8 | Sim | Nenhum | Bom. |
 | **Leonardo**| 90s | 7 | Sim | Nenhum | Eficiente. |
 
@@ -81,17 +73,17 @@ Os testes foram realizados com 15 participantes, divididos igualmente entre os t
 ## 3. Relatório Consolidado
 
 ### 3.1. Indicadores de Desempenho
-* **Taxa de Sucesso Global:** 100% (Todos os usuários completaram as tarefas, mesmo com dificuldades pontuais).
+* **Taxa de Sucesso Global:** 100% (Todos os usuários completaram as tarefas).
 * **Taxa de Abandono:** 0%.
 
 **Médias por Cenário:**
-* **Cenário 1 (Profissional):** 210 segundos | ~14 cliques.
-* **Cenário 2 (Cliente):** 156 segundos | ~10 cliques.
-* **Cenário 3 (Admin):** 92 segundos | ~6 cliques.
+* **Cenário 1 (Profissional):** 56 segundos | ~14 cliques.
+* **Cenário 2 (Cliente):** 170 segundos | ~11 cliques.
+* **Cenário 3 (Admin):** 105 segundos | ~7 cliques.
 
 ### 3.2. Análise Qualitativa
-* **Pontos Fortes:** O sistema foi unanimemente elogiado pela eficiência e facilidade de uso, especialmente no módulo administrativo, que obteve os tempos mais baixos de execução.
-* **Dificuldades:** As únicas dificuldades encontradas concentraram-se na etapa de **Login/Autenticação** (Cenários 1 e 2), onde usuários com menor familiaridade tecnológica (Carlos e Sérgio) cometeram erros de digitação de senha ou usuário e sentiram falta de recursos de auxílio visual.
+* **Pontos Fortes:** O sistema foi elogiado pela eficiência e facilidade de uso geral. O módulo administrativo apresentou boa performance, com média de cliques baixa, indicando um fluxo de navegação otimizado.
+* **Dificuldades:** As dificuldades concentraram-se na etapa de **Login/Autenticação** (Cenários 1 e 2). Usuários com menor familiaridade tecnológica (Carlos e Sérgio) cometeram erros de digitação de senha ou usuário, indicando a necessidade de melhores feedbacks visuais.
 
 ---
 
@@ -101,13 +93,13 @@ Com base nos resultados, foram definidas as seguintes ações para o próximo ci
 
 ### 🔴 Problemas Críticos
 *Situação:* Nenhum problema impeditivo foi identificado.
-* **Ação Preventiva:** Manter rotina de testes automatizados no fluxo de Login e Cadastro para garantir estabilidade.
+* **Ação Preventiva:** Manter rotina de testes automatizados no fluxo de Login e Cadastro para garantir a estabilidade atual.
 
 ### 🟡 Problemas Moderados
-*Situação:* Nenhum problema moderado recorrente.
-* **Ação:** Continuar monitorando o tempo de execução dos usuários idosos (José e Sérgio) para garantir que futuras atualizações não aumentem a complexidade cognitiva.
+*Situação:* Dificuldade pontual de usuários idosos ou com menor letramento digital.
+* **Ação:** Monitorar métricas de usabilidade especificamente para este público. Garantir que as fontes e contrastes estejam adequados (Acessibilidade).
 
 ### 🟢 Problemas Leves (Melhorias de UX)
 *Problema:* Erros de digitação e falta de feedback no campo de senha.
 * **Ação 1:** Implementar funcionalidade de **"Olho Mágico" (Mostrar/Ocultar Senha)** nos formulários de Login e Cadastro.
-* **Ação 2:** Verificar se o link de "Esqueci minha senha" está visível e acessível o suficiente na tela de login.
+* **Ação 2:** Melhorar o destaque visual do link "Esqueci minha senha" na tela de login.
