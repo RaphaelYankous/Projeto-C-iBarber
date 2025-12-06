@@ -40,8 +40,9 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** A página inicial serve como o primeiro ponto de contato para o usuário, apresentando a proposta de valor do serviço, destaques e os principais pontos de navegação, como "Login" e "Criar Conta".
 
 **Imagem:**
-<img width="1915" height="1072" alt="Captura de tela 2025-11-23 111904" src="https://github.com/user-attachments/assets/b434166f-56e4-44b8-9858-9c8ec4acc0e8" />
-
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 104556" src="https://github.com/user-attachments/assets/6e099e15-2010-4aeb-a51e-9f3dd0f2d9fc" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 104613" src="https://github.com/user-attachments/assets/29591569-cb1e-4410-9401-016ae94fc6ec" />
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 104627" src="https://github.com/user-attachments/assets/88f1b939-5ac7-4355-9491-96fe1fe12656" />
 ---
 
 #### **02 - Login**
@@ -49,10 +50,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Tela onde usuários já cadastrados podem acessar suas contas fornecendo suas credenciais (geralmente e-mail e senha). Inclui um link para "Recuperação de Senha".
 
 **Imagem:**
-
-<img width="1917" height="1079" alt="Captura de tela 2025-11-23 111920" src="https://github.com/user-attachments/assets/45d6c00e-a7ee-472b-98bb-8a84ca64d735" />
-
-
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 104657" src="https://github.com/user-attachments/assets/19e7c1ac-8403-4493-9a9c-8e48b17f2a58" />
 ---
 
 #### **03 - Criação de Conta**
@@ -60,10 +58,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Página inicial do fluxo de cadastro, onde o novo usuário seleciona qual tipo de perfil deseja criar: "Cliente" ou "Barbearia".
 
 **Imagem:**
-
-<img width="1919" height="1078" alt="image" src="https://github.com/user-attachments/assets/30efd573-07ca-4ec9-b189-56bf21d7f8a0" />
-
-
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 104712" src="https://github.com/user-attachments/assets/bf8b6d6a-e0dc-422a-a69d-7acf00dd65fc" />
 ---
 
 #### **04 - Criação de Conta Cliente**
