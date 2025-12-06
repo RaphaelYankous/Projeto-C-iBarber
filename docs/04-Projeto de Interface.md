@@ -66,10 +66,7 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 **Descrição:** Formulário de cadastro específico para o cliente final, solicitando informações essenciais como nome, e-mail, telefone e senha.
 
 **Imagem:**
-
-<img width="1916" height="1079" alt="Captura de tela 2025-11-23 111951" src="https://github.com/user-attachments/assets/111a1405-c577-44bc-928d-f2960a9e879f" />
-
-
+<img width="1920" height="1080" alt="Captura de tela 2025-12-06 104712" src="https://github.com/user-attachments/assets/4edb6c44-f8be-4bab-b755-9c7710981e4e" />
 ---
 
 #### **05 - Criação de Conta Barbearia**
