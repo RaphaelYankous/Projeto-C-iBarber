@@ -1,0 +1,270 @@
+﻿@model iBarber.Models.Agendamento
+
+@{
+    ViewData["Title"] = "Novo Agendamento";
+    bool barbeariaTravada = ViewData["BarbeariaPreSelecionada"] != null && (bool)ViewData["BarbeariaPreSelecionada"];
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow bg-dark text-white border-secondary">
+            <div class="card-header bg-transparent border-secondary">
+                <h3 class="mb-0 text-warning"><i class="bi bi-calendar-check"></i> Agendar Horário</h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" id="formAgendamento">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <input type="hidden" asp-for="DataHora" id="DataHoraFinal" />
+                    <input type="hidden" name="ServicosSelecionados" id="ServicosSelecionados" />
+
+                    <div class="row">
+                        <div class="col-md-4 border-end border-secondary">
+
+                            <div class="form-group mb-3">
+                                <label class="control-label fw-bold text-info">1. Escolha a Barbearia</label>
+                                @if (barbeariaTravada)
+                                {
+                                    <select asp-items="ViewBag.BarbeariaId" class="form-control bg-secondary text-white border-0" disabled></select>
+                                    <input type="hidden" id="BarbeariaId" name="barbeariaId" value="@ViewBag.BarbeariaId.SelectedValue" />
+                                }
+                                else
+                                {
+                                    <select id="BarbeariaId" name="barbeariaId" class="form-control bg-secondary text-white border-0" asp-items="ViewBag.BarbeariaId">
+                                        <option value="">-- Selecione --</option>
+                                    </select>
+                                }
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="control-label fw-bold text-info">2. Escolha o Profissional</label>
+                                <select asp-for="ProfissionalId" class="form-control bg-secondary text-white border-0" disabled>
+                                    <option value="">Aguardando Barbearia...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="control-label fw-bold text-info">3. Selecione os Serviços</label>
+                                <div id="listaServicos" class="p-2 border border-secondary rounded bg-secondary bg-opacity-10" style="max-height: 300px; overflow-y: auto;">
+                                    <span class="text-muted small">Selecione uma barbearia primeiro.</span>
+                                </div>
+                                <div class="mt-2 text-end">
+                                    <span class="badge bg-info text-dark" id="badgeDuracao">0 min</span>
+                                    <span class="badge bg-success" id="badgeTotal">R$ 0,00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8 ps-4">
+                            <label class="control-label fw-bold text-info mb-2">4. Escolha o Dia e Horário</label>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <input type="date" id="DataSelecionada" class="form-control bg-secondary text-white border-0"
+                                           min="@DateTime.Now.ToString("yyyy-MM-dd")" disabled />
+                                </div>
+                            </div>
+
+                            <h6 class="text-muted">Horários Disponíveis:</h6>
+
+                            <div id="ContainerHorarios" class="d-flex flex-wrap gap-2 p-3 border border-secondary rounded bg-black bg-opacity-25" style="min-height: 100px;">
+                                <span class="text-muted fst-italic align-self-center">
+                                    Preencha os passos 1, 2 e 3 para ver os horários.
+                                </span>
+                            </div>
+
+                            <div id="resumoSelecao" class="alert alert-success mt-3 d-none">
+                                <i class="bi bi-check-circle-fill"></i> Agendando para: <strong id="txtDataHora"></strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-secondary mt-4" />
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                        <input type="submit" value="Confirmar Agendamento" class="btn btn-success px-5 btn-lg" id="btnSubmit" disabled />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilo para os botões de horário */
+    .btn-horario {
+        width: 80px;
+        transition: all 0.2s;
+    }
+
+        .btn-horario:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-horario.active {
+            border: 2px solid white;
+            box-shadow: 0 0 10px #198754;
+        }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function () {
+            var $comboBarbearia = $("#BarbeariaId");
+            var $comboProfissional = $("#ProfissionalId");
+            var $divServicos = $("#listaServicos");
+            var $inputData = $("#DataSelecionada");
+            var $divHorarios = $("#ContainerHorarios");
+            var $btnSubmit = $("#btnSubmit");
+
+            // Estado atual
+            var duracaoTotal = 0;
+            var precoTotal = 0;
+
+            // 1. Carregar Profissionais e Serviços quando muda Barbearia
+            function carregarDadosIniciais() {
+                var barbeariaId = $comboBarbearia.val();
+                if (!barbeariaId) return;
+
+                // Carrega Profissionais
+                $.getJSON('/Agendamentos/GetProfissionaisPorBarbearia', { barbeariaId: barbeariaId }, function (data) {
+                    var items = '<option value="">-- Selecione --</option>';
+                    $.each(data, function (i, p) {
+                        items += `<option value="${p.id}">${p.nome}</option>`;
+                    });
+                    $comboProfissional.html(items).prop('disabled', false);
+                });
+
+                // Carrega Serviços (Agora com duração!)
+                $.getJSON('/Agendamentos/GetServicosDetalhesPorBarbearia', { barbeariaId: barbeariaId }, function (data) {
+                    $divServicos.empty();
+                    if (data.length === 0) {
+                        $divServicos.html('<span class="text-warning">Sem serviços cadastrados.</span>');
+                    } else {
+                        $.each(data, function (i, s) {
+                            // Guardamos preço e duração nos atributos 'data-'
+                            var html = `
+                                <div class="form-check border-bottom border-secondary py-2">
+                                    <input class="form-check-input servico-check" type="checkbox"
+                                           value="${s.id}" id="serv_${s.id}"
+                                           data-duracao="${s.duracao}" data-preco="${s.preco}">
+                                    <label class="form-check-label w-100" for="serv_${s.id}">
+                                        <div class="d-flex justify-content-between">
+                                            <span>${s.nome}</span>
+                                            <span class="text-warning">R$ ${s.preco.toFixed(2)}</span>
+                                        </div>
+                                        <small class="text-muted">${s.duracao} min</small>
+                                    </label>
+                                </div>`;
+                            $divServicos.append(html);
+                        });
+                    }
+                });
+            }
+
+            // 2. Atualizar Duração e Preço ao clicar nos serviços
+            $divServicos.on('change', '.servico-check', function() {
+                recalcularTotais();
+                carregarHorarios(); // Recarrega horários pois a duração mudou
+            });
+
+            function recalcularTotais() {
+                duracaoTotal = 0;
+                precoTotal = 0;
+                var ids = [];
+
+                $(".servico-check:checked").each(function() {
+                    duracaoTotal += parseInt($(this).data('duracao')) || 0;
+                    precoTotal += parseFloat($(this).data('preco')) || 0;
+                    ids.push($(this).val());
+                });
+
+                $("#badgeDuracao").text(duracaoTotal + " min");
+                $("#badgeTotal").text("R$ " + precoTotal.toFixed(2));
+                $("#ServicosSelecionados").val(ids.join(","));
+
+                // Libera o campo de data se tiver serviço e profissional
+                if(duracaoTotal > 0 && $comboProfissional.val()) {
+                    $inputData.prop('disabled', false);
+                } else {
+                    $inputData.prop('disabled', true);
+                    $divHorarios.html('<span class="text-muted">Selecione serviços e profissional primeiro.</span>');
+                }
+            }
+
+            // 3. Buscar Horários Disponíveis (O Coração do Sistema)
+            function carregarHorarios() {
+                var profId = $comboProfissional.val();
+                var data = $inputData.val();
+
+                if (!profId || !data || duracaoTotal <= 0) {
+                    return;
+                }
+
+                $divHorarios.html('<div class="spinner-border text-light" role="status"></div><span class="ms-2">Buscando horários...</span>');
+
+                // Chama o Controller para ver livre/ocupado
+                $.getJSON('/Agendamentos/GetHorariosDisponiveis', {
+                    profissionalId: profId,
+                    data: data,
+                    duracaoMinutos: duracaoTotal
+                }, function (lista) {
+                    $divHorarios.empty();
+
+                    if (lista.length === 0) {
+                        $divHorarios.html('<div class="text-warning">Nenhum horário disponível para esta data/duração.</div>');
+                        return;
+                    }
+
+                    $.each(lista, function (i, h) {
+                        var classeBtn = h.disponivel ? "btn-outline-success" : "btn-danger disabled";
+                        var icone = h.disponivel ? "" : '<i class="bi bi-x-circle"></i> ';
+                        var onclick = h.disponivel ? `selecionarHorario('${h.dataHoraCompleta}', '${h.horario}', this)` : "";
+
+                        var btn = `<button type="button" class="btn ${classeBtn} btn-horario mb-2"
+                                    onclick="${onclick}" ${h.disponivel ? "" : "disabled"}>
+                                    ${icone}${h.horario}
+                                   </button>`;
+                        $divHorarios.append(btn);
+                    });
+                });
+            }
+
+            // Eventos
+            $comboBarbearia.change(carregarDadosIniciais);
+            $comboProfissional.change(function() {
+                 recalcularTotais(); // Para habilitar/desabilitar data
+                 carregarHorarios();
+            });
+            $inputData.change(carregarHorarios);
+
+            // Inicialização (caso venha preenchido pelo admin)
+            if ($comboBarbearia.val()) {
+                carregarDadosIniciais();
+            }
+
+            // Função global para selecionar o botão
+            window.selecionarHorario = function(dataHoraFull, horarioDisplay, btnElement) {
+                // Reseta visual
+                $(".btn-horario").removeClass("active btn-success").addClass("btn-outline-success");
+
+                // Marca o atual
+                $(btnElement).removeClass("btn-outline-success").addClass("btn-success active");
+
+                // Preenche o input oculto que vai pro servidor
+                $("#DataHoraFinal").val(dataHoraFull);
+
+                // Feedback visual
+                $("#resumoSelecao").removeClass("d-none");
+                $("#txtDataHora").text(horarioDisplay + " (" + $("#badgeDuracao").text() + ")");
+
+                // Libera botão de salvar
+                $btnSubmit.prop('disabled', false);
+            }
+        });
+    </script>
+}

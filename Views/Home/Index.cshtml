@@ -1,0 +1,165 @@
+﻿@{
+    ViewData["Title"] = "Gestão Completa para Barbearias";
+}
+
+<section class="hero-section d-flex align-items-center text-center text-lg-start py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold mb-6 gradient-text">
+                    Uma nova experiência para uma antiga tradição.
+                </h1>
+                <p class="lead text-muted mb-4">
+                    O sistema de gestão mais completo para sua barbearia. Organize sua agenda, fidelize clientes e aumente seu faturamento em até 40%.
+                </p>
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center justify-content-lg-start mb-5">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Agendamentos" asp-action="SelecionarBarbearia" class="btn btn-primary btn-lg px-4 gap-3">
+                            <i class="bi bi-calendar-check"></i> Acessar Painel
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Usuarios" asp-action="Create" class="btn btn-primary btn-lg px-4 gap-3">
+                            TESTE GRÁTIS AGORA
+                        </a>
+                        <a asp-controller="Usuarios" asp-action="Login" class="btn btn-outline-light btn-lg px-4">
+                            Já sou cliente
+                        </a>
+                    }
+                </div>
+                <div class="d-flex gap-3 justify-content-center justify-content-lg-start opacity-75">
+                    <div class="border border-secondary rounded p-2 d-flex align-items-center gap-2 bg-dark">
+                        <i class="bi bi-apple fs-2"></i> <div><small>Em breve na</small><br><strong>App Store</strong></div>
+                    </div>
+                    <div class="border border-secondary rounded p-2 d-flex align-items-center gap-2 bg-dark">
+                        <i class="bi bi-google-play fs-2"></i> <div><small>Em breve no</small><br><strong>Google Play</strong></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block text-center">
+                <img src="~/images/61912191b1fe43b3c0f79df418a8cabb.jpg" alt="Dashboard iBarber" class="img-fluid floating-anim" style="max-width: 80%; filter: drop-shadow(0 0 30px rgba(138, 43, 226, 0.3));">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-glass mt-5">
+    <div class="container text-center">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4">
+                    <i class="bi bi-clock-history fs-1 text-primary mb-3"></i>
+                    <h3 class="text-white h4">Otimize seu Tempo</h3>
+                    <p class="text-muted">Deixe o iBarber cuidar da agenda enquanto você foca no que sabe fazer de melhor: cortar cabelo.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 border-start border-end border-secondary border-opacity-25">
+                    <i class="bi bi-heart-pulse fs-1 text-danger mb-3"></i>
+                    <h3 class="text-white h4">Fidelize Clientes</h3>
+                    <p class="text-muted">Lembretes automáticos via E-mail e Clube de Fidelidade para seu cliente sempre voltar.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <i class="bi bi-graph-up-arrow fs-1 text-success mb-3"></i>
+                    <h3 class="text-white h4">Aumente o Faturamento</h3>
+                    <p class="text-muted">Tenha controle total das comissões, rede de lojas e estoque. Evite furos na agenda.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Tudo o que sua Barbearia precisa</h2>
+            <p class="text-muted">Um sistema completo dividido em Módulo Web (Gestão) e App (Cliente).</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4">
+                <div class="feature-card p-3 rounded-3 h-100">
+                    <i class="bi bi-calendar-week fs-2 text-primary mb-2"></i>
+                    <h5 class="text-white">Agenda Online</h5>
+                    <p class="small text-muted">Seu cliente agenda sozinho, 24h por dia.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-3 rounded-3 h-100">
+                    <i class="bi bi-people fs-2 text-info mb-2"></i>
+                    <h5 class="text-white">Comissões</h5>
+                    <p class="small text-muted">Cálculo automático de comissões dos barbeiros.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card p-3 rounded-3 h-100">
+                    <i class="bi bi-envelope-check fs-2 text-warning mb-2"></i> <h5 class="text-white">Lembretes por E-mail</h5>
+                    <p class="small text-muted">Reduza faltas com avisos automáticos enviados por e-mail.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-glass">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-5">Comece em 3 passos simples</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-3 position-relative">
+                <div class="step-circle bg-primary text-white mx-auto mb-3 fs-3 fw-bold">1</div>
+                <h4 class="text-white">Cadastre-se</h4>
+                <p class="text-muted small">Crie sua conta grátis em menos de 1 minuto.</p>
+            </div>
+            <div class="col-md-3 position-relative">
+                <div class="step-circle bg-dark border border-primary text-white mx-auto mb-3 fs-3 fw-bold">2</div>
+                <h4 class="text-white">Configure</h4>
+                <p class="text-muted small">Cadastre seus serviços e equipe.</p>
+            </div>
+            <div class="col-md-3 position-relative">
+                <div class="step-circle bg-success text-white mx-auto mb-3 fs-3 fw-bold">3</div>
+                <h4 class="text-white">Use Grátis</h4>
+                <p class="text-muted small">Aproveite 30 dias sem custo algum.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 mb-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-5">Planos que cabem no seu bolso</h2>
+        <div class="row justify-content-center g-4">
+            <div class="col-md-4">
+                <div class="card h-100 pricing-card border-0">
+                    <div class="card-body p-4">
+                        <h5 class="text-muted text-uppercase">Mensal</h5>
+                        <h1 class="display-4 fw-bold text-white">R$ 69<small class="fs-6 text-muted">/mês</small></h1>
+                        <ul class="list-unstyled mt-3 mb-4 text-start">
+                            <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Rede com barbearias ilimitadas</li>
+                            <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Agenda Ilimitada</li>
+                            <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Gestão de barbeiros</li>
+                        </ul>
+                        <a asp-controller="Usuarios" asp-action="Create" class="btn btn-outline-light w-100 rounded-pill">Escolher Plano</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 pricing-card border-primary position-relative" style="transform: scale(1.05); z-index: 2;">
+                    <div class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-primary px-3">MAIS POPULAR</div>
+                    <div class="card-body p-4">
+                        <h5 class="text-primary text-uppercase">Anual</h5>
+                        <h1 class="display-4 fw-bold text-white">R$ 49<small class="fs-6 text-muted">/mês</small></h1>
+                        <p class="text-success small">Economize 30%</p>
+                        <ul class="list-unstyled mt-3 mb-4 text-start">
+                            <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Tudo do Mensal</li>
+                            <li class="mb-2"><i class="bi bi-check-lg text-success me-2"></i> Suporte VIP</li>
+                        </ul>
+                        <a asp-controller="Usuarios" asp-action="Create" class="btn btn-primary w-100 rounded-pill">Começar Agora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

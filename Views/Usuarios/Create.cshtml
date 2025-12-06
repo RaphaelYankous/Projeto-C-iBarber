@@ -1,0 +1,230 @@
+﻿@model iBarber.Models.Usuario
+
+@{
+    ViewData["Title"] = "Criar Usuário";
+    bool isMaster = User.IsInRole("Master");
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg bg-dark text-white border-secondary">
+            <div class="card-header bg-transparent border-secondary">
+                <h3 class="mb-0">@(isMaster ? "Gerenciar Usuários" : "Criar Conta")</h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    @* --- 1. SELEÇÃO DE PERFIL (Apenas Master) --- *@
+                    @if (isMaster)
+                    {
+                        <div class="form-group mb-4 p-3 border border-warning rounded bg-secondary bg-opacity-10">
+                            <label asp-for="Perfil" class="control-label fw-bold text-warning">Tipo de Conta</label>
+                            <select asp-for="Perfil" id="PerfilSelect" class="form-control bg-dark text-white border-secondary"
+                                    asp-items="Html.GetEnumSelectList<iBarber.Models.Perfil>()">
+                            </select>
+                        </div>
+                    }
+
+                    @* --- 2. DADOS DE ACESSO --- *@
+                    <h5 class="text-primary mb-3">Dados de Acesso</h5>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="Login" class="control-label">Usuário (Login)</label>
+                            <input asp-for="Login" class="form-control bg-secondary text-white border-0" placeholder="ex: joao.silva" />
+                            <span asp-validation-for="Login" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="Nome" class="control-label">Nome Completo / Razão Social</label>
+                            <input asp-for="Nome" class="form-control bg-secondary text-white border-0" />
+                            <span asp-validation-for="Nome" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    @* NOVO CAMPO DE EMAIL *@
+                    <div class="form-group mb-3">
+                        <label asp-for="Email" class="control-label">E-mail (Para recuperação de senha)</label>
+                        <input asp-for="Email" type="email" class="form-control bg-secondary text-white border-0" placeholder="nome@exemplo.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Senha" class="control-label"></label>
+                        <input asp-for="Senha" type="password" class="form-control bg-secondary text-white border-0" />
+                        <span asp-validation-for="Senha" class="text-danger"></span>
+                    </div>
+
+                    @* --- 3. VINCULAR BARBEIRO (Apenas Admin) --- *@
+                    @* MOVIDO DE @SECTION SCRIPTS PARA CÁ (DENTRO DO FORM) *@
+                    @if (isAdmin)
+                    {
+                        <div class="form-group mb-3 p-3 border border-info rounded bg-secondary bg-opacity-10">
+                            <label asp-for="ProfissionalId" class="control-label text-info">Vincular a qual Barbeiro?</label>
+                            <select asp-for="ProfissionalId" class="form-control bg-dark text-white border-secondary" asp-items="ViewBag.ProfissionalId">
+                                <option value="">-- Nenhum (Se for Admin ou Recepcionista) --</option>
+                            </select>
+                            <small class="text-muted">Selecione apenas se este usuário for um profissional da barbearia.</small>
+                        </div>
+                    }
+
+                    <hr class="border-secondary" />
+
+                    @* --- 4. CONTATO & DOCUMENTO --- *@
+                    <h5 class="text-primary mb-3">Contato & Documento</h5>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="CPF" id="LabelDocumento" class="control-label">CPF / CNPJ</label>
+                            <input asp-for="CPF" id="InputDocumento" class="form-control bg-secondary text-white border-0" placeholder="Insira o documento" />
+                            <span asp-validation-for="CPF" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="Telefone" class="control-label"></label>
+                            <input asp-for="Telefone" id="Telefone" class="form-control bg-secondary text-white border-0" />
+                        </div>
+                    </div>
+
+                    @* --- 5. ENDEREÇO --- *@
+                    <div id="BlocoEndereco">
+                        <hr class="border-secondary" />
+                        <h5 class="text-primary mb-3">Endereço</h5>
+
+                        <div class="row">
+                            <div class="col-md-4 form-group mb-3">
+                                <label asp-for="CEP" class="control-label"></label>
+                                <div class="input-group">
+                                    <input asp-for="CEP" id="cep" class="form-control bg-secondary text-white border-0" onblur="pesquisacep(this.value);" placeholder="00000-000" />
+                                    <span class="input-group-text bg-secondary border-0"><i class="bi bi-search text-white"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group mb-3">
+                                <label asp-for="Endereco" class="control-label">Rua / Logradouro</label>
+                                <input asp-for="Endereco" id="rua" class="form-control bg-secondary text-white border-0" readonly />
+                            </div>
+                            <div class="col-md-3 form-group mb-3">
+                                <label asp-for="Numero" class="control-label">Número</label>
+                                <input asp-for="Numero" class="form-control bg-secondary text-white border-0" />
+                            </div>
+                            <div class="col-md-3 form-group mb-3">
+                                <label asp-for="Complemento" class="control-label">Comp. (Apto)</label>
+                                <input asp-for="Complemento" class="form-control bg-secondary text-white border-0" placeholder="Opcional" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-5 form-group mb-3">
+                                <label asp-for="Bairro" class="control-label">Bairro</label>
+                                <input asp-for="Bairro" id="bairro" class="form-control bg-secondary text-white border-0" readonly />
+                            </div>
+                            <div class="col-md-5 form-group mb-3">
+                                <label asp-for="Cidade" class="control-label">Cidade</label>
+                                <input asp-for="Cidade" id="cidade" class="form-control bg-secondary text-white border-0" readonly />
+                            </div>
+                            <div class="col-md-2 form-group mb-3">
+                                <label asp-for="UF" class="control-label">UF</label>
+                                <input asp-for="UF" id="uf" class="form-control bg-secondary text-white border-0" readonly />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group d-grid gap-2 mt-4">
+                        <input type="submit" value="Finalizar Cadastro" class="btn btn-success btn-lg" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            // --- MÁSCARA DE TELEFONE ---
+            var BehaviorTelefone = function (val) {
+                return val.replace(/\D/g, '').length === 11 ? '(00) 00000-0000' : '(00) 0000-00009';
+            },
+            OptionsTelefone = {
+                onKeyPress: function(val, e, field, options) {
+                    field.mask(BehaviorTelefone.apply({}, arguments), options);
+                }
+            };
+            $('#Telefone').mask(BehaviorTelefone, OptionsTelefone);
+
+            // --- MÁSCARA CPF/CNPJ (LÓGICA CORRIGIDA) ---
+            var BehaviorCpfCnpj = function (val) {
+                var apenasNumeros = val.replace(/\D/g, '');
+                return apenasNumeros.length > 11 ? '00.000.000/0000-00' : '000.000.000-009';
+            },
+            OptionsCpfCnpj = {
+                onKeyPress: function(val, e, field, options) {
+                    field.mask(BehaviorCpfCnpj.apply({}, arguments), options);
+                }
+            };
+
+            // --- ALTERNAR PERFIL (Com Limpeza de Campo) ---
+            function toggleForm() {
+                var perfil = $("#PerfilSelect").val();
+                var $inputDoc = $("#InputDocumento");
+
+                // Limpa e remove máscara para evitar bug visual
+                $inputDoc.unmask();
+                $inputDoc.val('');
+
+                if (perfil == "1") { // Se for EMPRESA (ID 1)
+                    $("#BlocoEndereco").slideUp();
+                    $("#LabelDocumento").text("CNPJ");
+                    $inputDoc.attr("placeholder", "00.000.000/0000-00");
+                    $inputDoc.mask('00.000.000/0000-00');
+                } else { // Outros perfis
+                    $("#BlocoEndereco").slideDown();
+                    $("#LabelDocumento").text("CPF / CNPJ");
+                    $inputDoc.attr("placeholder", "Insira seu documento");
+                    $inputDoc.mask(BehaviorCpfCnpj, OptionsCpfCnpj);
+                }
+            }
+
+            $("#PerfilSelect").change(toggleForm);
+            toggleForm(); // Executa ao carregar
+        });
+
+        // --- BUSCA CEP ---
+        function pesquisacep(valor) {
+            var cep = valor.replace(/\D/g, '');
+            if (cep != "") {
+                var validacep = /^[0-9]{8}$/;
+                if(validacep.test(cep)) {
+                    $("#rua, #bairro, #cidade, #uf").val("...");
+                    var script = document.createElement('script');
+                    script.src = 'https://viacep.com.br/ws/'+ cep + '/json/?callback=meu_callback';
+                    document.body.appendChild(script);
+                } else {
+                    alert("Formato de CEP inválido.");
+                }
+            }
+        };
+
+        function meu_callback(conteudo) {
+            if (!("erro" in conteudo)) {
+                document.getElementById('rua').value=(conteudo.logradouro);
+                document.getElementById('bairro').value=(conteudo.bairro);
+                document.getElementById('cidade').value=(conteudo.localidade);
+                document.getElementById('uf').value=(conteudo.uf);
+                document.getElementById('Numero').focus();
+            } else {
+                alert("CEP não encontrado.");
+            }
+        }
+    </script>
+}

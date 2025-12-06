@@ -1,0 +1,134 @@
+﻿@model iBarber.Models.PaginatedList<iBarber.Models.Barbearia>
+@using iBarber.Models
+
+@{
+    ViewData["Title"] = "Barbearias";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Barbearias</h1>
+    @if (User.IsInRole("Master") || User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-success shadow-lg">
+            <i class="bi bi-plus-lg"></i> Nova Barbearia
+        </a>
+    }
+</div>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="input-group shadow-sm" style="border-radius: 50px; overflow: hidden; background: var(--glass-bg);">
+        <span class="input-group-text border-0 bg-transparent text-white">
+            <i class="bi bi-search"></i>
+        </span>
+        <input type="text" name="searchString" class="form-control border-0 bg-transparent text-white"
+               placeholder="Buscar por nome, bairro ou cidade..."
+               value="@ViewData["CurrentFilter"]"
+               style="box-shadow: none;">
+        <button type="submit" class="btn btn-primary px-4">Buscar</button>
+        @if (!string.IsNullOrEmpty(ViewData["CurrentFilter"] as string))
+        {
+            <a asp-action="Index" class="btn btn-secondary px-3">Limpar</a>
+        }
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nenhuma barbearia encontrada.</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-12 mb-3">
+                <div class="card bg-dark border-secondary shadow-sm h-100">
+                    <div class="row g-0 align-items-center">
+                        <div class="col-md-3 col-lg-2 d-flex align-items-center justify-content-center bg-black bg-opacity-25 p-3" style="min-height: 150px;">
+                            @if (item.Foto != null)
+                            {
+                                var base64 = Convert.ToBase64String(item.Foto);
+                                var imgSrc = String.Format("data:image/gif;base64,{0}", base64);
+                                <img src="@imgSrc" class="img-fluid rounded shadow" style="max-height: 120px; object-fit: contain;" alt="Logo @item.Nome" />
+                            }
+                            else
+                            {
+                                <div class="text-center text-muted">
+                                    <i class="bi bi-shop" style="font-size: 3rem;"></i>
+                                    <p class="mb-0 small">Sem logo</p>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="col-md-9 col-lg-10">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                    <div>
+                                        <h4 class="card-title text-primary fw-bold mb-1">@item.Nome</h4>
+                                        <p class="card-text text-muted mb-2">
+                                            <i class="bi bi-geo-alt-fill text-danger me-1"></i>
+                                            @item.Endereco, @item.Bairro - @item.Cidade
+                                        </p>
+                                        <p class="card-text text-white mb-2">
+                                            <i class="bi bi-telephone-fill text-success me-1"></i>
+                                            @item.Telefone
+                                        </p>
+                                    </div>
+
+                                    <div class="text-md-end mt-2 mt-md-0">
+                                        <span class="badge bg-secondary mb-2 d-block">
+                                            <i class="bi bi-clock me-1"></i> @item.Abertura.ToString(@"hh\:mm") às @item.Fechamento.ToString(@"hh\:mm")
+                                        </span>
+                                        <div class="small text-muted" style="max-width: 250px; line-height: 1.2;">
+                                            @item.DiasFuncionamento.GetDisplayNames()
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end gap-2 mt-3 border-top border-secondary pt-3">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-eye"></i> Ver Detalhes
+                                    </a>
+                                    @if (User.IsInRole("Master") || User.IsInRole("Admin"))
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">
+                                            <i class="bi bi-pencil"></i> Editar
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+<div class="d-flex justify-content-center gap-2 mt-4">
+    <a asp-action="Index"
+       asp-route-pageNumber="@(Model.PageIndex - 1)"
+       asp-route-searchString="@ViewData["CurrentFilter"]"
+       class="btn btn-outline-light @prevDisabled">
+        <i class="bi bi-chevron-left"></i> Anterior
+    </a>
+
+    <span class="align-self-center text-muted">
+        Página @Model.PageIndex de @Model.TotalPages
+    </span>
+
+    <a asp-action="Index"
+       asp-route-pageNumber="@(Model.PageIndex + 1)"
+       asp-route-searchString="@ViewData["CurrentFilter"]"
+       class="btn btn-outline-light @nextDisabled">
+        Próximo <i class="bi bi-chevron-right"></i>
+    </a>
+</div>

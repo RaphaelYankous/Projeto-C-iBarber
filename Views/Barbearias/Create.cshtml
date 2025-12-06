@@ -1,0 +1,124 @@
+﻿@model iBarber.Models.Barbearia
+@using iBarber.Models
+@using System.Linq
+@using System.ComponentModel.DataAnnotations
+@using System.Reflection
+
+@{
+    ViewData["Title"] = "Nova Barbearia";
+    string GetDisplayName(DiaSemana dia)
+    {
+        var memberInfo = dia.GetType().GetMember(dia.ToString()).FirstOrDefault();
+        var displayAttribute = memberInfo?.GetCustomAttributes(typeof(DisplayAttribute), false).FirstOrDefault() as DisplayAttribute;
+        return displayAttribute?.Name ?? dia.ToString();
+    }
+}
+
+<h1>Adicionar Barbearia</h1>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3 p-3 border rounded bg-dark border-secondary">
+                <label class="control-label text-white mb-2">Logo da Barbearia</label>
+                <input type="file" name="fotoLogo" class="form-control" accept="image/*" />
+                <small class="text-muted">Escolha uma imagem (JPG, PNG) para representar sua barbearia.</small>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Nome" class="control-label"></label>
+                <input asp-for="Nome" class="form-control" />
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Telefone" class="control-label"></label>
+                <input asp-for="Telefone" class="form-control" />
+                <span asp-validation-for="Telefone" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Endereco" class="control-label"></label>
+                <input asp-for="Endereco" class="form-control" />
+                <span asp-validation-for="Endereco" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Bairro" class="control-label"></label>
+                    <input asp-for="Bairro" class="form-control" />
+                    <span asp-validation-for="Bairro" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Cidade" class="control-label"></label>
+                    <input asp-for="Cidade" class="form-control" />
+                    <span asp-validation-for="Cidade" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Latitude" class="control-label"></label>
+                    <input asp-for="Latitude" class="form-control" placeholder="Ex: -19.916681" />
+                    <span asp-validation-for="Latitude" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Longitude" class="control-label"></label>
+                    <input asp-for="Longitude" class="form-control" placeholder="Ex: -43.934493" />
+                    <span asp-validation-for="Longitude" class="text-danger"></span>
+                    <small class="text-muted">
+                        <a href="https://www.google.com.br/maps" target="_blank">Abrir Google Maps</a> (Clique com botão direito no mapa para copiar as coordenadas)
+                    </small>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Abertura" class="control-label">Horário de Abertura</label>
+                    <input asp-for="Abertura" type="time" class="form-control" />
+                    <span asp-validation-for="Abertura" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="Fechamento" class="control-label">Horário de Fechamento</label>
+                    <input asp-for="Fechamento" type="time" class="form-control" />
+                    <span asp-validation-for="Fechamento" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mb-4">
+                <label asp-for="DiasFuncionamento" class="control-label mb-2 d-block"></label>
+                <div class="day-toggle-group">
+                    @{
+                        var diasSemana = Enum.GetValues(typeof(DiaSemana)).Cast<DiaSemana>()
+                        .Where(d => d != DiaSemana.Nenhum && d != DiaSemana.Todos);
+                        foreach (var dia in diasSemana)
+                        {
+                            <input type="checkbox"
+                                   name="DiasFuncionamento"
+                                   value="@dia"
+                                   class="day-toggle-input"
+                                   id="dia-@dia"
+                                   @(Model?.DiasFuncionamento.HasFlag(dia) == true ? "checked" : "") />
+                            <label class="day-toggle-btn" for="dia-@dia">@GetDisplayName(dia).Substring(0, 3)</label>
+                        }
+                    }
+                </div>
+                <span asp-validation-for="DiasFuncionamento" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                <input type="submit" value="Criar" class="btn btn-success px-4" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#Telefone').mask('(00) 00000-0000');
+        });
+    </script>
+}

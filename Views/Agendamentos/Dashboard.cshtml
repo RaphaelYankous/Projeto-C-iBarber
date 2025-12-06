@@ -1,0 +1,149 @@
+﻿@model IEnumerable<iBarber.Models.Agendamento>
+
+@{
+    ViewData["Title"] = "Painel do Barbeiro";
+
+    // Tenta ler a data, se der erro, usa a data de hoje como segurança
+    DateTime dataAtual;
+    if (!DateTime.TryParse(ViewData["DataSelecionada"]?.ToString(), out dataAtual))
+    {
+        dataAtual = DateTime.Today;
+    }
+}
+
+<div class="container-fluid mt-3">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-dark rounded border border-secondary">
+        <h3 class="text-warning mb-0"><i class="bi bi-scissors"></i> Minha Agenda</h3>
+
+        <form asp-action="Dashboard" method="get" class="d-flex gap-2 align-items-center">
+
+            <button type="button" class="btn btn-outline-light btn-sm" onclick="alterarData(-1)">
+                <i class="bi bi-chevron-left"></i> Anterior
+            </button>
+
+            <input type="date" id="dataInput" name="data"
+                   class="form-control form-control-sm bg-secondary text-white border-0 text-center"
+                   style="width: 130px;"
+                   value="@dataAtual.ToString("yyyy-MM-dd")"
+                   onchange="this.form.submit()" />
+
+            <button type="button" class="btn btn-outline-light btn-sm" onclick="alterarData(1)">
+                Próximo <i class="bi bi-chevron-right"></i>
+            </button>
+        </form>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-secondary bg-opacity-25 border-secondary">
+                <div class="card-body py-3">
+                    <div class="row text-center">
+                        <div class="col border-end border-secondary">
+                            <h4 class="text-white fw-bold m-0">@Model.Count()</h4>
+                            <small class="text-light opacity-75">Agendamentos</small>
+                        </div>
+                        <div class="col border-end border-secondary">
+                            <h4 class="text-success fw-bold m-0">@Model.Count(x => x.Status == iBarber.Models.StatusAgendamento.Concluido)</h4>
+                            <small class="text-light opacity-75">Concluídos</small>
+                        </div>
+                        <div class="col">
+                            @{
+                                // Cálculo seguro do tempo total
+                                var minutosTotais = Model.Sum(x => (x.Servico != null) ? x.Servico.DuracaoEmMinutos : 30);
+                                var horas = minutosTotais / 60;
+                                var minutos = minutosTotais % 60;
+                            }
+                            <h4 class="text-info fw-bold m-0">@horas h @minutos min</h4>
+                            <small class="text-light opacity-75">Tempo Estimado</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-calendar-x text-secondary" style="font-size: 3rem;"></i>
+            <p class="text-muted mt-3">Nenhum agendamento para este dia.</p>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3">
+            @foreach (var item in Model)
+            {
+                // Define a cor da borda baseada no status
+                string bordaStatus = item.Status switch
+                {
+                    iBarber.Models.StatusAgendamento.Concluido => "border-success",
+                    iBarber.Models.StatusAgendamento.Cancelado => "border-danger",
+                    _ => "border-warning" // Pendente ou Confirmado
+                };
+
+                // Proteção contra dados nulos (se o serviço foi apagado)
+                var nomeServico = item.Servico?.Nome ?? "Serviço Removido";
+                var precoServico = item.Servico?.Preco.ToString("C") ?? "R$ 0,00";
+                var duracao = item.Servico?.DuracaoEmMinutos ?? 30;
+                var nomeCliente = item.Usuario?.Nome ?? "Cliente Desconhecido";
+
+                <div class="card bg-dark text-white border-start border-5 shadow-sm @bordaStatus">
+                    <div class="card-body p-3">
+                        <div class="d-flex align-items-center">
+
+                            <div class="text-center me-3 pe-3 border-end border-secondary">
+                                <h4 class="mb-0 fw-bold">@item.DataHora.ToString("HH:mm")</h4>
+                                <span class="badge bg-secondary rounded-pill mt-1">@duracao min</span>
+                            </div>
+
+                            <div class="flex-grow-1">
+                                <h5 class="card-title mb-1 text-warning">@nomeCliente</h5>
+                                <p class="card-text text-light mb-0">
+                                    <i class="bi bi-scissors"></i> @nomeServico
+                                    <span class="ms-2 text-success fw-bold">@precoServico</span>
+                                </p>
+
+                                @if (item.Status == iBarber.Models.StatusAgendamento.Cancelado)
+                                {
+                                    <span class="badge bg-danger mt-2">CANCELADO</span>
+                                }
+                                else if (item.Status == iBarber.Models.StatusAgendamento.Concluido)
+                                {
+                                    <span class="badge bg-success mt-2">CONCLUÍDO</span>
+                                }
+                            </div>
+
+                            <div class="ms-2">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-light rounded-circle" title="Ver Detalhes">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<script>
+    function alterarData(dias) {
+        var input = document.getElementById('dataInput');
+        // Adiciona 'T00:00:00' para garantir que o navegador entenda como data local e não UTC (evita voltar 1 dia pelo fuso)
+        var dataAtual = new Date(input.value + 'T00:00:00');
+
+        // Adiciona ou remove dias
+        dataAtual.setDate(dataAtual.getDate() + dias);
+
+        // Formata para yyyy-MM-dd (padrão obrigatório do input type="date")
+        var ano = dataAtual.getFullYear();
+        var mes = String(dataAtual.getMonth() + 1).padStart(2, '0');
+        var dia = String(dataAtual.getDate()).padStart(2, '0');
+
+        // Atualiza o valor e envia o formulário
+        input.value = `${ano}-${mes}-${dia}`;
+        input.form.submit();
+    }
+</script>

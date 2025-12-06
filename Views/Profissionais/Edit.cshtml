@@ -1,0 +1,110 @@
+﻿@model iBarber.Models.Profissional
+@using iBarber.Models
+@using System.Linq
+@using System.ComponentModel.DataAnnotations
+@using System.Reflection
+
+@{
+    ViewData["Title"] = "Edit";
+
+    string GetDisplayName(DiaSemana dia)
+    {
+        var memberInfo = dia.GetType().GetMember(dia.ToString()).FirstOrDefault();
+        var displayAttribute = memberInfo?.GetCustomAttributes(typeof(DisplayAttribute), false).FirstOrDefault() as DisplayAttribute;
+        return displayAttribute?.Name ?? dia.ToString();
+    }
+}
+
+<h1>Editar Profissional</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Nome" class="control-label"></label>
+
+                <input asp-for="Nome" class="form-control" />
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Telefone" class="control-label"></label>
+                <input asp-for="Telefone" class="form-control" />
+
+                <span asp-validation-for="Telefone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="HorarioInicio" class="control-label">Início do Expediente</label>
+                    <input asp-for="HorarioInicio" type="time" class="form-control" />
+                    <small class="text-muted">Deixe em branco para usar o horário da loja.</small>
+                    <span asp-validation-for="HorarioInicio" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label asp-for="HorarioFim" class="control-label">Fim do Expediente</label>
+                    <input asp-for="HorarioFim" type="time" class="form-control" />
+                    <span asp-validation-for="HorarioFim" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="BarbeariaId" class="control-label"></label>
+                <select asp-for="BarbeariaId" class="form-control" asp-items="ViewBag.BarbeariaId"></select>
+                <span asp-validation-for="BarbeariaId" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="DiasDisponibilidade" class="control-label"></label>
+                <div class="day-toggle-group">
+                    @{
+                        // Itera sobre todos os valores do enum, excluindo "Nenhum" e "Todos" que são flags auxiliares
+                        var diasSemana = Enum.GetValues(typeof(DiaSemana)).Cast<DiaSemana>()
+                        .Where(d => d != DiaSemana.Nenhum && d != DiaSemana.Todos);
+
+
+                        // O valor atual do modelo
+                        var valorAtual = Model.DiasDisponibilidade;
+
+                        foreach (var dia in diasSemana)
+                        {
+                            <input type="checkbox"
+                                   name="DiasDisponibilidade"
+                                   value="@dia"
+                                   class="day-toggle-input"
+                                   id="pro-dia-@dia"
+                                   @(valorAtual.HasFlag(dia) ? "checked" : "") />
+                            <label class="day-toggle-btn" for="pro-dia-@dia">@GetDisplayName(dia).Substring(0, 3)</label>
+                        }
+                    }
+                </div>
+                <span asp-validation-for="DiasDisponibilidade" class="text-danger"></span>
+            </div>
+
+            <br />
+            <div class="form-group">
+                <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                <input type="submit" value="Salvar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#Telefone').mask('(00) 00000-0000'); 
+        });
+    </script>
+}

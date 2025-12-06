@@ -1,0 +1,68 @@
+﻿@model iBarber.Models.PaginatedList<iBarber.Models.Servico>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Serviços</h1>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="searchString" class="form-control" placeholder="Pesquisar..." value="@ViewData["CurrentFilter"]" />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        <a asp-action="Index" class="btn btn-secondary">Limpar</a>
+    </div>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Criar Serviço</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Duração (min)</th>
+            <th>Barbearia</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Nome)</td>
+                <td>@Html.DisplayFor(modelItem => item.Preco)</td>
+                <td>@Html.DisplayFor(modelItem => item.DuracaoEmMinutos)</td>
+                <td>@Html.DisplayFor(modelItem => item.Barbearia.Nome)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">Visualizar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Apagar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@{
+    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+}
+
+<div class="d-flex justify-content-center gap-2 mt-4">
+    <a asp-action="Index"
+       asp-route-pageNumber="@(Model.PageIndex - 1)"
+       asp-route-searchString="@ViewData["CurrentFilter"]"
+       class="btn btn-outline-light @prevDisabled">
+        <i class="bi bi-chevron-left"></i> Anterior
+    </a>
+    <span class="align-self-center text-muted">Página @Model.PageIndex de @Model.TotalPages</span>
+    <a asp-action="Index"
+       asp-route-pageNumber="@(Model.PageIndex + 1)"
+       asp-route-searchString="@ViewData["CurrentFilter"]"
+       class="btn btn-outline-light @nextDisabled">
+        Próximo <i class="bi bi-chevron-right"></i>
+    </a>
+</div>

@@ -1,0 +1,99 @@
+﻿@model IEnumerable<iBarber.Models.Avaliacao>
+
+@{
+    ViewData["Title"] = "Gestão de Avaliações";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h1>⭐ Feedback dos Clientes</h1>
+        </div>
+        <div class="col-md-6 text-end">
+            <div class="d-inline-block bg-white p-3 rounded shadow-sm border text-center me-2">
+                <h2 class="m-0 text-primary fw-bold">@ViewData["MediaGeral"]</h2>
+                <small class="text-muted">Média Geral</small>
+            </div>
+            <div class="d-inline-block bg-white p-3 rounded shadow-sm border text-center">
+                <h2 class="m-0 text-dark fw-bold">@ViewData["TotalAvaliacoes"]</h2>
+                <small class="text-muted">Total Opiniões</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-3 mb-4 bg-light border-0">
+        <form asp-action="Index" method="get" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Filtrar por Nota:</label>
+                <select name="filtroNota" class="form-select" onchange="this.form.submit()">
+                    <option value="">Todas as notas</option>
+                    <option value="5" selected="@(ViewBag.FiltroNota == 5)">⭐⭐⭐⭐⭐ (5 Estrelas)</option>
+                    <option value="4" selected="@(ViewBag.FiltroNota == 4)">⭐⭐⭐⭐ (4 Estrelas)</option>
+                    <option value="3" selected="@(ViewBag.FiltroNota == 3)">⭐⭐⭐ (3 Estrelas)</option>
+                    <option value="2" selected="@(ViewBag.FiltroNota == 2)">⭐⭐ (2 Estrelas)</option>
+                    <option value="1" selected="@(ViewBag.FiltroNota == 1)">⭐ (1 Estrela)</option>
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-bold">Buscar Profissional:</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="filtroProfissional" class="form-control" placeholder="Nome do barbeiro..." value="@ViewData["FiltroProfissional"]">
+                </div>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100 me-2">Filtrar</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Limpar</a>
+            </div>
+        </form>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center">
+            Nenhuma avaliação encontrada com os filtros selecionados.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 shadow-sm border-start border-5 @(item.Nota >= 4 ? "border-success" : (item.Nota >= 3 ? "border-warning" : "border-danger"))">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                            <div>
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= item.Nota)
+                                    {
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    }
+                                    else
+                                    {
+
+                                        <i class="bi bi-star text-muted"></i>
+                                    }
+                                }
+                                <span class="fw-bold ms-2">@item.Nota.0</span>
+                            </div>
+                            <small class="text-muted">@item.DataAvaliacao.ToString("dd/MM/yyyy")</small>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">
+                                <i class="bi bi-person-fill"></i> @item.Agendamento.Usuario?.Nome
+                                <span class="badge bg-light text-dark border ms-2">@item.Agendamento.Servico?.Nome</span>
+                            </h6>
+                            <p class="card-text fst-italic mt-3">
+                                "@(item.Comentario ?? "Sem comentário escrito.")"
+                            </p>
+                        </div>
+                        <div class="card-footer bg-light text-end">
+                            <small>Barbeiro: <strong>@item.Agendamento.Profissional?.Nome</strong></small>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,142 @@
+﻿@model IEnumerable<iBarber.Models.Barbearia>
+
+@{
+    ViewData["Title"] = "Escolher Barbearia";
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1 class="fw-bold text-white">Barbearias Disponíveis</h1>
+        <p class="text-muted">Encontre a unidade mais próxima de você!</p>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <div class="card bg-dark border-secondary p-3">
+                <form asp-action="SelecionarBarbearia" method="get">
+                    <div class="input-group mb-3">
+                        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]"
+                               class="form-control bg-dark text-white border-secondary"
+                               placeholder="Buscar por nome, bairro ou cidade...">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i> Buscar
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center">
+                    <button onclick="buscarPorProximidade()" class="btn btn-outline-success btn-sm">
+                        <i class="bi bi-geo-alt-fill"></i> Ordenar por Proximidade (GPS)
+                    </button>
+                    @if (ViewData["Ordenacao"] as string == "Proximidade")
+                    {
+                        <span class="badge bg-success ms-2">Localização Ativa</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            Nenhuma barbearia encontrada com os filtros atuais.
+            <a asp-action="SelecionarBarbearia" class="alert-link">Ver todas</a>.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 bg-dark border-secondary shadow-sm hover-scale">
+                        <div class="card-img-top overflow-hidden position-relative" style="height: 200px; background-color: #000;">
+                            @if (item.DistanciaKm.HasValue)
+                            {
+                                <div class="position-absolute top-0 end-0 m-2 badge bg-success shadow-sm" style="z-index: 10;">
+                                    <i class="bi bi-geo"></i> @item.DistanciaKm.Value.ToString("F1") km
+                                </div>
+                            }
+                            @if (item.Foto != null)
+                            {
+                                var base64 = Convert.ToBase64String(item.Foto);
+                                var imgSrc = String.Format("data:image/gif;base64,{0}", base64);
+                                <img src="@imgSrc" class="w-100 h-100" style="object-fit: cover; opacity: 0.8;" alt="@item.Nome" />
+                            }
+                            else
+                            {
+                                <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                                    <i class="bi bi-shop display-1"></i>
+                                </div>
+                            }
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+                                <h4 class="text-white fw-bold mb-0">@item.Nome</h4>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <p class="card-text text-muted small mb-2">
+                                <i class="bi bi-geo-alt text-danger me-1"></i> @item.Bairro, @item.Cidade
+                            </p>
+                            <p class="card-text text-light small">
+                                <i class="bi bi-clock text-primary me-1"></i> @item.Abertura.ToString(@"hh\:mm") - @item.Fechamento.ToString(@"hh\:mm")
+                            </p>
+                        </div>
+
+                        <div class="card-footer bg-transparent border-0 pb-3 pt-0">
+                            <a asp-action="Create" asp-route-barbeariaId="@item.Id" class="btn btn-outline-primary w-100 fw-bold">
+                                Agendar Aqui <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<script>
+    function buscarPorProximidade() {
+        if (navigator.geolocation) {
+            // Mostra loading ou altera texto do botão
+            const btn = document.querySelector('button[onclick="buscarPorProximidade()"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Localizando...';
+            btn.disabled = true;
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    window.location.href = `/Agendamentos/SelecionarBarbearia?latCliente=${position.coords.latitude}&lonCliente=${position.coords.longitude}`;
+                },
+                (error) => {
+                    alert("Erro ao obter localização: " + getErrorMsg(error));
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            );
+        } else {
+            alert("Seu navegador não suporta geolocalização.");
+        }
+    }
+
+    function getErrorMsg(error) {
+        switch(error.code) {
+            case error.PERMISSION_DENIED: return "Permissão negada.";
+            case error.POSITION_UNAVAILABLE: return "Sinal indisponível.";
+            case error.TIMEOUT: return "Tempo esgotado.";
+            default: return "Erro desconhecido.";
+        }
+    }
+</script>
+
+<style>
+    .hover-scale {
+        transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+        .hover-scale:hover {
+            transform: translateY(-5px);
+            border-color: #0d6efd !important;
+        }
+</style>

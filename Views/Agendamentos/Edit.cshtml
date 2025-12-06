@@ -1,0 +1,299 @@
+﻿@model iBarber.Models.Agendamento
+
+@{
+    ViewData["Title"] = "Editar Agendamento";
+}
+
+<h1>Editar Agendamento</h1>
+<hr />
+
+<div class="row">
+    <form asp-action="Edit" class="w-100">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="UsuarioId" />
+
+        <div class="row">
+            <div class="col-md-4">
+
+                <div class="form-group mb-3">
+                    <label asp-for="Profissional.BarbeariaId" class="control-label">Barbearia</label>
+                    <select id="BarbeariaId" name="BarbeariaId" class="form-control" asp-items="ViewBag.BarbeariaId">
+                        <option value="">Selecione a Barbearia</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="ProfissionalId" class="control-label">Profissional</label>
+                    <select asp-for="ProfissionalId" class="form-control" id="ProfissionalId" disabled>
+                        <option value="">Carregando...</option>
+                    </select>
+                    <span asp-validation-for="ProfissionalId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">Data</label>
+                    <input id="DataSelecionada" type="text" class="form-control"
+                           value="@Model.DataHora.ToString("yyyy-MM-dd")"
+                           placeholder="Selecione o profissional primeiro" autocomplete="off" readonly style="cursor: pointer;" />
+                    <span class="text-muted" style="font-size: 0.8em;">*Clique para alterar a data</span>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+
+                <div class="form-group mb-4">
+                    <label asp-for="ServicoId" class="control-label mb-2">Serviço</label>
+                    <select asp-for="ServicoId" class="form-control" id="ServicoId" disabled>
+                        <option value="">Selecione o Serviço</option>
+                    </select>
+                    <span asp-validation-for="ServicoId" class="text-danger"></span>
+                </div>
+
+                <label class="control-label mb-2">Horários Disponíveis</label>
+                <div class="form-group mb-4">
+                    <div id="HorariosContainer" class="d-flex flex-wrap gap-2 p-3 rounded" style="min-height: 80px; background-color: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);">
+                        <button type="button" class="btn btn-success btn-horario active text-white" data-datetime="@Model.DataHora.ToString("yyyy-MM-ddTHH:mm:ss")">
+                            @Model.DataHora.ToString("HH:mm") (Atual)
+                        </button>
+                    </div>
+                    <small class="text-muted">Selecione uma nova data/serviço para ver outros horários.</small>
+
+                    <input type="hidden" asp-for="DataHora" id="DataHoraOculta" />
+                </div>
+
+                <div class="form-group d-flex gap-2 mt-4 justify-content-end">
+                    <a asp-action="Index" class="btn btn-outline-light">
+                        <i class="bi bi-arrow-left"></i> Voltar
+                    </a>
+                    <input type="submit" value="Salvar Alterações" class="btn btn-success" id="btnConfirmar" />
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <style>
+        .ui-datepicker {
+            background: #1e1e28 !important;
+            border: 1px solid rgba(138, 43, 226, 0.5) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8) !important;
+            padding: 10px !important;
+            font-family: 'Poppins', sans-serif !important;
+            z-index: 9999 !important;
+        }
+
+        .ui-datepicker-header {
+            background: rgba(138, 43, 226, 0.2) !important;
+            border: none !important;
+            color: #fff !important;
+        }
+
+        .ui-datepicker-title {
+            font-weight: 600 !important;
+            text-transform: uppercase;
+        }
+
+        .ui-datepicker-prev span, .ui-datepicker-next span {
+            filter: invert(1);
+        }
+
+        .ui-datepicker-calendar th {
+            color: #00d2d3 !important;
+        }
+
+        .ui-datepicker-calendar td a {
+            background: #2a2a35 !important;
+            border: 1px solid rgba(255,255,255,0.05) !important;
+            color: #e0e0e0 !important;
+            text-align: center !important;
+            border-radius: 4px !important;
+        }
+
+            .ui-datepicker-calendar td a:hover {
+                background: #8a2be2 !important;
+                color: #fff !important;
+            }
+
+        .ui-datepicker-calendar td.ui-datepicker-current-day a {
+            background: #00d2d3 !important;
+            color: #121212 !important;
+            font-weight: bold;
+        }
+
+        .ui-datepicker-calendar td.ui-state-disabled span {
+            opacity: 0.3 !important;
+            cursor: not-allowed !important;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            (function( factory ) {
+                if (typeof define === "function" && define.amd) { define([ "../widgets/datepicker" ], factory); } else { factory( jQuery.datepicker ); }
+            }(function( datepicker ) {
+                datepicker.regional.pt = {
+                    closeText: "Fechar", prevText: "&#x3C;Anterior", nextText: "Próximo&#x3E;", currentText: "Hoje",
+                    monthNames: [ "Janeiro","Fevereiro","Março","Abril","Maio","Junho", "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro" ],
+                    monthNamesShort: [ "Jan","Fev","Mar","Abr","Mai","Jun", "Jul","Ago","Set","Out","Nov","Dez" ],
+                    dayNames: [ "Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado" ],
+                    dayNamesShort: [ "Dom","Seg","Ter","Qua","Qui","Sex","Sáb" ],
+                    dayNamesMin: [ "Dom","Seg","Ter","Qua","Qui","Sex","Sáb" ],
+                    weekHeader: "Sm", dateFormat: "dd/mm/yy", firstDay: 0, isRTL: false, showMonthAfterYear: false, yearSuffix: "" };
+                datepicker.setDefaults( datepicker.regional.pt );
+                return datepicker.regional.pt;
+            }));
+
+
+            var $barbearia = $('#BarbeariaId');
+            var $profissional = $('#ProfissionalId');
+            var $servico = $('#ServicoId');
+            var $dataSelecionada = $('#DataSelecionada');
+            var $horariosContainer = $('#HorariosContainer');
+            var $dataHoraOculta = $('#DataHoraOculta');
+            var $btnConfirmar = $('#btnConfirmar');
+
+
+            var initialProfissionalId = '@Model.ProfissionalId';
+            var initialServicoId = '@Model.ServicoId';
+            var initialBarbeariaId = '@(Model.Profissional?.BarbeariaId ?? 0)';
+
+            var disponibilidadeAtual = 0;
+
+
+            function carregarProfissionais(barbeariaId, selecionarId) {
+                if (!barbeariaId) return;
+
+                $.get('@Url.Action("GetProfissionaisPorBarbearia", "Agendamentos")', { barbeariaId: barbeariaId }, function (data) {
+                    $profissional.empty().append('<option value="">Selecione o Profissional</option>');
+                    if (data && data.length > 0) {
+                        $.each(data, function (i, item) {
+                            var option = $('<option>', {
+                                value: item.id,
+                                text: item.nome,
+                                'data-disp': item.disponibilidade
+                            });
+                            if (item.id == selecionarId) {
+                                option.prop('selected', true);
+                                disponibilidadeAtual = item.disponibilidade; 
+                            }
+                            $profissional.append(option);
+                        });
+                        $profissional.prop('disabled', false);
+
+                        if(selecionarId) {
+                            initDatepicker();
+                            $dataSelecionada.prop('readonly', false); 
+                        }
+                    }
+                });
+            }
+
+            function carregarServicos(barbeariaId, selecionarId) {
+                if (!barbeariaId) return;
+
+                $.get('@Url.Action("GetServicosDetalhesPorBarbearia", "Agendamentos")', { barbeariaId: barbeariaId }, function (data) {
+                    $servico.empty().append('<option value="">Selecione o Serviço</option>');
+                    if (data && data.length > 0) {
+                        $.each(data, function (i, item) {
+                            var option = $('<option>', {
+                                value: item.id,
+                                text: item.nome + ' (R$ ' + item.preco.toFixed(2) + ')'
+                            });
+                            if (item.id == selecionarId) option.prop('selected', true);
+                            $servico.append(option);
+                        });
+                        $servico.prop('disabled', false);
+                    }
+                });
+            }
+
+            function initDatepicker() {
+                $dataSelecionada.datepicker({
+                    dateFormat: "yy-mm-dd",
+                    minDate: 0,
+                    beforeShowDay: function (date) {
+                        if (!disponibilidadeAtual) return [false, ""];
+                        var jsDay = date.getDay();
+                        var enumFlag = Math.pow(2, jsDay);
+                        var isAvailable = (disponibilidadeAtual & enumFlag) !== 0;
+                        return [isAvailable, ""];
+                    },
+                    onSelect: function() {
+                        carregarHorarios();
+                    }
+                });
+            }
+
+            function carregarHorarios() {
+                var profissionalId = $profissional.val();
+                var data = $dataSelecionada.val();
+                var duracaoMinutos = 30;
+
+                $dataHoraOculta.val('');
+                $btnConfirmar.prop('disabled', true);
+
+                if (profissionalId && data) {
+                    $horariosContainer.html('<div class="spinner-border spinner-border-sm text-info"></div> Buscando horários...');
+
+                    $.ajax({
+                        url: '@Url.Action("GetHorariosDisponiveis", "Agendamentos")',
+                        type: "GET",
+                        data: { profissionalId: profissionalId, data: data, duracaoMinutos: duracaoMinutos },
+                        success: function (data) {
+                            $horariosContainer.empty();
+                            if (data && data.length > 0) {
+                                $.each(data, function (i, item) {
+                                    if (item.disponivel) {
+                                        var btn = `<button type="button" class="btn btn-outline-success btn-horario" data-datetime="${item.dataHoraCompleta}" style="min-width: 80px;">${item.horario}</button>`;
+                                        $horariosContainer.append(btn);
+                                    }
+                                });
+                            } else {
+                                $horariosContainer.html('<div class="alert alert-warning py-2">Nenhum horário disponível.</div>');
+                            }
+                        }
+                    });
+                }
+            }
+
+            if (initialBarbeariaId) {
+                carregarProfissionais(initialBarbeariaId, initialProfissionalId);
+                carregarServicos(initialBarbeariaId, initialServicoId);
+            }
+
+            $barbearia.change(function() {
+                var id = $(this).val();
+                carregarProfissionais(id, null);
+                carregarServicos(id, null);
+                $dataSelecionada.val('');
+                $horariosContainer.empty();
+            });
+
+            $profissional.change(function() {
+                var selectedOption = $(this).find('option:selected');
+                disponibilidadeAtual = selectedOption.data('disp');
+                $dataSelecionada.val('');
+                initDatepicker(); 
+                $horariosContainer.empty();
+            });
+
+
+            $(document).on('click', '.btn-horario', function () {
+                $('.btn-horario').removeClass('active btn-success text-white').addClass('btn-outline-success');
+                $(this).removeClass('btn-outline-success').addClass('active btn-success text-white');
+                $dataHoraOculta.val($(this).data('datetime'));
+                $btnConfirmar.prop('disabled', false);
+            });
+        });
+    </script>
+}

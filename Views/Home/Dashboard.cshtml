@@ -1,0 +1,294 @@
+﻿@model iBarber.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    string btnAtivo = "btn-primary";
+    string btnInativo = "btn-outline-secondary";
+
+    string classHoje = Model.PeriodoSelecionado == "hoje" ? btnAtivo : btnInativo;
+    string classSemana = Model.PeriodoSelecionado == "semana" ? btnAtivo : btnInativo;
+    string classMes = Model.PeriodoSelecionado == "mes" ? btnAtivo : btnInativo;
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold text-white mb-0">Visão Geral</h2>
+            <small class="text-muted">Acompanhe o desempenho da sua barbearia</small>
+        </div>
+
+        <form method="get" class="d-flex gap-2 bg-dark p-2 rounded border border-secondary">
+            <select name="filtroId" class="form-select form-select-sm bg-dark text-white border-secondary"
+                    onchange="this.form.submit()" style="max-width: 200px;">
+                <option value="">Todas as Unidades</option>
+                @foreach (var item in Model.ListaBarbearias)
+                {
+                    if (Model.BarbeariaSelecionadaId.ToString() == item.Value)
+                    {
+                        <option value="@item.Value" selected>@item.Text</option>
+                    }
+                    else
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                }
+            </select>
+
+            <div class="btn-group btn-group-sm" role="group">
+                <button type="submit" name="periodo" value="hoje" class="btn @classHoje">Hoje</button>
+                <button type="submit" name="periodo" value="semana" class="btn @classSemana">7 Dias</button>
+                <button type="submit" name="periodo" value="mes" class="btn @classMes">Mês</button>
+            </div>
+
+            @if (Model.BarbeariaSelecionadaId.HasValue)
+            {
+                <input type="hidden" name="filtroId" value="@Model.BarbeariaSelecionadaId" />
+            }
+        </form>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card bg-dark border-secondary h-100">
+                <div class="card-body d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.8rem;">Agendamentos</h6>
+                        <h2 class="text-white fw-bold m-0">@Model.AgendamentosRealizados</h2>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded">
+                        <i class="bi bi-calendar-check fs-3 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-dark border-secondary h-100">
+                <div class="card-body d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.8rem;">Faturamento</h6>
+                        <h2 class="text-success fw-bold m-0">@Model.FaturamentoTotal.ToString("C")</h2>
+                    </div>
+                    <div class="bg-success bg-opacity-10 p-3 rounded">
+                        <i class="bi bi-currency-dollar fs-3 text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-dark border-secondary h-100">
+                <div class="card-body d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.8rem;">Total Clientes</h6>
+                        <h2 class="text-info fw-bold m-0">@Model.TotalClientes</h2>
+                    </div>
+                    <div class="bg-info bg-opacity-10 p-3 rounded">
+                        <i class="bi bi-people fs-3 text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-8">
+            <div class="card bg-dark border-secondary shadow-sm h-100">
+                <div class="card-header bg-transparent border-secondary d-flex justify-content-between align-items-center">
+                    <h5 class="text-white m-0 fs-6">Fluxo de Atendimentos</h5>
+                    <i class="bi bi-graph-up text-muted"></i>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartEvolucao" style="height: 280px; width: 100%;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card bg-dark border-secondary shadow-sm h-100">
+                <div class="card-header bg-transparent border-secondary d-flex justify-content-between align-items-center">
+                    <h5 class="text-white m-0 fs-6">Status dos Agendamentos</h5>
+                    <i class="bi bi-pie-chart text-muted"></i>
+                </div>
+                <div class="card-body d-flex justify-content-center align-items-center position-relative">
+                    <canvas id="chartStatus" style="max-height: 220px;"></canvas>
+                </div>
+                <div class="card-footer bg-transparent border-secondary text-center">
+                    <small class="text-muted">Total: @(Model.QtdConfirmados + Model.QtdPendentes + Model.QtdCancelados)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card bg-dark border-secondary h-100">
+                <div class="card-header bg-transparent border-secondary">
+                    <h5 class="text-white m-0 fs-6">Top Profissionais</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    @if (Model.TopProfissionais != null && Model.TopProfissionais.Any())
+                    {
+                        int rank = 1;
+                        foreach (var prof in Model.TopProfissionais)
+                        {
+                            <div class="list-group-item bg-transparent border-secondary text-white d-flex align-items-center p-3">
+                                <span class="badge bg-secondary me-3 rounded-circle" style="width: 25px; height: 25px; display: flex; align-items: center; justify-content: center;">@rank</span>
+                                <div class="flex-grow-1">
+                                    <h6 class="m-0">@prof.Nome</h6>
+                                    <small class="text-muted" style="font-size: 0.75rem;">@prof.Barbearia</small>
+                                </div>
+                                <div class="text-end">
+                                    <span class="text-success fw-bold d-block">@prof.Total.ToString("C")</span>
+                                    <small class="text-muted">@prof.Qtd cortes</small>
+                                </div>
+                            </div>
+                            rank++;
+                        }
+                    }
+                    else
+                    {
+                        <div class="p-4 text-center text-muted">Sem dados para exibir neste período.</div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card bg-dark border-secondary h-100">
+                <div class="card-header bg-transparent border-secondary">
+                    <h5 class="text-white m-0 fs-6">Serviços Mais Procurados</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartServicos" style="max-height: 250px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    Chart.defaults.color = '#adb5bd'; 
+    Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)'; 
+    Chart.defaults.font.family = "'Segoe UI', sans-serif";
+
+    const ctxEvolucao = document.getElementById('chartEvolucao').getContext('2d');
+
+
+    let gradient = ctxEvolucao.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, 'rgba(13, 110, 253, 0.5)'); 
+    gradient.addColorStop(1, 'rgba(13, 110, 253, 0.0)'); 
+
+
+    const labelsEvolucao = @Html.Raw(Json.Serialize(Model.GraficoEvolucaoLabels));
+    const dataEvolucao = @Html.Raw(Json.Serialize(Model.GraficoEvolucaoValores));
+
+    new Chart(ctxEvolucao, {
+        type: 'line',
+        data: {
+            labels: labelsEvolucao,
+            datasets: [{
+                label: 'Atendimentos',
+                data: dataEvolucao,
+                borderColor: '#0d6efd',
+                backgroundColor: gradient,
+                borderWidth: 2,
+                pointBackgroundColor: '#0d6efd',
+                pointBorderColor: '#fff',
+                pointRadius: 4,
+                pointHoverRadius: 6,
+                fill: true,
+                tension: 0.3 
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#212529',
+                    titleColor: '#fff',
+                    bodyColor: '#adb5bd',
+                    borderColor: '#495057',
+                    borderWidth: 1,
+                    padding: 10
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { borderDash: [5, 5] },
+                    ticks: { stepSize: 1 }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    const ctxStatus = document.getElementById('chartStatus').getContext('2d');
+    new Chart(ctxStatus, {
+        type: 'doughnut',
+        data: {
+            labels: ['Concluídos', 'Pendentes', 'Cancelados'],
+            datasets: [{
+                data: [@Model.QtdConfirmados, @Model.QtdPendentes, @Model.QtdCancelados],
+                backgroundColor: [
+                    '#198754', 
+                    '#ffc107', 
+                    '#dc3545'  
+                ],
+                borderColor: '#212529', 
+                borderWidth: 5,
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '75%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { usePointStyle: true, padding: 20 }
+                }
+            }
+        }
+    });
+
+
+    const ctxServicos = document.getElementById('chartServicos').getContext('2d');
+
+    const labelsServicos = @Html.Raw(Json.Serialize(Model.GraficoServicosLabels));
+    const dataServicos = @Html.Raw(Json.Serialize(Model.GraficoServicosValores));
+
+    new Chart(ctxServicos, {
+        type: 'bar',
+        data: {
+            labels: labelsServicos,
+            datasets: [{
+                label: 'Qtd',
+                data: dataServicos,
+                backgroundColor: '#6610f2', 
+                borderRadius: 4,
+                barThickness: 20
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y', 
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { beginAtZero: true, grid: { borderDash: [2, 4] } },
+                y: { grid: { display: false } }
+            }
+        }
+    });
+</script>

@@ -1,0 +1,125 @@
+﻿@model iBarber.Models.Profissional
+@using iBarber.Models
+@using System.Linq
+@using System.ComponentModel.DataAnnotations
+@using System.Reflection
+
+@{
+    ViewData["Title"] = "Criar Profissional";
+    string GetDisplayName(DiaSemana dia)
+    {
+        var memberInfo = dia.GetType().GetMember(dia.ToString()).FirstOrDefault();
+        var displayAttribute = memberInfo?.GetCustomAttributes(typeof(DisplayAttribute), false).FirstOrDefault() as DisplayAttribute;
+        return displayAttribute?.Name ?? dia.ToString();
+    }
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg bg-dark text-white border-secondary">
+            <div class="card-header bg-transparent border-secondary">
+                <h3 class="mb-0">Novo Profissional</h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <h5 class="text-warning mb-3"><i class="bi bi-person-badge"></i> Dados Pessoais</h5>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Nome" class="control-label"></label>
+                        <input asp-for="Nome" class="form-control bg-secondary text-white border-0" placeholder="Nome completo" />
+                        <span asp-validation-for="Nome" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="Telefone" class="control-label"></label>
+                            <input asp-for="Telefone" class="form-control bg-secondary text-white border-0" placeholder="(00) 00000-0000" />
+                            <span asp-validation-for="Telefone" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="Email" class="control-label"></label>
+                            <input asp-for="Email" class="form-control bg-secondary text-white border-0" placeholder="email@exemplo.com" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="HorarioInicio" class="control-label">Início do Expediente</label>
+                            <input asp-for="HorarioInicio" type="time" class="form-control" />
+                            <small class="text-muted">Deixe em branco para usar o horário da loja.</small>
+                            <span asp-validation-for="HorarioInicio" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 form-group mb-3">
+                            <label asp-for="HorarioFim" class="control-label">Fim do Expediente</label>
+                            <input asp-for="HorarioFim" type="time" class="form-control" />
+                            <span asp-validation-for="HorarioFim" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="BarbeariaId" class="control-label">Vincular a Barbearia</label>
+                        <select asp-for="BarbeariaId" class="form-control bg-secondary text-white border-0" asp-items="ViewBag.BarbeariaId">
+                            <option value="">Selecione...</option>
+                        </select>
+                        <span asp-validation-for="BarbeariaId" class="text-danger"></span>
+                    </div>
+
+                    <hr class="border-secondary" />
+
+                    <h5 class="text-warning mb-3"><i class="bi bi-key"></i> Acesso ao Sistema</h5>
+                    <div class="p-3 border border-secondary rounded bg-secondary bg-opacity-10 mb-4">
+                        <div class="row">
+                            <div class="col-md-6 form-group mb-3">
+                                <label class="control-label fw-bold">Login de Acesso</label>
+                                <input type="text" name="NovoLogin" class="form-control bg-dark text-white border-secondary" placeholder="Ex: joao.corte" required />
+                            </div>
+                            <div class="col-md-6 form-group mb-3">
+                                <label class="control-label fw-bold">Senha Inicial</label>
+                                <input type="password" name="NovaSenha" class="form-control bg-dark text-white border-secondary" placeholder="******" required />
+                            </div>
+                        </div>
+                        <small class="text-light opacity-75"><i class="bi bi-info-circle"></i> O sistema criará automaticamente um usuário com perfil <strong>Barbeiro</strong> vinculado a este profissional.</small>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="DiasDisponibilidade" class="control-label d-block mb-2 text-warning">Dias de Trabalho</label>
+                        <div class="d-flex flex-wrap gap-2 p-2 border border-secondary rounded bg-secondary bg-opacity-10">
+                            @{
+                                var diasSemana = Enum.GetValues(typeof(DiaSemana)).Cast<DiaSemana>()
+                                .Where(d => d != DiaSemana.Nenhum && d != DiaSemana.Todos);
+                                foreach (var dia in diasSemana)
+                                {
+                                    <div class="form-check form-check-inline">
+                                        <input type="checkbox" name="DiasDisponibilidade" value="@dia" class="form-check-input" id="pro-dia-@dia"
+                                               @(Model?.DiasDisponibilidade.HasFlag(dia) == true ? "checked" : "") />
+                                        <label class="form-check-label" for="pro-dia-@dia">@GetDisplayName(dia).Substring(0, 3)</label>
+                                    </div>
+                                }
+                            }
+                        </div>
+                        <span asp-validation-for="DiasDisponibilidade" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="Index" class="btn btn-outline-secondary me-md-2">Voltar</a>
+                        <input type="submit" value="Salvar Cadastro" class="btn btn-success px-4" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#Telefone').mask('(00) 00000-0000');
+        });
+    </script>
+}

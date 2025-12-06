@@ -1,0 +1,55 @@
+﻿@model iBarber.Models.Avaliacao
+
+@{
+    ViewData["Title"] = "Avaliar Serviço";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Avaliar Experiência</h3>
+        </div>
+        <div class="card-body">
+            @if (Model.Agendamento != null)
+            {
+                <div class="alert alert-light border">
+                    <strong>Profissional:</strong> @Model.Agendamento.Profissional?.Nome <br />
+                    <strong>Serviço:</strong> @Model.Agendamento.Servico?.Nome
+                </div>
+            }
+
+            <form asp-action="Create">
+                <input type="hidden" asp-for="AgendamentoId" />
+
+                <div class="mb-3">
+                    <label asp-for="Nota" class="form-label fw-bold">Qual sua nota? (1 a 5)</label>
+                    <select asp-for="Nota" class="form-select" style="max-width: 200px;">
+                        <option value="5">⭐⭐⭐⭐⭐ (Excelente)</option>
+                        <option value="4">⭐⭐⭐⭐ (Muito Bom)</option>
+                        <option value="3">⭐⭐⭐ (Bom)</option>
+                        <option value="2">⭐⭐ (Regular)</option>
+                        <option value="1">⭐ (Ruim)</option>
+                    </select>
+                    <span asp-validation-for="Nota" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Comentario" class="form-label fw-bold">Deixe um comentário (Opcional)</label>
+                    <textarea asp-for="Comentario" class="form-control" rows="4" placeholder="Conte como foi seu atendimento..."></textarea>
+                    <span asp-validation-for="Comentario" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a asp-controller="Agendamentos" asp-action="Index" class="btn btn-secondary me-md-2">Voltar</a>
+                    <button type="submit" class="btn btn-success px-4">Enviar Avaliação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

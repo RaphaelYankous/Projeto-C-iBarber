@@ -1,0 +1,41 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Erro - Diagnóstico";
+}
+
+<div class="container mt-5">
+    <div class="card border-danger shadow">
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0"><i class="bi bi-bug-fill"></i> Erro de Acesso</h3>
+        </div>
+        <div class="card-body bg-dark text-white">
+            <h4 class="text-warning">Detalhes do Problema:</h4>
+            <p class="lead">@Model.RequestId</p>
+
+            <hr class="border-secondary" />
+
+            <h5 class="text-info">Dados de Debug (Print isso se precisar de ajuda):</h5>
+            <ul class="list-group list-group-flush text-dark">
+                <li class="list-group-item"><strong>Usuário Logado (Identity):</strong> @User.Identity.Name</li>
+                <li class="list-group-item"><strong>Autenticado?</strong> @User.Identity.IsAuthenticated</li>
+                <li class="list-group-item"><strong>É Barbeiro?</strong> @User.IsInRole("Barbeiro")</li>
+
+                <li class="list-group-item">
+                    <strong>Claims (Permissões atuais do Cookie):</strong>
+                    <ul>
+                        @foreach (var claim in User.Claims)
+                        {
+                            <li>@claim.Type: <span class="text-danger">@claim.Value</span></li>
+                        }
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="mt-4">
+                <a asp-controller="Usuarios" asp-action="Logout" class="btn btn-warning w-100">
+                    <i class="bi bi-box-arrow-right"></i> Tentar Sair e Logar Novamente (Recomendado)
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

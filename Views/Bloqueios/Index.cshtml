@@ -1,0 +1,55 @@
+﻿@model IEnumerable<iBarber.Models.BloqueioAgenda>
+
+@{
+    ViewData["Title"] = "Meus Bloqueios";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>⛔ Meus Horários Bloqueados</h2>
+        <a asp-action="Create" class="btn btn-danger">
+            <i class="bi bi-plus-circle"></i> Bloquear Novo Horário
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Você não possui nenhum bloqueio futuro. Sua agenda está totalmente aberta nos horários de trabalho.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Data</th>
+                        <th>Horário</th>
+                        <th>Motivo</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.DataHoraInicio.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @item.DataHoraInicio.ToString("HH:mm") às @item.DataHoraFim.ToString("HH:mm")
+                            </td>
+                            <td>@(item.Motivo ?? "-")</td>
+                            <td>
+                                <form asp-action="Delete" asp-route-id="@item.Id" onsubmit="return confirm('Tem certeza que deseja liberar este horário?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i> Liberar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
