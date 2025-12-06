@@ -93,7 +93,9 @@ Este documento apresenta os wireframes interativos para o fluxo de usuário do a
 #### **07 - Tela Inicial Cliente**
 
 **Descrição:** Tela inicial onde o cliente podera agendar um servico e ver seus agendamentos alem de editar,visualizar e apagar.
+
 **Imagem:**
+
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105059" src="https://github.com/user-attachments/assets/b49533c0-62a4-4ced-ade8-324db4cd3421" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105106" src="https://github.com/user-attachments/assets/79b72a66-e88d-4b55-b4a7-4fc11ae43f77" />
 <img width="1920" height="1080" alt="Captura de tela 2025-12-06 105114" src="https://github.com/user-attachments/assets/aa2a0cc7-f03c-4f78-b915-96674d3b98e7" />
