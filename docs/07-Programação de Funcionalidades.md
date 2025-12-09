@@ -29,7 +29,7 @@ A tabela abaixo relaciona os requisitos funcionais com as classes, métodos e ar
 
 Abaixo são destacados os algoritmos e lógicas mais complexas desenvolvidas para atender aos requisitos críticos do sistema.
 
-### A. Lógica de Disponibilidade de Horários (RF-007)
+### A Lógica de Disponibilidade de Horários (RF-007)
 Para impedir que dois clientes marquem o mesmo horário e respeitar a jornada de trabalho do barbeiro, foi implementado um algoritmo no backend que retorna apenas os "slots" livres.
 
 * **Arquivo:** `Controllers/AgendamentosController.cs`
