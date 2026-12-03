@@ -1,29 +1,27 @@
-title: Software Acadêmico PUC Minas
+cff-version: 1.2.0
+message: "Se usar este software, cite-o como abaixo."
+title: "iBarber: agendamento e gestão para barbearias"
 authors:
-  - family-names: Ferreira
-    given-names: Andre
-  - family-names: Yankous
-    given-names: Raphael
-  - family-names: de Oliveira
-    given-names: Julio
-  - family-names: Lima
-    given-names: Leticia
-  - family-names: Rodrigues
-    given-names: Kelven
-  - family-names: Rodrigues
-    given-names: Mariana
-  - name-suffix: Professor
+  - family-names: Bernardes
+    given-names: André Ferreira
+  - family-names: Nascimento
+    given-names: Julio de Oliveira
+  - family-names: Silva
+    given-names: Kelven Rodrigues da
+  - family-names: Batista
+    given-names: Letícia de Lima
+  - family-names: Amorim
+    given-names: Mariana Rodrigues de Oliveira
+  - family-names: Clemente
+    given-names: Raphael Yankous Machado
+  - family-names: Tizzo
+    given-names: Neil Paiva
     affiliation: PUC Minas
-    family-names: Neil
-    given-names: Paiva
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
 keywords:
   - PUC Minas
-  - software acadêmico
-repository-code: https://github.com/seu-usuario/seu-repositorio
+  - barbearia
+  - agendamento
+  - ASP.NET Core
+repository-code: "https://github.com/RaphaelYankous/Projeto-C-iBarber"
 version: 1.0.0
-date-released: 2025-08-30
-
+date-released: 2025-12-09
